@@ -1,0 +1,11 @@
+source,line,head_minus_FourierMLP,N_train,delta_curve_mae,sd_paired,seeds
+main.tex,185,global,50,-0.42,0.39,5
+main.tex,185,global,100,-0.71,0.31,5
+main.tex,185,global,250,-0.48,0.48,5
+main.tex,185,global,500,+0.39,0.44,5
+main.tex,185,global,1000,+1.02,0.17,5
+main.tex,186,dynamic,50,-0.15,0.17,5
+main.tex,186,dynamic,100,+0.06,0.34,5
+main.tex,186,dynamic,250,-0.42,0.57,5
+main.tex,186,dynamic,500,-0.34,0.29,5
+main.tex,186,dynamic,1000,+0.06,0.07,5

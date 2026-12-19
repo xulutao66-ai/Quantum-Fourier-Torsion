@@ -1,0 +1,377 @@
+# === split_rotor_sides, rodrigues_rotate_batch, compute_3dlite_radar_from_conformer (38 features) | source: benchmark_70k/02_src_models_and_training/v2_3dlite/extract_3dlite_cache.py (L48-L251) ===
+  48: PT = Chem.GetPeriodicTable()
+  49: RBF_CENTERS = np.linspace(1.5, 5.5, 8, dtype=np.float32)  # 8 centers in [1.5, 5.5] A
+  50: RBF_SIGMA = 0.45
+  51: N_RAW_3D = 19
+  52: N_FEAT_3D = N_RAW_3D * 2  # 38 (19 raw + 19 zero-gauge relative)
+  53: 
+  54: 
+  55: def _softplus(x: np.ndarray) -> np.ndarray:
+  56:     return np.logaddexp(0.0, np.clip(x, -40.0, 40.0))
+  57: 
+  58: 
+  59: def _sigmoid(x: np.ndarray) -> np.ndarray:
+  60:     xc = np.clip(x, -40.0, 40.0)
+  61:     return 1.0 / (1.0 + np.exp(-xc))
+  62: 
+  63: 
+  64: def split_rotor_sides(mol: Chem.Mol, tj: int, tk: int) -> Tuple[bool, List[int], List[int]]:
+  65:     """Cut central bond (tj, tk) and partition graph into Side-A (j-side) and Side-B (k-side).
+  66: 
+  67:     Excludes tj from side_a and tk from side_b so all cross-side pairs are 1-4+ non-bonded
+  68:     substituents whose distances actually vary under rigid rotation around (tj, tk).
+  69:     Returns (split_valid, side_a, side_b).
+  70:     """
+  71:     n = mol.GetNumAtoms()
+  72:     adj: List[List[int]] = [[] for _ in range(n)]
+  73:     for b in mol.GetBonds():
+  74:         u, v = b.GetBeginAtomIdx(), b.GetEndAtomIdx()
+  75:         if (u == tj and v == tk) or (u == tk and v == tj):
+  76:             continue
+  77:         adj[u].append(v)
+  78:         adj[v].append(u)
+  79: 
+  80:     def bfs(start: int) -> set:
+  81:         vis = {start}
+  82:         stack = [start]
+  83:         while stack:
+  84:             cur = stack.pop()
+  85:             for nxt in adj[cur]:
+  86:                 if nxt not in vis:
+  87:                     vis.add(nxt)
+  88:                     stack.append(nxt)
+  89:         return vis
+  90: 
+  91:     j_side = bfs(tj)
+  92:     if tk in j_side:
+  93:         # Central bond is inside a ring / macrocycle -> cannot rigidly split
+  94:         return False, [], []
+  95:     k_side = bfs(tk)
+  96:     side_a = sorted(u for u in j_side if u != tj)
+  97:     side_b = sorted(v for v in k_side if v != tk)
+  98:     if not side_a or not side_b:
+  99:         return False, [], []
+ 100:     return True, side_a, side_b
+ 101: 
+ 102: 
+ 103: def rodrigues_rotate_batch(
+ 104:     pts: np.ndarray,
+ 105:     origin: np.ndarray,
+ 106:     axis_unit: np.ndarray,
+ 107:     delta_angles_rad: np.ndarray,
+ 108: ) -> np.ndarray:
+ 109:     """Vectorized Rodrigues rotation of pts [M, 3] around axis_unit [3] through origin [3]
+ 110:     for all P angles delta_angles_rad [P]. Returns [P, M, 3] float64.
+ 111:     """
+ 112:     v = pts - origin[None, :]  # [M, 3]
+ 113:     k = axis_unit  # [3]
+ 114:     cos_t = np.cos(delta_angles_rad)[:, None, None]  # [P, 1, 1]
+ 115:     sin_t = np.sin(delta_angles_rad)[:, None, None]  # [P, 1, 1]
+ 116: 
+ 117:     # k x v: [M, 3], (k . v) * k: [M, 3]
+ 118:     k_cross_v = np.cross(k[None, :], v)
+ 119:     k_dot_v_k = (v @ k)[:, None] * k[None, :]
+ 120: 
+ 121:     v_rot = v[None, :, :] * cos_t + k_cross_v[None, :, :] * sin_t + k_dot_v_k[None, :, :] * (1.0 - cos_t)
+ 122:     return v_rot + origin[None, None, :]
+ 123: 
+ 124: 
+ 125: def compute_3dlite_radar_from_conformer(
+ 126:     mol: Chem.Mol,
+ 127:     coords: np.ndarray,
+ 128:     torsion: Tuple[int, int, int, int],
+ 129:     angles_rad: np.ndarray,
+ 130:     g_charges: np.ndarray,
+ 131:     verify_dihedral: bool = False,
+ 132: ) -> Tuple[np.ndarray, int]:
+ 133:     """Compute [24, 38] strictly axis-reversal-invariant 3D-Lite radar features from 1 conformer.
+ 134: 
+ 135:     Returns (features [24, 38] float32, split_valid 0/1).
+ 136:     """
+ 137:     ti, tj, tk, tl = torsion
+ 138:     split_valid, side_a, side_b = split_rotor_sides(mol, tj, tk)
+ 139:     if not split_valid:
+ 140:         return np.zeros((len(angles_rad), N_FEAT_3D), dtype=np.float32), 0
+ 141: 
+ 142:     # Measure initial dihedral phi_0 from the single conformer
+ 143:     conf = mol.GetConformer()
+ 144:     phi0_rad = float(rdMolTransforms.GetDihedralRad(conf, ti, tj, tk, tl))
+ 145:     delta_rad = angles_rad.astype(np.float64) - phi0_rad  # [24]
+ 146: 
+ 147:     origin = coords[tj].astype(np.float64)
+ 148:     axis_vec = coords[tk].astype(np.float64) - origin
+ 149:     axis_norm = float(np.linalg.norm(axis_vec))
+ 150:     if axis_norm < 1e-6:
+ 151:         return np.zeros((len(angles_rad), N_FEAT_3D), dtype=np.float32), 0
+ 152:     axis_unit = axis_vec / axis_norm
+ 153: 
+ 154:     pts_a = coords[side_a].astype(np.float64)  # [Na, 3]
+ 155:     pts_b = coords[side_b].astype(np.float64)  # [Nb, 3]
+ 156:     pts_b_rot = rodrigues_rotate_batch(pts_b, origin, axis_unit, delta_rad)  # [24, Nb, 3]
+ 157: 
+ 158:     if verify_dihedral:
+ 159:         # Verify exact IUPAC dihedral angle (matches RDKit GetDihedralRad) on sample points
+ 160:         idx_l_in_b = side_b.index(tl)
+ 161:         for p_chk in (0, 6, 12):
+ 162:             r_i = coords[ti]
+ 163:             r_j = coords[tj]
+ 164:             r_k = coords[tk]
+ 165:             r_l = pts_b_rot[p_chk, idx_l_in_b]
+ 166:             u = (r_k - r_j) / np.linalg.norm(r_k - r_j)
+ 167:             v = (r_i - r_j) - np.dot(r_i - r_j, u) * u
+ 168:             w = (r_l - r_k) - np.dot(r_l - r_k, u) * u
+ 169:             ang_chk = float(np.arctan2(np.dot(np.cross(u, v), w), np.dot(v, w)))
+ 170:             diff = abs(((ang_chk - float(angles_rad[p_chk]) + np.pi) % (2 * np.pi)) - np.pi)
+ 171:             assert diff < 1e-3, f"Rodrigues dihedral sign check failed: diff={diff:.4f} rad"
+ 172: 
+ 173:     # Pairwise cross-side distances [24, Na, Nb]
+ 174:     diff_xyz = pts_a[None, :, None, :] - pts_b_rot[:, None, :, :]  # [24, Na, Nb, 3]
+ 175:     dist = np.sqrt(np.maximum(1e-8, np.sum(diff_xyz * diff_xyz, axis=-1)))  # [24, Na, Nb]
+ 176: 
+ 177:     # Atom metadata for Side-A and Side-B
+ 178:     z_all = np.array([a.GetAtomicNum() for a in mol.GetAtoms()], dtype=np.int32)
+ 179:     rvdw_all = np.array([PT.GetRvdw(int(z)) for z in z_all], dtype=np.float64)
+ 180: 
+ 181:     # Donor-H: H bonded to N/O/F; Acceptor: N/O/F
+ 182:     donor_h = np.zeros(mol.GetNumAtoms(), dtype=bool)
+ 183:     acceptor = np.isin(z_all, [7, 8, 9])
+ 184:     for b in mol.GetBonds():
+ 185:         u, v = b.GetBeginAtomIdx(), b.GetEndAtomIdx()
+ 186:         if z_all[u] == 1 and z_all[v] in (7, 8, 9):
+ 187:             donor_h[u] = True
+ 188:         elif z_all[v] == 1 and z_all[u] in (7, 8, 9):
+ 189:             donor_h[v] = True
+ 190: 
+ 191:     za = z_all[side_a]
+ 192:     zb = z_all[side_b]
+ 193:     is_ha = za == 1
+ 194:     is_hb = zb == 1
+ 195:     mask_hh = (~is_ha)[:, None] & (~is_hb)[None, :]  # heavy-heavy
+ 196:     mask_hx = ((~is_ha)[:, None] & is_hb[None, :]) | (is_ha[:, None] & (~is_hb)[None, :])  # heavy-H (symmetric)
+ 197:     mask_xx = is_ha[:, None] & is_hb[None, :]  # H-H
+ 198: 
+ 199:     r_sum = rvdw_all[side_a][:, None] + rvdw_all[side_b][None, :]  # [Na, Nb]
+ 200:     qa_qb = g_charges[side_a][:, None] * g_charges[side_b][None, :]  # [Na, Nb]
+ 201:     mask_hb = (donor_h[side_a][:, None] & acceptor[side_b][None, :]) | (
+ 202:         acceptor[side_a][:, None] & donor_h[side_b][None, :]
+ 203:     )
+ 204: 
+ 205:     P = len(angles_rad)
+ 206:     raw = np.zeros((P, N_RAW_3D), dtype=np.float64)
+ 207: 
+ 208:     # (a) Multi-scale soft steric repulsion (6 channels)
+ 209:     rep6 = np.minimum((r_sum[None, :, :] / np.maximum(dist, 0.4)) ** 6, 50.0)
+ 210:     ovlp = _softplus((r_sum[None, :, :] - dist) / 0.25)
+ 211: 
+ 212:     raw[:, 0] = np.log1p(np.sum(rep6 * mask_hh[None, :, :], axis=(1, 2)))
+ 213:     raw[:, 1] = np.log1p(np.sum(rep6 * mask_hx[None, :, :], axis=(1, 2)))
+ 214:     raw[:, 2] = np.log1p(np.sum(rep6 * mask_xx[None, :, :], axis=(1, 2)))
+ 215:     raw[:, 3] = np.log1p(np.sum(ovlp * mask_hh[None, :, :], axis=(1, 2)))
+ 216:     raw[:, 4] = np.log1p(np.sum(ovlp * mask_hx[None, :, :], axis=(1, 2)))
+ 217:     raw[:, 5] = np.log1p(np.sum(ovlp * mask_xx[None, :, :], axis=(1, 2)))
+ 218: 
+ 219:     # (b) Inverse minimum cross-side distances (2 channels)
+ 220:     if mask_hh.any():
+ 221:         dist_hh = np.where(mask_hh[None, :, :], dist, 1e6)
+ 222:         r_min_heavy = dist_hh.min(axis=(1, 2))
+ 223:         raw[:, 6] = 1.0 / np.maximum(r_min_heavy, 0.5)
+ 224:     else:
+ 225:         raw[:, 6] = 0.0
+ 226:     r_min_all = dist.min(axis=(1, 2))
+ 227:     raw[:, 7] = 1.0 / np.maximum(r_min_all, 0.5)
+ 228: 
+ 229:     # (c) Smooth 8-bin distance RBF histogram in [1.5, 5.5] A (8 channels)
+ 230:     inv_2s2 = 0.5 / (RBF_SIGMA ** 2)
+ 231:     for k_i, ctr in enumerate(RBF_CENTERS):
+ 232:         rbf_val = np.exp(-inv_2s2 * ((dist - float(ctr)) ** 2))
+ 233:         raw[:, 8 + k_i] = np.log1p(np.sum(rbf_val, axis=(1, 2)))
+ 234: 
+ 235:     # (d) Polarity, electrostatics (separate rep/att) & smooth H-bond radar (3 channels)
+ 236:     coul = qa_qb[None, :, :] / np.maximum(dist, 1.2)
+ 237:     raw[:, 16] = np.log1p(np.sum(np.clip(coul, 0.0, 2.0), axis=(1, 2)))
+ 238:     raw[:, 17] = np.log1p(np.sum(np.clip(-coul, 0.0, 2.0), axis=(1, 2)))
+ 239:     if mask_hb.any():
+ 240:         hb_w = _sigmoid((dist - 1.4) / 0.15) * _sigmoid((3.2 - dist) / 0.25)
+ 241:         raw[:, 18] = np.log1p(np.sum(hb_w * mask_hb[None, :, :], axis=(1, 2)))
+ 242:     else:
+ 243:         raw[:, 18] = 0.0
+ 244: 
+ 245:     # Combine raw + zero-gauge relative (subtract per-channel min across 24 angles)
+ 246:     rel = raw - raw.min(axis=0, keepdims=True)
+ 247:     feat = np.concatenate([raw, rel], axis=-1)
+ 248:     feat = np.nan_to_num(feat, nan=0.0, posinf=20.0, neginf=-20.0)
+ 249:     feat = np.clip(feat, -20.0, 20.0).astype(np.float32)
+ 250:     return feat, 1
+ 251: 
+
+# === reverse_batch_3dlite & GrappaGPS3DLite (k=1..6 Fourier fusion + k=1..11 residual + achiral protection) | source: benchmark_70k/02_src_models_and_training/v2_3dlite/model_3dlite.py (L32-L200) ===
+  32: def reverse_batch_3dlite(batch: Dict[str, torch.Tensor]) -> Dict[str, torch.Tensor]:
+  33:     """Axis-reversal transform for a 2D + 3D-Lite batch.
+  34: 
+  35:     Reverses 2D torsion indices, torsion bonds, and side_id (0 <-> 1);
+  36:     radar_3d and split_valid are already strictly invariant (and verified
+  37:     at extraction time from reversed torsion indices on the 3D conformer).
+  38:     """
+  39:     return reverse_batch_axis(batch)
+  40: 
+  41: 
+  42: class GrappaGPS3DLite(nn.Module):
+  43:     """2D GrappaGPS backbone fused with 24-angle rigid-rotation 3D-Lite radar."""
+  44: 
+  45:     def __init__(
+  46:         self,
+  47:         radar_dim: int = 38,
+  48:         radar_hidden: int = 48,
+  49:         fourier_ch: int = 16,
+  50:         num_harmonics: int = 6,
+  51:         dropout: float = 0.05,
+  52:         feat_mean: Optional[torch.Tensor] = None,
+  53:         feat_std: Optional[torch.Tensor] = None,
+  54:     ) -> None:
+  55:         super().__init__()
+  56:         self.radar_dim = radar_dim
+  57:         self.num_harmonics = num_harmonics
+  58: 
+  59:         # 2D GrappaGPS backbone (identical architecture to V1)
+  60:         self.backbone = GrappaGPS(
+  61:             node_dim=32,
+  62:             edge_dim=10,
+  63:             hidden=64,
+  64:             dmpnn_layers=3,
+  65:             gps_layers=2,
+  66:             num_heads=4,
+  67:             latent_dim=32,
+  68:             num_harmonics=num_harmonics,
+  69:             dropout=dropout,
+  70:         )
+  71: 
+  72:         # Train-only feature standardization buffers (frozen, non-trainable)
+  73:         self.register_buffer(
+  74:             "feat_mean",
+  75:             torch.zeros(radar_dim, dtype=torch.float32) if feat_mean is None else feat_mean.clone().float(),
+  76:         )
+  77:         self.register_buffer(
+  78:             "feat_std",
+  79:             torch.ones(radar_dim, dtype=torch.float32) if feat_std is None else feat_std.clone().float().clamp(min=1e-3),
+  80:         )
+  81: 
+  82:         # Shared per-angle 3D-Lite encoder conditioned on molecular 2D latent z_m
+  83:         self.z_ctx_proj = nn.Sequential(nn.Linear(32, 32), nn.LayerNorm(32), nn.SiLU())
+  84:         self.radar_in_norm = nn.LayerNorm(radar_dim)
+  85:         self.radar_enc = nn.Sequential(
+  86:             nn.Linear(radar_dim + 32, radar_hidden),
+  87:             nn.LayerNorm(radar_hidden),
+  88:             nn.SiLU(),
+  89:             nn.Dropout(dropout),
+  90:             nn.Linear(radar_hidden, radar_hidden),
+  91:             nn.LayerNorm(radar_hidden),
+  92:             nn.SiLU(),
+  93:         )
+  94: 
+  95:         # Pathway (a): Native-angle Fourier projection fusion (k = 1..6)
+  96:         self.harm_feat = nn.Linear(radar_hidden, fourier_ch)
+  97:         self.cos_proj_head = nn.Sequential(
+  98:             nn.Linear(fourier_ch, fourier_ch),
+  99:             nn.SiLU(),
+ 100:             nn.Linear(fourier_ch, 1),
+ 101:         )
+ 102:         self.sin_proj_head = nn.Sequential(
+ 103:             nn.Linear(fourier_ch, fourier_ch),
+ 104:             nn.SiLU(),
+ 105:             nn.Linear(fourier_ch, 1),
+ 106:         )
+ 107:         # 3D-aware chiral / phase-asymmetry gate combining z_m, has_chiral, 3D odd strength, split_valid
+ 108:         self.gate_3d_net = nn.Sequential(
+ 109:             nn.Linear(32 + 1 + 2, 16),
+ 110:             nn.SiLU(),
+ 111:             nn.Linear(16, 1),
+ 112:         )
+ 113:         self.odd_3d_direct_scale = nn.Parameter(torch.tensor(0.5, dtype=torch.float32))
+ 114: 
+ 115:         # Pathway (b): Smooth gated pointwise residual branch DeltaE_3d(phi_m) for >k=6 sharp steric spikes
+ 116:         self.pointwise_head = nn.Sequential(
+ 117:             nn.Linear(radar_hidden, 24),
+ 118:             nn.SiLU(),
+ 119:             nn.Linear(24, 1),
+ 120:         )
+ 121:         self.pointwise_gate_net = nn.Sequential(
+ 122:             nn.Linear(32 + radar_hidden, 16),
+ 123:             nn.SiLU(),
+ 124:             nn.Linear(16, 1),
+ 125:         )
+ 126:         # Initialize residual scale small so training smoothly builds on Fourier backbone
+ 127:         self.pointwise_scale = nn.Parameter(torch.tensor(0.25, dtype=torch.float32))
+ 128: 
+ 129:     def forward(self, batch: Dict[str, torch.Tensor]) -> Dict[str, Optional[torch.Tensor]]:
+ 130:         bb_out = self.backbone(batch)
+ 131:         z_m = bb_out["z_m"]                  # [B, 32]
+ 132:         bb_coeffs = bb_out["coeffs"]         # [B, 12] (c_even_2d, bb_gate * c_odd_2d)
+ 133:         angles_rad = batch["angles_rad"]     # [B, 24]
+ 134:         has_chiral = batch["meta"][:, 1:2]   # [B, 1]
+ 135: 
+ 136:         radar = batch["radar_3d"]            # [B, 24, 38]
+ 137:         split_valid = batch["split_valid"].to(radar.dtype).unsqueeze(-1)  # [B, 1]
+ 138: 
+ 139:         # Standardize & clamp bounded 3D-Lite features
+ 140:         r_std = ((radar - self.feat_mean.view(1, 1, -1)) / self.feat_std.view(1, 1, -1)).clamp(-8.0, 8.0)
+ 141:         r_norm = self.radar_in_norm(r_std) * split_valid.unsqueeze(-1)
+ 142: 
+ 143:         z_ctx = self.z_ctx_proj(z_m).unsqueeze(1).expand(-1, radar.shape[1], -1)  # [B, 24, 32]
+ 144:         h_3d = self.radar_enc(torch.cat([r_norm, z_ctx], dim=-1)) * split_valid.unsqueeze(-1)  # [B, 24, H]
+ 145: 
+ 146:         # Exact native-angle Fourier basis [B, 12, 24]
+ 147:         basis = fourier_basis(angles_rad, self.num_harmonics)
+ 148:         cos_b = basis[:, : self.num_harmonics, :]  # [B, 6, 24]
+ 149:         sin_b = basis[:, self.num_harmonics :, :]  # [B, 6, 24]
+ 150: 
+ 151:         # Pathway (a): Project encoded 3D radar onto k=1..6 cos & sin harmonics
+ 152:         f_h = self.harm_feat(h_3d)  # [B, 24, C]
+ 153:         proj_cos = torch.einsum("bkp,bpc->bkc", cos_b, f_h) * (2.0 / 24.0)  # [B, 6, C]
+ 154:         proj_sin = torch.einsum("bkp,bpc->bkc", sin_b, f_h) * (2.0 / 24.0)  # [B, 6, C]
+ 155: 
+ 156:         dc_even = self.cos_proj_head(proj_cos).squeeze(-1) * split_valid  # [B, 6]
+ 157:         dc_odd = self.sin_proj_head(proj_sin).squeeze(-1) * split_valid   # [B, 6]
+ 158: 
+ 159:         # 3D odd-harmonic asymmetry indicator feeds the soft chiral gate
+ 160:         odd_strength_3d = proj_sin.abs().mean(dim=(1, 2)).unsqueeze(-1) * split_valid  # [B, 1]
+ 161:         gate_3d = torch.sigmoid(
+ 162:             self.gate_3d_net(torch.cat([z_m, has_chiral, odd_strength_3d, split_valid], dim=-1))
+ 163:         )  # [B, 1]
+ 164: 
+ 165:         # Fuse 2D backbone harmonics + 3D-Lite Fourier projections
+ 166:         # Direct 3D odd-harmonic bypass is restricted to chiral molecules (has_chiral == 1);
+ 167:         # achiral molecules stay strictly regulated by soft gate_3d to prevent single-conformer mirror noise.
+ 168:         c_even_2d = self.backbone.head_even(z_m)
+ 169:         c_odd_2d = self.backbone.head_odd(z_m)
+ 170:         c_even = c_even_2d + dc_even
+ 171:         c_odd = gate_3d * (c_odd_2d + dc_odd) + (self.odd_3d_direct_scale * has_chiral * split_valid) * dc_odd
+ 172:         coeffs = torch.cat([c_even, c_odd], dim=-1)  # [B, 12]
+ 173: 
+ 174:         pred_fourier = torch.einsum("bc,bcp->bp", coeffs, basis)  # [B, 24]
+ 175: 
+ 176:         # Pathway (b): Smooth gated pointwise residual DeltaE_3d(phi_m) with k=1..11 even/odd decomposition
+ 177:         h_pool = h_3d.mean(dim=1)  # [B, H]
+ 178:         pw_gate = torch.sigmoid(self.pointwise_gate_net(torch.cat([z_m, h_pool], dim=-1)))  # [B, 1]
+ 179:         delta_e_3d = self.pointwise_head(h_3d).squeeze(-1)  # [B, 24]
+ 180: 
+ 181:         de_ctr = delta_e_3d - delta_e_3d.mean(dim=-1, keepdim=True)
+ 182:         basis11 = fourier_basis(angles_rad, 11)  # [B, 22, 24]
+ 183:         cos11, sin11 = basis11[:, :11, :], basis11[:, 11:, :]
+ 184:         a_even11 = torch.einsum("bkp,bp->bk", cos11, de_ctr) * (2.0 / 24.0)
+ 185:         b_odd11 = torch.einsum("bkp,bp->bk", sin11, de_ctr) * (2.0 / 24.0)
+ 186:         delta_even = torch.einsum("bk,bkp->bp", a_even11, cos11)
+ 187:         delta_odd = torch.einsum("bk,bkp->bp", b_odd11, sin11)
+ 188:         delta_e_sym = delta_even + gate_3d * delta_odd
+ 189: 
+ 190:         pred_raw = pred_fourier + (split_valid * pw_gate * self.pointwise_scale) * delta_e_sym
+ 191: 
+ 192:         return {
+ 193:             "pred_raw": pred_raw,
+ 194:             "pred_fourier": pred_fourier,
+ 195:             "delta_e_3d": delta_e_sym,
+ 196:             "coeffs": coeffs,
+ 197:             "z_m": z_m,
+ 198:             "gate": gate_3d,
+ 199:             "bb_coeffs": bb_coeffs,
+ 200:         }
+

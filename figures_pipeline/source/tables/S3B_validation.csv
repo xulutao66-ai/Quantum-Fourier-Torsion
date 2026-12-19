@@ -1,0 +1,6 @@
+source,line,model,params,curve_mae,rmse,low_mae,achiral,chiral,median_span_ratio,e2e_ms
+tabS1_to_S4_supplementary.tex,83,V1 GrappaGPS (10k s42),232086,6.2148,9.6028,2.8073,5.7888,6.7612,0.9093,0.87
+tabS1_to_S4_supplementary.tex,84,V2.0 GrappaGPS-3D-Lite 1-conf (10k s42),243705,5.7784,8.8967,2.4998,5.5093,6.1235,0.9016,35.67
+tabS1_to_S4_supplementary.tex,85,V2.1 GrappaGPS-3D-Lite 3-conf+chiral (10k s42),246045,5.8697,9.0304,2.4328,5.6322,6.1742,0.8825,87.58
+tabS1_to_S4_supplementary.tex,86,V2.0-QFH StageA_Frozen_3seed_mean,1143,4.8720,7.7817,1.9273,4.4095,5.4650,0.8926,
+tabS1_to_S4_supplementary.tex,87,V2.0-QFH StageB_E2E_3seed_mean,244452,4.8141,7.6975,1.9188,4.3361,5.4270,0.9069,

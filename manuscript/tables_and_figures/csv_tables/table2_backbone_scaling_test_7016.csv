@@ -1,0 +1,9 @@
+model,scale,seeds,n_seeds,params,curve_MAE_mean,curve_MAE_std,curve_RMSE_mean,low_mae_1RT_mean,span_ratio_median_mean,curve_bias_mean,achiral_MAE_mean,chiral_MAE_mean,cross_shard_pilot_MAE_mean,source_file
+LegacyAxisGNN,train_2k,42,1,14796,8.2502,0.0,12.7424,4.1642,0.8328,-3.7427,8.1503,8.3752,7.2638,benchmark_70k/final_release/final_test_summary.json
+LegacyAxisGNN,train_10k,"42,43,44",3,14796,6.9055,0.0554,10.9931,3.1698,0.8834,-2.8305,6.6951,7.1686,5.9535,benchmark_70k/final_release/final_test_summary.json
+LegacyAxisGNN,train_full,"42,43,44",3,14796,6.2087,0.0704,10.0418,2.6082,0.8944,-2.4677,5.8122,6.7046,5.5443,benchmark_70k/final_release/final_test_summary.json
+GrappaGPS,train_2k,"42,43,44",3,232086,7.7778,0.1305,12.0739,3.7838,0.8624,-3.1358,7.5972,8.0036,6.7281,benchmark_70k/final_release/final_test_summary.json
+GrappaGPS,train_10k,"42,43,44",3,232086,6.2629,0.1096,10.074,2.6721,0.9057,-2.1201,5.8978,6.7193,5.4483,benchmark_70k/final_release/final_test_summary.json
+GrappaGPS,train_full,"42,43,44",3,232086,5.2689,0.0131,8.909,2.0115,0.9273,-1.7849,4.595,6.1115,4.8204,benchmark_70k/final_release/final_test_summary.json
+GrappaGPS-3D-Lite (V2.0),train_full,"42,123,2026",3,243705,4.8127,0.0132,8.2546,1.819,0.9319,-1.2507,4.3997,5.3291,4.2391,benchmark_70k/v2_3dlite/final_test_release/v2_final_blind_test_summary.json
+GrappaGPS-3D-Lite (V2.0 Ensemble),train_full,"42,123,2026",3,243705,4.6511,0.0,8.0954,1.6851,0.9281,-1.3883,4.2222,5.1873,4.1399,benchmark_70k/v2_3dlite/final_test_release/v2_final_blind_test_summary.json

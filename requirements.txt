@@ -1,0 +1,23 @@
+# Primary Python 3.12 environment for internal models, 3D-Lite feature extraction,
+# statistical audits, figure generation, and MMFF94s benchmarks.
+# Exact versions recorded on macOS 12.7.6 (x86_64, CPU-only, 2 threads):
+torch==2.14.1
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.1
+rdkit==2026.3.5
+matplotlib==3.11.2
+h5py==3.16.0
+psutil==7.2.2
+
+# Verified during package QA on Python 3.12.16
+PyMuPDF==1.28.2
+Pillow==13.0.0
+svglib==2.6.0
+reportlab==5.1.3
+
+# Optional for Step 6 OpenFF Sage 2.3.0 external baseline (typically installed via conda-forge):
+# openff-toolkit==0.19.0
+# openff-interchange==0.5.5
+# openff-forcefields
+# openmm==8.6.1

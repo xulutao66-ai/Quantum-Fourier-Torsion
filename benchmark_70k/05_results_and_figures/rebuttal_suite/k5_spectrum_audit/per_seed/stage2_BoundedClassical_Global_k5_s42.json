@@ -1,0 +1,62 @@
+{
+  "arm": "BoundedClassical_Global_k5",
+  "seed": 42,
+  "params": 1149,
+  "epochs": 100,
+  "lr_mode": "grouped_3e-3_1e-2",
+  "best_epoch": 90,
+  "elapsed_sec": 199.6,
+  "val_best": {
+    "n_valid": 7016,
+    "n_total": 7016,
+    "coverage_pct": 100.0,
+    "curve_MAE": 5.2408,
+    "curve_MAE_median": 4.3363,
+    "curve_RMSE": 8.4846,
+    "low_mae_1RT": 1.9914,
+    "Pearson_r": 0.7445,
+    "Pearson_r_median": 0.8626,
+    "Pearson_r_gt_0.9_pct": 43.29,
+    "barrier_MAE": 7.128,
+    "barrier_MAE_median": 4.5064,
+    "minima_angle_err_deg": 65.05,
+    "minima_hit_15deg_pct": 37.91,
+    "boltzmann_JSD_298K": 0.2099,
+    "boltzmann_JSD_298K_median": 0.1427,
+    "span_ratio_mean": 0.9477,
+    "span_ratio_median": 0.9226,
+    "curve_bias": -1.7717
+  },
+  "test_metrics": {
+    "n_valid": 7016,
+    "n_total": 7016,
+    "coverage_pct": 100.0,
+    "curve_MAE": 5.3015,
+    "curve_MAE_median": 4.3024,
+    "curve_RMSE": 8.964,
+    "low_mae_1RT": 1.9353,
+    "Pearson_r": 0.7366,
+    "Pearson_r_median": 0.8608,
+    "Pearson_r_gt_0.9_pct": 43.24,
+    "barrier_MAE": 7.1026,
+    "barrier_MAE_median": 4.4719,
+    "minima_angle_err_deg": 67.44,
+    "minima_hit_15deg_pct": 36.05,
+    "boltzmann_JSD_298K": 0.2148,
+    "boltzmann_JSD_298K_median": 0.1479,
+    "span_ratio_mean": 0.9384,
+    "span_ratio_median": 0.9182,
+    "curve_bias": -1.96,
+    "chiral_MAE": 6.1114,
+    "achiral_MAE": 4.6536,
+    "Q4_curve_MAE": 7.5559
+  },
+  "scale_audit": {
+    "learned_scales": [
+      52.2125,
+      21.4156
+    ],
+    "physical_upper_bound_2s_kj": 104.425,
+    "pct_test_exceeding_2s_all": 0.43
+  }
+}

@@ -1,0 +1,5 @@
+arm,n_seeds,params,curve_MAE_mean,curve_MAE_std,curve_RMSE_mean,curve_RMSE_std,low_mae_1RT_mean,low_mae_1RT_std,barrier_MAE_mean,barrier_MAE_std,Q4_curve_MAE_mean,Q4_curve_MAE_std,span_ratio_median_mean,span_ratio_median_std,curve_bias_mean,curve_bias_std,boltzmann_JSD_298K_mean,boltzmann_JSD_298K_std,chiral_MAE_mean,chiral_MAE_std,achiral_MAE_mean,achiral_MAE_std,val_curve_MAE_mean
+BoundedClassical_Global,3,1141,5.2923,0.0229,8.975,0.0313,1.9829,0.017,7.0291,0.0766,7.5584,0.0539,0.9209,0.0022,-1.9289,0.0228,0.2155,0.001,6.1073,0.0091,4.6403,0.0348,5.2366
+BoundedClassical_DynAmp,3,1143,5.3105,0.0271,8.9988,0.0402,1.9698,0.0102,6.9788,0.1212,7.5682,0.0673,0.9293,0.0043,-1.9395,0.0154,0.215,0.0012,6.1288,0.0108,4.6559,0.0439,5.2589
+SymPhysQFH_1Scalar_100ep,3,1138,5.6581,0.0943,9.3025,0.1038,2.1743,0.1132,8.279,0.3716,8.2399,0.1434,0.8804,0.0083,-2.0128,0.0187,0.2299,0.0047,6.4328,0.0728,5.0383,0.1117,5.6107
+SymPhysQFH_2Scalar_100ep,3,1139,5.6566,0.08,9.2871,0.0847,2.2206,0.0868,8.4305,0.2963,8.1639,0.1035,0.8797,0.0067,-2.0033,0.0347,0.2317,0.0029,6.4241,0.0653,5.0427,0.0952,5.6003

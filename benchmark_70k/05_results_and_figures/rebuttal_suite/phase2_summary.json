@@ -1,0 +1,884 @@
+{
+  "finished_at": "2026-12-15 00:23:42",
+  "elapsed_min": 313.3,
+  "seeds": [
+    42,
+    43,
+    44,
+    123,
+    2026
+  ],
+  "epochs": 100,
+  "by_n_train": {
+    "50": {
+      "models": {
+        "FourierMLPHead": {
+          "curve_MAE_mean": 11.389,
+          "curve_MAE_std": 0.1138,
+          "low_mae_1RT_mean": 5.2585,
+          "low_mae_1RT_std": 0.4133,
+          "barrier_MAE_mean": 25.3387,
+          "barrier_MAE_std": 0.6572,
+          "chiral_MAE_mean": 12.1194,
+          "chiral_MAE_std": 0.1562,
+          "achiral_MAE_mean": 10.8048,
+          "achiral_MAE_std": 0.1016,
+          "boltzmann_JSD_298K_mean": 0.522,
+          "boltzmann_JSD_298K_std": 0.0176
+        },
+        "SymPhysQFHHead": {
+          "curve_MAE_mean": 10.9729,
+          "curve_MAE_std": 0.3224,
+          "low_mae_1RT_mean": 5.8813,
+          "low_mae_1RT_std": 0.3523,
+          "barrier_MAE_mean": 22.3725,
+          "barrier_MAE_std": 1.2982,
+          "chiral_MAE_mean": 11.5079,
+          "chiral_MAE_std": 0.34,
+          "achiral_MAE_mean": 10.545,
+          "achiral_MAE_std": 0.3196,
+          "boltzmann_JSD_298K_mean": 0.5181,
+          "boltzmann_JSD_298K_std": 0.031
+        },
+        "SymPhysQFHHeadDynAmp": {
+          "curve_MAE_mean": 11.2354,
+          "curve_MAE_std": 0.2128,
+          "low_mae_1RT_mean": 5.4886,
+          "low_mae_1RT_std": 0.2861,
+          "barrier_MAE_mean": 24.142,
+          "barrier_MAE_std": 1.2536,
+          "chiral_MAE_mean": 11.9213,
+          "chiral_MAE_std": 0.2288,
+          "achiral_MAE_mean": 10.6867,
+          "achiral_MAE_std": 0.2001,
+          "boltzmann_JSD_298K_mean": 0.5141,
+          "boltzmann_JSD_298K_std": 0.0267
+        }
+      },
+      "bootstrap": {
+        "QFH_DynAmp_vs_FourierMLP": {
+          "curve_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": -0.1537,
+            "ci95_low": -0.1758,
+            "ci95_high": -0.1311,
+            "P_boot": 1.0,
+            "win_rate_pct": 54.75
+          },
+          "MAE_1RT": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": 0.2301,
+            "ci95_low": 0.1927,
+            "ci95_high": 0.2701,
+            "P_boot": 0.0,
+            "win_rate_pct": 51.51
+          },
+          "barrier_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": -1.1968,
+            "ci95_low": -1.2358,
+            "ci95_high": -1.1531,
+            "P_boot": 1.0,
+            "win_rate_pct": 86.82
+          },
+          "chiral_MAE": {
+            "n_scans": 3118,
+            "n_groups": 2799,
+            "n_boot": 5000,
+            "delta": -0.1981,
+            "ci95_low": -0.2293,
+            "ci95_high": -0.165,
+            "P_boot": 1.0,
+            "win_rate_pct": 57.54
+          }
+        },
+        "QFH_DynAmp_vs_QFH_Global": {
+          "curve_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": 0.2624,
+            "ci95_low": 0.2324,
+            "ci95_high": 0.2917,
+            "P_boot": 0.0,
+            "win_rate_pct": 40.32
+          },
+          "MAE_1RT": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": -0.3927,
+            "ci95_low": -0.4484,
+            "ci95_high": -0.3373,
+            "P_boot": 1.0,
+            "win_rate_pct": 59.15
+          },
+          "barrier_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": 1.7694,
+            "ci95_low": 1.6947,
+            "ci95_high": 1.8453,
+            "P_boot": 0.0,
+            "win_rate_pct": 32.24
+          },
+          "chiral_MAE": {
+            "n_scans": 3118,
+            "n_groups": 2799,
+            "n_boot": 5000,
+            "delta": 0.4134,
+            "ci95_low": 0.3763,
+            "ci95_high": 0.4496,
+            "P_boot": 0.0,
+            "win_rate_pct": 33.96
+          }
+        },
+        "QFH_Global_vs_FourierMLP": {
+          "curve_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": -0.4161,
+            "ci95_low": -0.4598,
+            "ci95_high": -0.3717,
+            "P_boot": 1.0,
+            "win_rate_pct": 55.0
+          },
+          "MAE_1RT": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": 0.6228,
+            "ci95_low": 0.5687,
+            "ci95_high": 0.6761,
+            "P_boot": 0.0,
+            "win_rate_pct": 45.2
+          },
+          "barrier_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": -2.9663,
+            "ci95_low": -3.0711,
+            "ci95_high": -2.8638,
+            "P_boot": 1.0,
+            "win_rate_pct": 78.09
+          },
+          "chiral_MAE": {
+            "n_scans": 3118,
+            "n_groups": 2799,
+            "n_boot": 5000,
+            "delta": -0.6114,
+            "ci95_low": -0.671,
+            "ci95_high": -0.55,
+            "P_boot": 1.0,
+            "win_rate_pct": 58.5
+          }
+        }
+      }
+    },
+    "100": {
+      "models": {
+        "FourierMLPHead": {
+          "curve_MAE_mean": 11.0036,
+          "curve_MAE_std": 0.1462,
+          "low_mae_1RT_mean": 6.1691,
+          "low_mae_1RT_std": 0.4785,
+          "barrier_MAE_mean": 22.4546,
+          "barrier_MAE_std": 0.8487,
+          "chiral_MAE_mean": 11.6248,
+          "chiral_MAE_std": 0.171,
+          "achiral_MAE_mean": 10.5067,
+          "achiral_MAE_std": 0.1364,
+          "boltzmann_JSD_298K_mean": 0.5519,
+          "boltzmann_JSD_298K_std": 0.0243
+        },
+        "SymPhysQFHHead": {
+          "curve_MAE_mean": 10.2912,
+          "curve_MAE_std": 0.1886,
+          "low_mae_1RT_mean": 5.0729,
+          "low_mae_1RT_std": 0.3731,
+          "barrier_MAE_mean": 20.5682,
+          "barrier_MAE_std": 0.6725,
+          "chiral_MAE_mean": 10.9,
+          "chiral_MAE_std": 0.2348,
+          "achiral_MAE_mean": 9.8042,
+          "achiral_MAE_std": 0.1578,
+          "boltzmann_JSD_298K_mean": 0.4626,
+          "boltzmann_JSD_298K_std": 0.0165
+        },
+        "SymPhysQFHHeadDynAmp": {
+          "curve_MAE_mean": 11.0619,
+          "curve_MAE_std": 0.3695,
+          "low_mae_1RT_mean": 5.8235,
+          "low_mae_1RT_std": 0.3192,
+          "barrier_MAE_mean": 21.6767,
+          "barrier_MAE_std": 0.5331,
+          "chiral_MAE_mean": 11.7174,
+          "chiral_MAE_std": 0.4226,
+          "achiral_MAE_mean": 10.5376,
+          "achiral_MAE_std": 0.3284,
+          "boltzmann_JSD_298K_mean": 0.533,
+          "boltzmann_JSD_298K_std": 0.043
+        }
+      },
+      "bootstrap": {
+        "QFH_DynAmp_vs_FourierMLP": {
+          "curve_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": 0.0583,
+            "ci95_low": 0.0385,
+            "ci95_high": 0.0782,
+            "P_boot": 0.0,
+            "win_rate_pct": 48.02
+          },
+          "MAE_1RT": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": -0.3456,
+            "ci95_low": -0.394,
+            "ci95_high": -0.2969,
+            "P_boot": 1.0,
+            "win_rate_pct": 63.93
+          },
+          "barrier_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": -0.7779,
+            "ci95_low": -0.8304,
+            "ci95_high": -0.7249,
+            "P_boot": 1.0,
+            "win_rate_pct": 68.84
+          },
+          "chiral_MAE": {
+            "n_scans": 3118,
+            "n_groups": 2799,
+            "n_boot": 5000,
+            "delta": 0.0925,
+            "ci95_low": 0.0625,
+            "ci95_high": 0.1216,
+            "P_boot": 0.0,
+            "win_rate_pct": 48.65
+          }
+        },
+        "QFH_DynAmp_vs_QFH_Global": {
+          "curve_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": 0.7707,
+            "ci95_low": 0.7346,
+            "ci95_high": 0.807,
+            "P_boot": 0.0,
+            "win_rate_pct": 29.68
+          },
+          "MAE_1RT": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": 0.7506,
+            "ci95_low": 0.6886,
+            "ci95_high": 0.8103,
+            "P_boot": 0.0,
+            "win_rate_pct": 28.81
+          },
+          "barrier_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": 1.1085,
+            "ci95_low": 1.0425,
+            "ci95_high": 1.1769,
+            "P_boot": 0.0,
+            "win_rate_pct": 34.14
+          },
+          "chiral_MAE": {
+            "n_scans": 3118,
+            "n_groups": 2799,
+            "n_boot": 5000,
+            "delta": 0.8173,
+            "ci95_low": 0.7663,
+            "ci95_high": 0.8701,
+            "P_boot": 0.0,
+            "win_rate_pct": 30.05
+          }
+        },
+        "QFH_Global_vs_FourierMLP": {
+          "curve_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": -0.7124,
+            "ci95_low": -0.7576,
+            "ci95_high": -0.6682,
+            "P_boot": 1.0,
+            "win_rate_pct": 62.13
+          },
+          "MAE_1RT": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": -1.0961,
+            "ci95_low": -1.1594,
+            "ci95_high": -1.0332,
+            "P_boot": 1.0,
+            "win_rate_pct": 75.24
+          },
+          "barrier_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": -1.8864,
+            "ci95_low": -1.9762,
+            "ci95_high": -1.7928,
+            "P_boot": 1.0,
+            "win_rate_pct": 71.61
+          },
+          "chiral_MAE": {
+            "n_scans": 3118,
+            "n_groups": 2799,
+            "n_boot": 5000,
+            "delta": -0.7248,
+            "ci95_low": -0.7888,
+            "ci95_high": -0.6638,
+            "P_boot": 1.0,
+            "win_rate_pct": 60.17
+          }
+        }
+      }
+    },
+    "250": {
+      "models": {
+        "FourierMLPHead": {
+          "curve_MAE_mean": 10.4156,
+          "curve_MAE_std": 0.3131,
+          "low_mae_1RT_mean": 5.7728,
+          "low_mae_1RT_std": 0.2109,
+          "barrier_MAE_mean": 19.3447,
+          "barrier_MAE_std": 1.1222,
+          "chiral_MAE_mean": 11.005,
+          "chiral_MAE_std": 0.3563,
+          "achiral_MAE_mean": 9.9442,
+          "achiral_MAE_std": 0.2868,
+          "boltzmann_JSD_298K_mean": 0.5156,
+          "boltzmann_JSD_298K_std": 0.0087
+        },
+        "SymPhysQFHHead": {
+          "curve_MAE_mean": 9.9359,
+          "curve_MAE_std": 0.2724,
+          "low_mae_1RT_mean": 4.8913,
+          "low_mae_1RT_std": 0.3666,
+          "barrier_MAE_mean": 19.9638,
+          "barrier_MAE_std": 0.6278,
+          "chiral_MAE_mean": 10.4855,
+          "chiral_MAE_std": 0.3518,
+          "achiral_MAE_mean": 9.4963,
+          "achiral_MAE_std": 0.2125,
+          "boltzmann_JSD_298K_mean": 0.4416,
+          "boltzmann_JSD_298K_std": 0.0258
+        },
+        "SymPhysQFHHeadDynAmp": {
+          "curve_MAE_mean": 9.9913,
+          "curve_MAE_std": 0.5118,
+          "low_mae_1RT_mean": 5.5365,
+          "low_mae_1RT_std": 0.1875,
+          "barrier_MAE_mean": 17.7345,
+          "barrier_MAE_std": 0.4929,
+          "chiral_MAE_mean": 10.4341,
+          "chiral_MAE_std": 0.5778,
+          "achiral_MAE_mean": 9.6372,
+          "achiral_MAE_std": 0.4633,
+          "boltzmann_JSD_298K_mean": 0.4897,
+          "boltzmann_JSD_298K_std": 0.0318
+        }
+      },
+      "bootstrap": {
+        "QFH_DynAmp_vs_FourierMLP": {
+          "curve_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": -0.4243,
+            "ci95_low": -0.4614,
+            "ci95_high": -0.3867,
+            "P_boot": 1.0,
+            "win_rate_pct": 56.01
+          },
+          "MAE_1RT": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": -0.2363,
+            "ci95_low": -0.2928,
+            "ci95_high": -0.1766,
+            "P_boot": 1.0,
+            "win_rate_pct": 58.34
+          },
+          "barrier_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": -1.6102,
+            "ci95_low": -1.6985,
+            "ci95_high": -1.522,
+            "P_boot": 1.0,
+            "win_rate_pct": 67.6
+          },
+          "chiral_MAE": {
+            "n_scans": 3118,
+            "n_groups": 2799,
+            "n_boot": 5000,
+            "delta": -0.5709,
+            "ci95_low": -0.6284,
+            "ci95_high": -0.5127,
+            "P_boot": 1.0,
+            "win_rate_pct": 57.92
+          }
+        },
+        "QFH_DynAmp_vs_QFH_Global": {
+          "curve_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": 0.0555,
+            "ci95_low": 0.0256,
+            "ci95_high": 0.0851,
+            "P_boot": 0.0,
+            "win_rate_pct": 46.54
+          },
+          "MAE_1RT": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": 0.6452,
+            "ci95_low": 0.5732,
+            "ci95_high": 0.7168,
+            "P_boot": 0.0,
+            "win_rate_pct": 35.08
+          },
+          "barrier_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": -2.2292,
+            "ci95_low": -2.3518,
+            "ci95_high": -2.0987,
+            "P_boot": 1.0,
+            "win_rate_pct": 67.86
+          },
+          "chiral_MAE": {
+            "n_scans": 3118,
+            "n_groups": 2799,
+            "n_boot": 5000,
+            "delta": -0.0514,
+            "ci95_low": -0.0951,
+            "ci95_high": -0.0076,
+            "P_boot": 0.989,
+            "win_rate_pct": 49.2
+          }
+        },
+        "QFH_Global_vs_FourierMLP": {
+          "curve_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": -0.4798,
+            "ci95_low": -0.5079,
+            "ci95_high": -0.451,
+            "P_boot": 1.0,
+            "win_rate_pct": 65.42
+          },
+          "MAE_1RT": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": -0.8814,
+            "ci95_low": -0.9523,
+            "ci95_high": -0.8115,
+            "P_boot": 1.0,
+            "win_rate_pct": 66.69
+          },
+          "barrier_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": 0.619,
+            "ci95_low": 0.5433,
+            "ci95_high": 0.6959,
+            "P_boot": 0.0,
+            "win_rate_pct": 42.69
+          },
+          "chiral_MAE": {
+            "n_scans": 3118,
+            "n_groups": 2799,
+            "n_boot": 5000,
+            "delta": -0.5195,
+            "ci95_low": -0.5631,
+            "ci95_high": -0.4756,
+            "P_boot": 1.0,
+            "win_rate_pct": 66.74
+          }
+        }
+      }
+    },
+    "500": {
+      "models": {
+        "FourierMLPHead": {
+          "curve_MAE_mean": 9.1786,
+          "curve_MAE_std": 0.2266,
+          "low_mae_1RT_mean": 4.6693,
+          "low_mae_1RT_std": 0.2283,
+          "barrier_MAE_mean": 15.7136,
+          "barrier_MAE_std": 1.0305,
+          "chiral_MAE_mean": 9.5908,
+          "chiral_MAE_std": 0.2652,
+          "achiral_MAE_mean": 8.8488,
+          "achiral_MAE_std": 0.1969,
+          "boltzmann_JSD_298K_mean": 0.4148,
+          "boltzmann_JSD_298K_std": 0.0239
+        },
+        "SymPhysQFHHead": {
+          "curve_MAE_mean": 9.5639,
+          "curve_MAE_std": 0.2484,
+          "low_mae_1RT_mean": 4.3198,
+          "low_mae_1RT_std": 0.212,
+          "barrier_MAE_mean": 19.3973,
+          "barrier_MAE_std": 0.4973,
+          "chiral_MAE_mean": 10.1615,
+          "chiral_MAE_std": 0.3934,
+          "achiral_MAE_mean": 9.0859,
+          "achiral_MAE_std": 0.1335,
+          "boltzmann_JSD_298K_mean": 0.4077,
+          "boltzmann_JSD_298K_std": 0.0163
+        },
+        "SymPhysQFHHeadDynAmp": {
+          "curve_MAE_mean": 8.8341,
+          "curve_MAE_std": 0.1103,
+          "low_mae_1RT_mean": 4.7489,
+          "low_mae_1RT_std": 0.3387,
+          "barrier_MAE_mean": 14.647,
+          "barrier_MAE_std": 0.5761,
+          "chiral_MAE_mean": 8.9617,
+          "chiral_MAE_std": 0.1369,
+          "achiral_MAE_mean": 8.7321,
+          "achiral_MAE_std": 0.123,
+          "boltzmann_JSD_298K_mean": 0.4052,
+          "boltzmann_JSD_298K_std": 0.0129
+        }
+      },
+      "bootstrap": {
+        "QFH_DynAmp_vs_FourierMLP": {
+          "curve_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": -0.3444,
+            "ci95_low": -0.3946,
+            "ci95_high": -0.2944,
+            "P_boot": 1.0,
+            "win_rate_pct": 52.0
+          },
+          "MAE_1RT": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": 0.0796,
+            "ci95_low": 0.0275,
+            "ci95_high": 0.1363,
+            "P_boot": 0.001,
+            "win_rate_pct": 51.07
+          },
+          "barrier_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": -1.0665,
+            "ci95_low": -1.1971,
+            "ci95_high": -0.9316,
+            "P_boot": 1.0,
+            "win_rate_pct": 53.22
+          },
+          "chiral_MAE": {
+            "n_scans": 3118,
+            "n_groups": 2799,
+            "n_boot": 5000,
+            "delta": -0.6291,
+            "ci95_low": -0.696,
+            "ci95_high": -0.5649,
+            "P_boot": 1.0,
+            "win_rate_pct": 57.57
+          }
+        },
+        "QFH_DynAmp_vs_QFH_Global": {
+          "curve_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": -0.7298,
+            "ci95_low": -0.7985,
+            "ci95_high": -0.6615,
+            "P_boot": 1.0,
+            "win_rate_pct": 58.98
+          },
+          "MAE_1RT": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": 0.4291,
+            "ci95_low": 0.374,
+            "ci95_high": 0.4867,
+            "P_boot": 0.0,
+            "win_rate_pct": 44.97
+          },
+          "barrier_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": -4.7503,
+            "ci95_low": -5.0413,
+            "ci95_high": -4.4359,
+            "P_boot": 1.0,
+            "win_rate_pct": 68.6
+          },
+          "chiral_MAE": {
+            "n_scans": 3118,
+            "n_groups": 2799,
+            "n_boot": 5000,
+            "delta": -1.1998,
+            "ci95_low": -1.296,
+            "ci95_high": -1.1075,
+            "P_boot": 1.0,
+            "win_rate_pct": 67.29
+          }
+        },
+        "QFH_Global_vs_FourierMLP": {
+          "curve_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": 0.3853,
+            "ci95_low": 0.3527,
+            "ci95_high": 0.4193,
+            "P_boot": 0.0,
+            "win_rate_pct": 36.79
+          },
+          "MAE_1RT": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": -0.3495,
+            "ci95_low": -0.404,
+            "ci95_high": -0.2949,
+            "P_boot": 1.0,
+            "win_rate_pct": 54.58
+          },
+          "barrier_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": 3.6838,
+            "ci95_low": 3.4782,
+            "ci95_high": 3.8803,
+            "P_boot": 0.0,
+            "win_rate_pct": 28.99
+          },
+          "chiral_MAE": {
+            "n_scans": 3118,
+            "n_groups": 2799,
+            "n_boot": 5000,
+            "delta": 0.5707,
+            "ci95_low": 0.5229,
+            "ci95_high": 0.617,
+            "P_boot": 0.0,
+            "win_rate_pct": 30.89
+          }
+        }
+      }
+    },
+    "1000": {
+      "models": {
+        "FourierMLPHead": {
+          "curve_MAE_mean": 8.1705,
+          "curve_MAE_std": 0.0426,
+          "low_mae_1RT_mean": 4.1199,
+          "low_mae_1RT_std": 0.1022,
+          "barrier_MAE_mean": 11.8773,
+          "barrier_MAE_std": 0.3171,
+          "chiral_MAE_mean": 8.4413,
+          "chiral_MAE_std": 0.1142,
+          "achiral_MAE_mean": 7.9538,
+          "achiral_MAE_std": 0.0774,
+          "boltzmann_JSD_298K_mean": 0.3603,
+          "boltzmann_JSD_298K_std": 0.0056
+        },
+        "SymPhysQFHHead": {
+          "curve_MAE_mean": 9.1903,
+          "curve_MAE_std": 0.1946,
+          "low_mae_1RT_mean": 4.1473,
+          "low_mae_1RT_std": 0.2513,
+          "barrier_MAE_mean": 18.7526,
+          "barrier_MAE_std": 0.535,
+          "chiral_MAE_mean": 9.7638,
+          "chiral_MAE_std": 0.2322,
+          "achiral_MAE_mean": 8.7315,
+          "achiral_MAE_std": 0.183,
+          "boltzmann_JSD_298K_mean": 0.3887,
+          "boltzmann_JSD_298K_std": 0.0168
+        },
+        "SymPhysQFHHeadDynAmp": {
+          "curve_MAE_mean": 8.2336,
+          "curve_MAE_std": 0.0589,
+          "low_mae_1RT_mean": 4.1471,
+          "low_mae_1RT_std": 0.1415,
+          "barrier_MAE_mean": 12.4699,
+          "barrier_MAE_std": 0.255,
+          "chiral_MAE_mean": 8.383,
+          "chiral_MAE_std": 0.0884,
+          "achiral_MAE_mean": 8.1141,
+          "achiral_MAE_std": 0.0713,
+          "boltzmann_JSD_298K_mean": 0.364,
+          "boltzmann_JSD_298K_std": 0.0023
+        }
+      },
+      "bootstrap": {
+        "QFH_DynAmp_vs_FourierMLP": {
+          "curve_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": 0.0632,
+            "ci95_low": 0.0263,
+            "ci95_high": 0.1005,
+            "P_boot": 0.0,
+            "win_rate_pct": 48.96
+          },
+          "MAE_1RT": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": 0.0272,
+            "ci95_low": -0.026,
+            "ci95_high": 0.0777,
+            "P_boot": 0.1538,
+            "win_rate_pct": 50.63
+          },
+          "barrier_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": 0.5926,
+            "ci95_low": 0.5017,
+            "ci95_high": 0.6839,
+            "P_boot": 0.0,
+            "win_rate_pct": 44.56
+          },
+          "chiral_MAE": {
+            "n_scans": 3118,
+            "n_groups": 2799,
+            "n_boot": 5000,
+            "delta": -0.0583,
+            "ci95_low": -0.0979,
+            "ci95_high": -0.017,
+            "P_boot": 0.9984,
+            "win_rate_pct": 52.21
+          }
+        },
+        "QFH_DynAmp_vs_QFH_Global": {
+          "curve_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": -0.9567,
+            "ci95_low": -1.0552,
+            "ci95_high": -0.8488,
+            "P_boot": 1.0,
+            "win_rate_pct": 59.31
+          },
+          "MAE_1RT": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": -0.0001,
+            "ci95_low": -0.071,
+            "ci95_high": 0.0695,
+            "P_boot": 0.515,
+            "win_rate_pct": 59.85
+          },
+          "barrier_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": -6.2827,
+            "ci95_low": -6.6775,
+            "ci95_high": -5.8435,
+            "P_boot": 1.0,
+            "win_rate_pct": 70.34
+          },
+          "chiral_MAE": {
+            "n_scans": 3118,
+            "n_groups": 2799,
+            "n_boot": 5000,
+            "delta": -1.3809,
+            "ci95_low": -1.4992,
+            "ci95_high": -1.267,
+            "P_boot": 1.0,
+            "win_rate_pct": 63.25
+          }
+        },
+        "QFH_Global_vs_FourierMLP": {
+          "curve_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": 1.0198,
+            "ci95_low": 0.9351,
+            "ci95_high": 1.1019,
+            "P_boot": 0.0,
+            "win_rate_pct": 37.57
+          },
+          "MAE_1RT": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": 0.0274,
+            "ci95_low": -0.0323,
+            "ci95_high": 0.0898,
+            "P_boot": 0.184,
+            "win_rate_pct": 41.16
+          },
+          "barrier_MAE": {
+            "n_scans": 7016,
+            "n_groups": 5990,
+            "n_boot": 5000,
+            "delta": 6.8753,
+            "ci95_low": 6.4099,
+            "ci95_high": 7.3027,
+            "P_boot": 0.0,
+            "win_rate_pct": 29.18
+          },
+          "chiral_MAE": {
+            "n_scans": 3118,
+            "n_groups": 2799,
+            "n_boot": 5000,
+            "delta": 1.3226,
+            "ci95_low": 1.2184,
+            "ci95_high": 1.4312,
+            "P_boot": 0.0,
+            "win_rate_pct": 36.18
+          }
+        }
+      }
+    }
+  }
+}

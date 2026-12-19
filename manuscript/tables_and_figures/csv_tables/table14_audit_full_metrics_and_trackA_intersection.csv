@@ -1,0 +1,13 @@
+section,method,n_eval,curve_MAE,curve_RMSE,MAE_1RT,barrier_MAE,Q4_curve_MAE,minima_angle_err_deg,JSD_298K,chiral_MAE,achiral_MAE,span_anomaly_rate_pct
+FullTest_7016,V1_GrappaGPS_3seed_mean,7016,5.2689,8.909,2.0115,6.7743,7.6079,65.7867,0.2162,6.1115,4.595,0.0
+FullTest_7016,V1_GrappaGPS_3seed_ensemble,7016,5.1592,8.8249,1.7913,7.0634,7.4428,64.44,0.2069,6.0379,4.4563,0.0
+FullTest_7016,V2_Classical_3seed_mean,7016,4.8127,8.2546,1.819,6.5119,7.1851,57.99,0.1794,5.3291,4.3997,0.0
+FullTest_7016,V2_Classical_3seed_ensemble,7016,4.6511,8.0954,1.6851,6.3504,7.0394,57.06,0.1717,5.1873,4.2222,0.0
+FullTest_7016,V2_QFH_DynAmp_3seed_mean,7016,4.8357,8.2443,1.8279,7.0829,7.2018,58.28,0.1803,5.3372,4.4345,0.0
+FullTest_7016,V2_QFH_DynAmp_3seed_ensemble,7016,4.6527,8.0562,1.6788,6.9808,7.0162,57.07,0.1717,5.1718,4.2375,0.0
+TrackA_CommonClean_n138,MMFF94s_Drive,138,12.579,19.6816,7.6608,18.5284,,66.09,0.3806,,,24.12
+TrackA_CommonClean_n138,OpenFF_Sage_2.3.0_Drive,138,10.4547,16.3095,6.9951,18.7661,,65.0,0.3717,,,28.79
+TrackA_CommonClean_n138,AIMNet2_Drive,138,9.0097,15.2499,5.9919,13.2193,,60.76,0.2934,,,17.09
+TrackA_CommonClean_n138,V1_GrappaGPS_Ens,138,4.8941,7.6561,1.5774,6.7354,,57.83,0.1816,,,0.0
+TrackA_CommonClean_n138,V2_Classical_Ens,138,4.343,6.6689,1.7365,5.7729,,45.98,0.1483,,,0.0
+TrackA_CommonClean_n138,V2_QFH_DynAmp_Ens,138,4.3493,6.6661,1.7612,6.4133,,43.48,0.1488,,,0.0

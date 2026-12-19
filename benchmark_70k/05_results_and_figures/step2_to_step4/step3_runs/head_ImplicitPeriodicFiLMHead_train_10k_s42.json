@@ -1,0 +1,25 @@
+{
+  "head_name": "ImplicitPeriodicFiLMHead",
+  "arm_label": "ImplicitPeriodicFiLMHead",
+  "subset": "train_10k",
+  "seed": 42,
+  "params": 1136,
+  "best_epoch": 55,
+  "train_wall_sec": 38.68,
+  "warm_init": false,
+  "val_best": {
+    "curve_MAE": 6.3351,
+    "curve_RMSE": 9.788,
+    "low_mae_1RT": 2.8669,
+    "span_ratio_mean": 0.9682,
+    "span_ratio_median": 0.9087,
+    "curve_bias": -1.9785,
+    "achiral_MAE": 5.9252,
+    "chiral_MAE": 6.8606,
+    "cross_shard_pilot_MAE": 5.7154,
+    "gate_achiral_mean": 0.0794,
+    "gate_chiral_mean": 0.1389
+  },
+  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_ImplicitPeriodicFiLMHead_train_10k_s42_val_scan_mae.npy",
+  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_ImplicitPeriodicFiLMHead_train_10k_s42_best.pt"
+}

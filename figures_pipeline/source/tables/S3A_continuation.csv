@@ -1,0 +1,7 @@
+source,line,model,curve_mae,rmse,low_mae,barrier_mae,chiral,achiral,jsd_bits,nn_ms
+tabS1_to_S4_supplementary.tex,73,V2_Classical_Cont_3seed_mean,4.8139,8.2579,1.8329,6.4748,5.3338,4.3980,0.1797,0.955
+tabS1_to_S4_supplementary.tex,74,V2_Classical_Cont_3seed_ensemble,4.6407,8.0868,1.6891,6.2997,5.1793,4.2098,0.1715,0.955
+tabS1_to_S4_supplementary.tex,75,V2_ClassDyn_Control_3seed_mean,4.8221,8.2681,1.8446,6.5669,5.3222,4.4221,0.1803,0.952
+tabS1_to_S4_supplementary.tex,76,V2_ClassDyn_Control_3seed_ensemble,4.6450,8.0901,1.6991,6.3878,5.1608,4.2324,0.1721,0.952
+tabS1_to_S4_supplementary.tex,77,V2_QFH_DynAmp_3seed_mean,4.8357,8.2443,1.8279,7.0829,5.3372,4.4345,0.1803,1.040
+tabS1_to_S4_supplementary.tex,78,V2_QFH_DynAmp_3seed_ensemble,4.6527,8.0562,1.6788,6.9808,5.1718,4.2375,0.1717,1.040

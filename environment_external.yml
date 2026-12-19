@@ -1,0 +1,14 @@
+name: a2-external-3d
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11.18
+  - numpy=1.26.4
+  - h5py=3.16.0
+  - xtb=6.7.1
+  - pip
+  - pip:
+      - torch==2.15.0
+      - aimnet==0.0.1
+      - psutil==7.2.2

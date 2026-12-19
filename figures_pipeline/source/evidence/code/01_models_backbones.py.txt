@@ -1,0 +1,286 @@
+# === fourier_basis, align_zero_gauge, reverse_batch_axis | source: benchmark_70k/02_src_models_and_training/models.py (L23-L60) ===
+  23: def fourier_basis(angles_rad: torch.Tensor, num_harmonics: int = 6) -> torch.Tensor:
+  24:     """Build native measured-angle Fourier basis [B, 2*K, P].
+  25: 
+  26:     First K rows are cos(k * phi) for k=1..K; next K rows are sin(k * phi).
+  27:     """
+  28:     k = torch.arange(1, num_harmonics + 1, device=angles_rad.device, dtype=angles_rad.dtype)
+  29:     k_phi = angles_rad.unsqueeze(1) * k.view(1, num_harmonics, 1)
+  30:     return torch.cat([torch.cos(k_phi), torch.sin(k_phi)], dim=1)
+  31: 
+  32: 
+  33: def align_zero_gauge(pred_raw: torch.Tensor, tau: float = 0.0) -> torch.Tensor:
+  34:     """Zero-gauge minimum-energy baseline alignment.
+  35: 
+  36:     When tau > 1e-4, uses shift-equivariant Boltzmann softmin:
+  37:         sum_p softmax(-E / tau)_p * E_p
+  38:     which smoothly anneals to exact min(E) as tau -> 0 without log(P) bias.
+  39:     """
+  40:     if tau > 1e-4:
+  41:         w = torch.softmax(-pred_raw / tau, dim=-1)
+  42:         base = (w * pred_raw).sum(dim=-1, keepdim=True)
+  43:     else:
+  44:         base = pred_raw.amin(dim=-1, keepdim=True)
+  45:     return pred_raw - base
+  46: 
+  47: 
+  48: def reverse_batch_axis(batch: Dict[str, torch.Tensor]) -> Dict[str, torch.Tensor]:
+  49:     """Return a shallow copy of batch with torsion axis (i,j,k,l) -> (l,k,j,i)."""
+  50:     rev = dict(batch)
+  51:     rev["torsion_global"] = batch["torsion_global"].flip(1)
+  52:     rev["torsion_bonds"] = batch["torsion_bonds"].flip(1)
+  53:     side = batch["side_id"]
+  54:     rev["side_id"] = torch.where(
+  55:         side == 0,
+  56:         torch.ones_like(side),
+  57:         torch.where(side == 1, torch.zeros_like(side), side),
+  58:     )
+  59:     return rev
+  60: 
+
+# === SPDTransformerLayer | source: benchmark_70k/02_src_models_and_training/models.py (L129-L191) ===
+ 129: class SPDTransformerLayer(nn.Module):
+ 130:     """Lightweight pre-LN Graph Transformer layer with shortest-path-distance bias."""
+ 131: 
+ 132:     def __init__(
+ 133:         self,
+ 134:         hidden: int = 64,
+ 135:         num_heads: int = 4,
+ 136:         max_spd: int = 8,
+ 137:         dropout: float = 0.05,
+ 138:     ) -> None:
+ 139:         super().__init__()
+ 140:         assert hidden % num_heads == 0
+ 141:         self.hidden = hidden
+ 142:         self.num_heads = num_heads
+ 143:         self.head_dim = hidden // num_heads
+ 144:         self.scale = 1.0 / math.sqrt(self.head_dim)
+ 145: 
+ 146:         self.ln1 = nn.LayerNorm(hidden)
+ 147:         self.qkv = nn.Linear(hidden, 3 * hidden)
+ 148:         self.proj = nn.Linear(hidden, hidden)
+ 149:         self.spd_bias = nn.Embedding(max_spd + 1, num_heads)
+ 150:         self.attn_drop = nn.Dropout(dropout)
+ 151:         self.resid_drop = nn.Dropout(dropout)
+ 152: 
+ 153:         self.ln2 = nn.LayerNorm(hidden)
+ 154:         self.ffn = nn.Sequential(
+ 155:             nn.Linear(hidden, hidden * 2),
+ 156:             nn.SiLU(),
+ 157:             nn.Dropout(dropout),
+ 158:             nn.Linear(hidden * 2, hidden),
+ 159:             nn.Dropout(dropout),
+ 160:         )
+ 161: 
+ 162:     def forward(
+ 163:         self,
+ 164:         h_pad: torch.Tensor,
+ 165:         spd_pad: torch.Tensor,
+ 166:         pad_mask: torch.Tensor,
+ 167:     ) -> torch.Tensor:
+ 168:         # h_pad: [B, Nmax, D], spd_pad: [B, Nmax, Nmax], pad_mask: [B, Nmax] bool
+ 169:         bsz, nmax, dim = h_pad.shape
+ 170:         x = self.ln1(h_pad)
+ 171:         qkv = self.qkv(x).view(bsz, nmax, 3, self.num_heads, self.head_dim)
+ 172:         q, k, v = qkv.unbind(dim=2)
+ 173:         q = q.transpose(1, 2)  # [B, H, Nmax, Dh]
+ 174:         k = k.transpose(1, 2)
+ 175:         v = v.transpose(1, 2)
+ 176: 
+ 177:         logits = torch.matmul(q, k.transpose(-2, -1)) * self.scale
+ 178:         bias = self.spd_bias(spd_pad).permute(0, 3, 1, 2)  # [B, H, Nmax, Nmax]
+ 179:         logits = logits + bias
+ 180:         logits = logits.masked_fill(~pad_mask[:, None, None, :], -1e9)
+ 181: 
+ 182:         attn = torch.softmax(logits, dim=-1)
+ 183:         attn = self.attn_drop(attn)
+ 184:         out = torch.matmul(attn, v).transpose(1, 2).contiguous().view(bsz, nmax, dim)
+ 185:         h_pad = h_pad + self.resid_drop(self.proj(out))
+ 186:         h_pad = h_pad * pad_mask.unsqueeze(-1)
+ 187: 
+ 188:         h_pad = h_pad + self.ffn(self.ln2(h_pad))
+ 189:         h_pad = h_pad * pad_mask.unsqueeze(-1)
+ 190:         return h_pad
+ 191: 
+
+# === GrappaGPS (3-layer D-MPNN + 2-layer SPD Transformer + 1-4 steric + symmetric readout + head_even/head_odd/gate_net) | source: benchmark_70k/02_src_models_and_training/models.py (L193-L371) ===
+ 193: class GrappaGPS(nn.Module):
+ 194:     """3-layer residual D-MPNN + 2-layer SPD-biased Graph Transformer + Grappa readout."""
+ 195: 
+ 196:     def __init__(
+ 197:         self,
+ 198:         node_dim: int = 32,
+ 199:         edge_dim: int = 10,
+ 200:         hidden: int = 64,
+ 201:         dmpnn_layers: int = 3,
+ 202:         gps_layers: int = 2,
+ 203:         num_heads: int = 4,
+ 204:         latent_dim: int = 32,
+ 205:         num_harmonics: int = 6,
+ 206:         dropout: float = 0.05,
+ 207:     ) -> None:
+ 208:         super().__init__()
+ 209:         self.hidden = hidden
+ 210:         self.latent_dim = latent_dim
+ 211:         self.num_harmonics = num_harmonics
+ 212: 
+ 213:         # 1. Input encoders
+ 214:         self.node_enc = nn.Sequential(nn.Linear(node_dim, hidden), nn.LayerNorm(hidden), nn.SiLU())
+ 215:         self.edge_enc = nn.Sequential(nn.Linear(edge_dim, hidden), nn.LayerNorm(hidden), nn.SiLU())
+ 216:         self.edge_init = nn.Sequential(nn.Linear(2 * hidden, hidden), nn.LayerNorm(hidden), nn.SiLU())
+ 217: 
+ 218:         # 2. 3-layer residual directed-edge D-MPNN
+ 219:         self.dmpnn_upd = nn.ModuleList(nn.Linear(3 * hidden, hidden) for _ in range(dmpnn_layers))
+ 220:         self.dmpnn_norm = nn.ModuleList(nn.LayerNorm(hidden) for _ in range(dmpnn_layers))
+ 221:         self.node_dmpnn_upd = nn.Linear(2 * hidden, hidden)
+ 222:         self.node_dmpnn_norm = nn.LayerNorm(hidden)
+ 223: 
+ 224:         # 3. 2-layer SPD-biased lightweight Graph Transformer
+ 225:         self.gps_layers = nn.ModuleList(
+ 226:             SPDTransformerLayer(hidden=hidden, num_heads=num_heads, max_spd=8, dropout=dropout)
+ 227:             for _ in range(gps_layers)
+ 228:         )
+ 229:         self.post_gps_norm = nn.LayerNorm(hidden)
+ 230: 
+ 231:         # 4. 1-4 cross-axis steric pooling (1-2 hop neighborhoods on j/k sides)
+ 232:         self.hop_emb = nn.Embedding(7, 16)
+ 233:         self.steric_proj = nn.Sequential(
+ 234:             nn.Linear(hidden + 16, hidden),
+ 235:             nn.LayerNorm(hidden),
+ 236:             nn.SiLU(),
+ 237:         )
+ 238:         self.steric_weight = nn.Linear(hidden, 1)
+ 239:         self.steric_side_mlp = nn.Sequential(
+ 240:             nn.Linear(2 * hidden, hidden),
+ 241:             nn.LayerNorm(hidden),
+ 242:             nn.SiLU(),
+ 243:         )
+ 244:         self.steric_interact_mlp = nn.Sequential(
+ 245:             nn.Linear(3 * hidden, hidden),
+ 246:             nn.LayerNorm(hidden),
+ 247:             nn.SiLU(),
+ 248:         )
+ 249: 
+ 250:         # 5. Grappa-style axis-reversal symmetric readout -> 32-dim z_m
+ 251:         # [h_i, h_j, h_k, h_l, u_j, u_k, h_steric, h_graph, b_ij, b_jk, b_kl, formal_charge]
+ 252:         readout_in = 8 * hidden + 3 * edge_dim + 1
+ 253:         self.readout_mlp = nn.Sequential(
+ 254:             nn.Linear(readout_in, 128),
+ 255:             nn.LayerNorm(128),
+ 256:             nn.SiLU(),
+ 257:             nn.Dropout(dropout),
+ 258:             nn.Linear(128, 64),
+ 259:             nn.LayerNorm(64),
+ 260:             nn.SiLU(),
+ 261:             nn.Linear(64, latent_dim),
+ 262:         )
+ 263: 
+ 264:         # 6. Soft chiral-gated even/odd Fourier head
+ 265:         self.head_even = nn.Linear(latent_dim, num_harmonics)
+ 266:         self.head_odd = nn.Linear(latent_dim, num_harmonics)
+ 267:         self.gate_net = nn.Sequential(
+ 268:             nn.Linear(latent_dim + 1, 16),
+ 269:             nn.SiLU(),
+ 270:             nn.Linear(16, 1),
+ 271:         )
+ 272: 
+ 273:     def _pool_steric_side(
+ 274:         self,
+ 275:         h_s: torch.Tensor,
+ 276:         w_s: torch.Tensor,
+ 277:         mask: torch.Tensor,
+ 278:         batch_idx: torch.Tensor,
+ 279:         num_graphs: int,
+ 280:     ) -> torch.Tensor:
+ 281:         m = mask.to(h_s.dtype).unsqueeze(1)
+ 282:         cnt = h_s.new_zeros((num_graphs, 1)).index_add_(0, batch_idx, m).clamp(min=1.0)
+ 283:         mean_pool = h_s.new_zeros((num_graphs, self.hidden)).index_add_(0, batch_idx, h_s * m) / cnt
+ 284:         bulk_pool = h_s.new_zeros((num_graphs, self.hidden)).index_add_(0, batch_idx, (h_s * w_s) * m) / 4.0
+ 285:         return self.steric_side_mlp(torch.cat([mean_pool, bulk_pool], dim=1))
+ 286: 
+ 287:     def forward(self, batch: Dict[str, torch.Tensor]) -> Dict[str, Optional[torch.Tensor]]:
+ 288:         x = batch["x"]
+ 289:         edge_index = batch["edge_index"]
+ 290:         edge_attr = batch["edge_attr"]
+ 291:         side_id = batch["side_id"]
+ 292:         hop_to_axis = batch["hop_to_axis"]
+ 293:         q = batch["torsion_global"]
+ 294:         tb = batch["torsion_bonds"]
+ 295:         meta = batch["meta"]
+ 296:         angles_rad = batch["angles_rad"]
+ 297:         batch_idx = batch["batch_idx"]
+ 298:         node_local_idx = batch["node_local_idx"]
+ 299:         node_counts = batch["node_counts"].to(x.dtype).unsqueeze(1)
+ 300:         spd_pad = batch["spd_padded"]
+ 301:         pad_mask = batch["pad_mask"]
+ 302: 
+ 303:         num_nodes = x.shape[0]
+ 304:         num_edges = edge_index.shape[1]
+ 305:         num_graphs = q.shape[0]
+ 306: 
+ 307:         # 1. Encode nodes and directed edges
+ 308:         h0 = self.node_enc(x)
+ 309:         e0 = self.edge_enc(edge_attr)
+ 310:         src, dst = edge_index[0], edge_index[1]
+ 311:         rev_idx = torch.arange(num_edges, device=x.device, dtype=torch.long) ^ 1
+ 312:         deg = torch.bincount(dst, minlength=num_nodes).to(h0.dtype).unsqueeze(1)
+ 313:         deg_minus_1 = (deg[src] - 1.0).clamp(min=1.0)
+ 314: 
+ 315:         m_e = self.edge_init(torch.cat([h0[src], e0], dim=1))
+ 316: 
+ 317:         # 2. 3-layer residual D-MPNN (non-backtracking directed message passing)
+ 318:         for upd_lin, norm in zip(self.dmpnn_upd, self.dmpnn_norm):
+ 319:             agg_node = h0.new_zeros((num_nodes, self.hidden)).index_add_(0, dst, m_e)
+ 320:             msg_in = (agg_node[src] - m_e[rev_idx]) / deg_minus_1
+ 321:             m_e = m_e + F.silu(norm(upd_lin(torch.cat([m_e, msg_in, e0], dim=1))))
+ 322: 
+ 323:         agg_in = h0.new_zeros((num_nodes, self.hidden)).index_add_(0, dst, m_e) / deg.clamp(min=1.0)
+ 324:         h = h0 + F.silu(self.node_dmpnn_norm(self.node_dmpnn_upd(torch.cat([h0, agg_in], dim=1))))
+ 325: 
+ 326:         # 3. 2-layer SPD-biased Graph Transformer
+ 327:         nmax = pad_mask.shape[1]
+ 328:         h_pad = h.new_zeros((num_graphs, nmax, self.hidden))
+ 329:         h_pad[batch_idx, node_local_idx] = h
+ 330:         for layer in self.gps_layers:
+ 331:             h_pad = layer(h_pad, spd_pad, pad_mask)
+ 332:         h = self.post_gps_norm(h_pad[batch_idx, node_local_idx])
+ 333: 
+ 334:         # 4. 1-4 cross-axis steric pooling (1-2 hop neighborhoods on j and k sides)
+ 335:         h_s = self.steric_proj(torch.cat([h, self.hop_emb(hop_to_axis.clamp(0, 6))], dim=1))
+ 336:         w_s = torch.sigmoid(self.steric_weight(h_s))
+ 337:         near_mask = (hop_to_axis >= 1) & (hop_to_axis <= 2)
+ 338:         mask_j = (side_id == 0) & near_mask
+ 339:         mask_k = (side_id == 1) & near_mask
+ 340: 
+ 341:         u_j = self._pool_steric_side(h_s, w_s, mask_j, batch_idx, num_graphs)
+ 342:         u_k = self._pool_steric_side(h_s, w_s, mask_k, batch_idx, num_graphs)
+ 343:         h_steric = self.steric_interact_mlp(
+ 344:             torch.cat([u_j + u_k, u_j * u_k, (u_j - u_k).abs()], dim=1)
+ 345:         )
+ 346: 
+ 347:         # 5. Grappa-style axis-reversal symmetric readout -> z_m [B, 32]
+ 348:         h_graph = h.new_zeros((num_graphs, self.hidden)).index_add_(0, batch_idx, h) / node_counts
+ 349:         q_h = h[q]  # [B, 4, hidden]
+ 350:         q_charge = meta[:, 0:1]
+ 351: 
+ 352:         in_fwd = torch.cat(
+ 353:             [q_h.flatten(1), u_j, u_k, h_steric, h_graph, tb.flatten(1), q_charge],
+ 354:             dim=1,
+ 355:         )
+ 356:         in_rev = torch.cat(
+ 357:             [q_h.flip(1).flatten(1), u_k, u_j, h_steric, h_graph, tb.flip(1).flatten(1), q_charge],
+ 358:             dim=1,
+ 359:         )
+ 360:         z_m = 0.5 * (self.readout_mlp(in_fwd) + self.readout_mlp(in_rev))
+ 361: 
+ 362:         # 6. Soft chiral-gated even/odd Fourier head
+ 363:         c_even = self.head_even(z_m)
+ 364:         c_odd = self.head_odd(z_m)
+ 365:         has_chiral = meta[:, 1:2]
+ 366:         gate = torch.sigmoid(self.gate_net(torch.cat([z_m, has_chiral], dim=1)))
+ 367:         coeffs = torch.cat([c_even, gate * c_odd], dim=1)
+ 368: 
+ 369:         basis = fourier_basis(angles_rad, self.num_harmonics)
+ 370:         pred_raw = torch.einsum("bc,bcp->bp", coeffs, basis)
+ 371:         return {"pred_raw": pred_raw, "coeffs": coeffs, "z_m": z_m, "gate": gate}
+

@@ -1,0 +1,131 @@
+{
+  "note": "100% synthetic textbook example (NOT from THEMol; zero external dataset coordinates).",
+  "name": "(2R)-butan-2-ol",
+  "isomeric_smiles_explicit_h_order": "C(C)[C@H](O)C",
+  "indexing_base": "0-based atom indices",
+  "has_chiral_tag": 1,
+  "central_torsion_ijkl": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "atoms": [
+    {
+      "idx": 0,
+      "symbol": "C",
+      "role": "anchor_i",
+      "side": "Side-A (j-side, excl j)"
+    },
+    {
+      "idx": 1,
+      "symbol": "C",
+      "role": "axis_j",
+      "side": "Axis (excluded from Side-A/B pairs)"
+    },
+    {
+      "idx": 2,
+      "symbol": "C",
+      "role": "axis_k (chiral center R)",
+      "side": "Axis (excluded from Side-A/B pairs)"
+    },
+    {
+      "idx": 3,
+      "symbol": "O",
+      "role": "anchor_l (H-bond acceptor)",
+      "side": "Side-B (k-side, excl k)"
+    },
+    {
+      "idx": 4,
+      "symbol": "C",
+      "role": "substituent_on_k",
+      "side": "Side-B (k-side, excl k)"
+    },
+    {
+      "idx": 5,
+      "symbol": "H",
+      "role": "substituent_on_k",
+      "side": "Side-B (k-side, excl k)"
+    },
+    {
+      "idx": 6,
+      "symbol": "H",
+      "role": "donor_H_on_O3",
+      "side": "Side-B (k-side, excl k)"
+    },
+    {
+      "idx": 7,
+      "symbol": "H",
+      "role": "substituent_on_j",
+      "side": "Side-A (j-side, excl j)"
+    },
+    {
+      "idx": 8,
+      "symbol": "H",
+      "role": "substituent_on_j",
+      "side": "Side-A (j-side, excl j)"
+    },
+    {
+      "idx": 9,
+      "symbol": "H",
+      "role": "substituent_on_i",
+      "side": "Side-A (j-side, excl j)"
+    },
+    {
+      "idx": 10,
+      "symbol": "H",
+      "role": "substituent_on_i",
+      "side": "Side-A (j-side, excl j)"
+    },
+    {
+      "idx": 11,
+      "symbol": "H",
+      "role": "substituent_on_i",
+      "side": "Side-A (j-side, excl j)"
+    },
+    {
+      "idx": 12,
+      "symbol": "H",
+      "role": "substituent_on_C4",
+      "side": "Side-B (k-side, excl k)"
+    },
+    {
+      "idx": 13,
+      "symbol": "H",
+      "role": "substituent_on_C4",
+      "side": "Side-B (k-side, excl k)"
+    },
+    {
+      "idx": 14,
+      "symbol": "H",
+      "role": "substituent_on_C4",
+      "side": "Side-B (k-side, excl k)"
+    }
+  ],
+  "split_rotor_sides_output": {
+    "split_valid": 1,
+    "side_a_indices": [
+      0,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "side_b_indices": [
+      3,
+      4,
+      5,
+      6,
+      12,
+      13,
+      14
+    ],
+    "excluded_axis_atoms": [
+      1,
+      2
+    ],
+    "cross_axis_pair_count": 42
+  },
+  "macrocycle_fallback_rule": "If BFS from j without bond (j,k) still reaches k, split_valid=0 and Side-A/Side-B are empty; all 3D-Lite pathways zero out and model falls back to 2D backbone + QFH/Fourier base."
+}

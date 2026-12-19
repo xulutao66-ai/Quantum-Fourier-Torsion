@@ -1,0 +1,474 @@
+{
+  "mode": "V2_56K_3SEED_FORMAL",
+  "finished_at": "2026-12-12 09:43:53",
+  "elapsed_min": 537.26,
+  "n_train": 56120,
+  "n_val": 7016,
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "resumed_seeds": [],
+  "trained_seeds": [
+    42,
+    123,
+    2026
+  ],
+  "epochs": 40,
+  "batch_size": 128,
+  "lr": 0.002,
+  "v2_params": 243705,
+  "radar_cache_meta": {
+    "version": "v2.0_full",
+    "smoke_test": false,
+    "workers": 2,
+    "n_total": 63136,
+    "n_train": 56120,
+    "n_val": 7016,
+    "n_reused": 17016,
+    "n_newly_extracted": 46120,
+    "n_train_valid_for_stats": 56005,
+    "embed_ok_pct": 99.79,
+    "split_valid_pct": 99.79,
+    "mean_ms_per_mol": 66.37,
+    "median_ms_per_mol": 32.28,
+    "new_mean_ms_per_mol": 64.37,
+    "new_extract_wall_sec": 1496.09,
+    "total_wall_sec": 1497.93,
+    "reuse_consistency_check": {
+      "n_checked": 4,
+      "max_abs_diff": 0.00188
+    },
+    "new_axis_reversal_check": {
+      "n_checked": 8,
+      "max_axis_rev_err": 0.0
+    }
+  },
+  "per_seed_runs": {
+    "42": {
+      "model_name": "GrappaGPS3DLite",
+      "version": "v2.0_full",
+      "smoke_test": false,
+      "seed": 42,
+      "finished_at": "2026-12-12 04:02:20",
+      "elapsed_min": 170.58,
+      "epochs": 40,
+      "best_epoch": 40,
+      "batch_size": 128,
+      "lr": 0.002,
+      "params": 243705,
+      "sec_per_epoch_cpu": 254.537,
+      "axis_reversal_symmetry": {
+        "max_pred_err": 0.0,
+        "max_coeff_err": 0.0,
+        "max_z_err": 0.0
+      },
+      "val_best": {
+        "curve_MAE": 4.7923,
+        "curve_RMSE": 7.7214,
+        "low_mae_1RT": 1.9122,
+        "span_ratio_mean": 0.9437,
+        "span_ratio_median": 0.9307,
+        "curve_bias": -1.161,
+        "achiral_MAE": 4.3028,
+        "chiral_MAE": 5.42,
+        "cross_shard_pilot_MAE": 4.2389,
+        "quartiles": {
+          "Q1": 2.6851,
+          "Q2": 4.0374,
+          "Q3": 5.6163,
+          "Q4": 6.8303
+        },
+        "quartile_edges_kj": [
+          20.08,
+          30.46,
+          50.08
+        ],
+        "nn_ms_per_scan_cpu": 0.923,
+        "n_val": 7016,
+        "gate_achiral_mean": 0.104,
+        "gate_chiral_mean": 0.2111
+      },
+      "checkpoint": "<REPO_ROOT>/benchmark_70k/v2_3dlite/GrappaGPS3DLite_train_full_s42_best.pt"
+    },
+    "123": {
+      "model_name": "GrappaGPS3DLite",
+      "version": "v2.0_full",
+      "smoke_test": false,
+      "seed": 123,
+      "finished_at": "2026-12-12 06:53:14",
+      "elapsed_min": 170.88,
+      "epochs": 40,
+      "best_epoch": 35,
+      "batch_size": 128,
+      "lr": 0.002,
+      "params": 243705,
+      "sec_per_epoch_cpu": 255.017,
+      "axis_reversal_symmetry": {
+        "max_pred_err": 0.0,
+        "max_coeff_err": 0.0,
+        "max_z_err": 0.0
+      },
+      "val_best": {
+        "curve_MAE": 4.768,
+        "curve_RMSE": 7.6901,
+        "low_mae_1RT": 1.8955,
+        "span_ratio_mean": 0.938,
+        "span_ratio_median": 0.9229,
+        "curve_bias": -1.1807,
+        "achiral_MAE": 4.2738,
+        "chiral_MAE": 5.4017,
+        "cross_shard_pilot_MAE": 4.3216,
+        "quartiles": {
+          "Q1": 2.6405,
+          "Q2": 3.9936,
+          "Q3": 5.6579,
+          "Q4": 6.78
+        },
+        "quartile_edges_kj": [
+          20.08,
+          30.46,
+          50.08
+        ],
+        "nn_ms_per_scan_cpu": 0.953,
+        "n_val": 7016,
+        "gate_achiral_mean": 0.1106,
+        "gate_chiral_mean": 0.2392
+      },
+      "checkpoint": "<REPO_ROOT>/benchmark_70k/v2_3dlite/GrappaGPS3DLite_train_full_s123_best.pt"
+    },
+    "2026": {
+      "model_name": "GrappaGPS3DLite",
+      "version": "v2.0_full",
+      "smoke_test": false,
+      "seed": 2026,
+      "finished_at": "2026-12-12 09:43:16",
+      "elapsed_min": 170.03,
+      "epochs": 40,
+      "best_epoch": 40,
+      "batch_size": 128,
+      "lr": 0.002,
+      "params": 243705,
+      "sec_per_epoch_cpu": 253.739,
+      "axis_reversal_symmetry": {
+        "max_pred_err": 0.0,
+        "max_coeff_err": 0.0,
+        "max_z_err": 0.0
+      },
+      "val_best": {
+        "curve_MAE": 4.788,
+        "curve_RMSE": 7.6852,
+        "low_mae_1RT": 1.9062,
+        "span_ratio_mean": 0.9497,
+        "span_ratio_median": 0.9368,
+        "curve_bias": -1.0472,
+        "achiral_MAE": 4.3159,
+        "chiral_MAE": 5.3933,
+        "cross_shard_pilot_MAE": 4.2107,
+        "quartiles": {
+          "Q1": 2.687,
+          "Q2": 4.0283,
+          "Q3": 5.6288,
+          "Q4": 6.8078
+        },
+        "quartile_edges_kj": [
+          20.08,
+          30.46,
+          50.08
+        ],
+        "nn_ms_per_scan_cpu": 0.907,
+        "n_val": 7016,
+        "gate_achiral_mean": 0.1074,
+        "gate_chiral_mean": 0.2373
+      },
+      "checkpoint": "<REPO_ROOT>/benchmark_70k/v2_3dlite/GrappaGPS3DLite_train_full_s2026_best.pt"
+    }
+  },
+  "v1_56k_val": {
+    "params": 232086,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "per_seed": {
+      "42": {
+        "curve_MAE": 5.2298,
+        "curve_RMSE": 8.4218,
+        "low_mae_1RT": 2.0749,
+        "span_ratio_mean": 0.942,
+        "span_ratio_median": 0.9277,
+        "curve_bias": -1.6216,
+        "achiral_MAE": 4.5223,
+        "chiral_MAE": 6.1372,
+        "cross_shard_pilot_MAE": 4.9767,
+        "quartiles": {
+          "Q1": 2.9321,
+          "Q2": 4.4014,
+          "Q3": 6.2982,
+          "Q4": 7.2876
+        },
+        "quartile_edges_kj": [
+          20.08,
+          30.46,
+          50.08
+        ],
+        "nn_ms_per_scan_cpu": 0.85,
+        "n_val": 7016,
+        "gate_achiral_mean": 0.0667,
+        "gate_chiral_mean": 0.1301
+      },
+      "43": {
+        "curve_MAE": 5.2347,
+        "curve_RMSE": 8.4392,
+        "low_mae_1RT": 2.0582,
+        "span_ratio_mean": 0.9375,
+        "span_ratio_median": 0.9277,
+        "curve_bias": -1.6117,
+        "achiral_MAE": 4.5392,
+        "chiral_MAE": 6.1267,
+        "cross_shard_pilot_MAE": 4.8224,
+        "quartiles": {
+          "Q1": 2.9058,
+          "Q2": 4.3943,
+          "Q3": 6.3333,
+          "Q4": 7.3056
+        },
+        "quartile_edges_kj": [
+          20.08,
+          30.46,
+          50.08
+        ],
+        "nn_ms_per_scan_cpu": 0.842,
+        "n_val": 7016,
+        "gate_achiral_mean": 0.0724,
+        "gate_chiral_mean": 0.1675
+      },
+      "44": {
+        "curve_MAE": 5.2116,
+        "curve_RMSE": 8.4111,
+        "low_mae_1RT": 2.0533,
+        "span_ratio_mean": 0.9377,
+        "span_ratio_median": 0.9267,
+        "curve_bias": -1.6457,
+        "achiral_MAE": 4.4846,
+        "chiral_MAE": 6.1439,
+        "cross_shard_pilot_MAE": 4.9084,
+        "quartiles": {
+          "Q1": 2.9197,
+          "Q2": 4.4027,
+          "Q3": 6.2941,
+          "Q4": 7.2301
+        },
+        "quartile_edges_kj": [
+          20.08,
+          30.46,
+          50.08
+        ],
+        "nn_ms_per_scan_cpu": 0.846,
+        "n_val": 7016,
+        "gate_achiral_mean": 0.0565,
+        "gate_chiral_mean": 0.1221
+      }
+    },
+    "mean_std": {
+      "curve_MAE": 5.2254,
+      "curve_MAE_std": 0.0099,
+      "curve_RMSE": 8.424,
+      "curve_RMSE_std": 0.0116,
+      "low_mae_1RT": 2.0621,
+      "low_mae_1RT_std": 0.0092,
+      "span_ratio_mean": 0.9391,
+      "span_ratio_mean_std": 0.0021,
+      "span_ratio_median": 0.9274,
+      "span_ratio_median_std": 0.0005,
+      "curve_bias": -1.6263,
+      "curve_bias_std": 0.0143,
+      "achiral_MAE": 4.5154,
+      "achiral_MAE_std": 0.0228,
+      "chiral_MAE": 6.1359,
+      "chiral_MAE_std": 0.0071,
+      "cross_shard_pilot_MAE": 4.9025,
+      "cross_shard_pilot_MAE_std": 0.0631,
+      "quartiles": {
+        "Q1": 2.9192,
+        "Q2": 4.3995,
+        "Q3": 6.3085,
+        "Q4": 7.2744
+      },
+      "quartiles_std": {
+        "Q1": 0.0107,
+        "Q2": 0.0037,
+        "Q3": 0.0176,
+        "Q4": 0.0322
+      },
+      "nn_ms_per_scan_cpu": 0.846,
+      "n_seeds": 3
+    },
+    "ensemble": {
+      "curve_MAE": 5.1114,
+      "curve_RMSE": 8.3251,
+      "low_mae_1RT": 1.834,
+      "span_ratio_mean": 0.9093,
+      "span_ratio_median": 0.9035,
+      "curve_bias": -1.8869,
+      "achiral_MAE": 4.3659,
+      "chiral_MAE": 6.0674,
+      "cross_shard_pilot_MAE": 4.7874,
+      "quartiles": {
+        "Q1": 2.8014,
+        "Q2": 4.325,
+        "Q3": 6.2092,
+        "Q4": 7.11
+      },
+      "quartile_edges_kj": [
+        20.08,
+        30.46,
+        50.08
+      ],
+      "nn_ms_per_scan_cpu": 2.538,
+      "n_val": 7016
+    }
+  },
+  "v2_56k_val": {
+    "per_seed": {
+      "42": {
+        "curve_MAE": 4.7923,
+        "curve_RMSE": 7.7214,
+        "low_mae_1RT": 1.9122,
+        "span_ratio_mean": 0.9437,
+        "span_ratio_median": 0.9307,
+        "curve_bias": -1.161,
+        "achiral_MAE": 4.3028,
+        "chiral_MAE": 5.42,
+        "cross_shard_pilot_MAE": 4.2389,
+        "quartiles": {
+          "Q1": 2.6851,
+          "Q2": 4.0374,
+          "Q3": 5.6163,
+          "Q4": 6.8303
+        },
+        "quartile_edges_kj": [
+          20.08,
+          30.46,
+          50.08
+        ],
+        "nn_ms_per_scan_cpu": 0.909,
+        "n_val": 7016,
+        "gate_achiral_mean": 0.104,
+        "gate_chiral_mean": 0.2111
+      },
+      "123": {
+        "curve_MAE": 4.768,
+        "curve_RMSE": 7.6901,
+        "low_mae_1RT": 1.8955,
+        "span_ratio_mean": 0.938,
+        "span_ratio_median": 0.9229,
+        "curve_bias": -1.1807,
+        "achiral_MAE": 4.2738,
+        "chiral_MAE": 5.4017,
+        "cross_shard_pilot_MAE": 4.3216,
+        "quartiles": {
+          "Q1": 2.6405,
+          "Q2": 3.9936,
+          "Q3": 5.6579,
+          "Q4": 6.78
+        },
+        "quartile_edges_kj": [
+          20.08,
+          30.46,
+          50.08
+        ],
+        "nn_ms_per_scan_cpu": 0.909,
+        "n_val": 7016,
+        "gate_achiral_mean": 0.1106,
+        "gate_chiral_mean": 0.2392
+      },
+      "2026": {
+        "curve_MAE": 4.788,
+        "curve_RMSE": 7.6852,
+        "low_mae_1RT": 1.9062,
+        "span_ratio_mean": 0.9497,
+        "span_ratio_median": 0.9368,
+        "curve_bias": -1.0472,
+        "achiral_MAE": 4.3159,
+        "chiral_MAE": 5.3933,
+        "cross_shard_pilot_MAE": 4.2107,
+        "quartiles": {
+          "Q1": 2.687,
+          "Q2": 4.0283,
+          "Q3": 5.6288,
+          "Q4": 6.8078
+        },
+        "quartile_edges_kj": [
+          20.08,
+          30.46,
+          50.08
+        ],
+        "nn_ms_per_scan_cpu": 0.9,
+        "n_val": 7016,
+        "gate_achiral_mean": 0.1074,
+        "gate_chiral_mean": 0.2373
+      }
+    },
+    "mean_std": {
+      "curve_MAE": 4.7828,
+      "curve_MAE_std": 0.0106,
+      "curve_RMSE": 7.6989,
+      "curve_RMSE_std": 0.016,
+      "low_mae_1RT": 1.9046,
+      "low_mae_1RT_std": 0.0069,
+      "span_ratio_mean": 0.9438,
+      "span_ratio_mean_std": 0.0048,
+      "span_ratio_median": 0.9301,
+      "span_ratio_median_std": 0.0057,
+      "curve_bias": -1.1296,
+      "curve_bias_std": 0.0588,
+      "achiral_MAE": 4.2975,
+      "achiral_MAE_std": 0.0176,
+      "chiral_MAE": 5.405,
+      "chiral_MAE_std": 0.0111,
+      "cross_shard_pilot_MAE": 4.2571,
+      "cross_shard_pilot_MAE_std": 0.0471,
+      "quartiles": {
+        "Q1": 2.6709,
+        "Q2": 4.0198,
+        "Q3": 5.6343,
+        "Q4": 6.806
+      },
+      "quartiles_std": {
+        "Q1": 0.0215,
+        "Q2": 0.0189,
+        "Q3": 0.0174,
+        "Q4": 0.0206
+      },
+      "nn_ms_per_scan_cpu": 0.906,
+      "n_seeds": 3
+    },
+    "ensemble": {
+      "curve_MAE": 4.6187,
+      "curve_RMSE": 7.5289,
+      "low_mae_1RT": 1.7641,
+      "span_ratio_mean": 0.9292,
+      "span_ratio_median": 0.925,
+      "curve_bias": -1.2671,
+      "achiral_MAE": 4.1175,
+      "chiral_MAE": 5.2614,
+      "cross_shard_pilot_MAE": 4.1263,
+      "quartiles": {
+        "Q1": 2.5122,
+        "Q2": 3.8646,
+        "Q3": 5.4259,
+        "Q4": 6.6722
+      },
+      "quartile_edges_kj": [
+        20.08,
+        30.46,
+        50.08
+      ],
+      "nn_ms_per_scan_cpu": 2.718,
+      "n_val": 7016
+    }
+  }
+}

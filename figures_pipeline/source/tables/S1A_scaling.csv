@@ -1,0 +1,9 @@
+source,line,model,scale,seeds,params,curve_mae,rmse,low_mae,achiral,chiral,curve_mae_sd
+tabS1_to_S4_supplementary.tex,13,LegacyAxisGNN,train_2k,1,14796,8.250,12.742,4.164,8.150,8.375,
+tabS1_to_S4_supplementary.tex,14,LegacyAxisGNN,train_10k,3,14796,6.905,10.993,3.170,6.695,7.169,0.055
+tabS1_to_S4_supplementary.tex,15,LegacyAxisGNN,train_full,3,14796,6.209,10.042,2.608,5.812,6.705,0.070
+tabS1_to_S4_supplementary.tex,16,GrappaGPS,train_2k,3,232086,7.778,12.074,3.784,7.597,8.004,0.131
+tabS1_to_S4_supplementary.tex,17,GrappaGPS,train_10k,3,232086,6.263,10.074,2.672,5.898,6.719,0.110
+tabS1_to_S4_supplementary.tex,18,GrappaGPS,train_full,3,232086,5.269,8.909,2.011,4.595,6.112,0.013
+tabS1_to_S4_supplementary.tex,19,GrappaGPS-3D-Lite (V2.0),train_full,3,243705,4.813,8.255,1.819,4.400,5.329,0.013
+tabS1_to_S4_supplementary.tex,20,GrappaGPS-3D-Lite (V2.0 Ensemble),train_full,3,243705,4.651,8.095,1.685,4.222,5.187,

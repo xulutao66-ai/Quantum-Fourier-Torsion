@@ -1,0 +1,59 @@
+{
+  "splits": {
+    "train": {
+      "records": 56120,
+      "groups": 21290,
+      "acyclic_records": 2132,
+      "acyclic_fraction": 0.038,
+      "cross_shard_pilot": 516,
+      "largest_group": 5184
+    },
+    "val": {
+      "records": 7016,
+      "groups": 6147,
+      "acyclic_records": 266,
+      "acyclic_fraction": 0.0379,
+      "cross_shard_pilot": 71,
+      "largest_group": 151
+    },
+    "test": {
+      "records": 7016,
+      "groups": 5990,
+      "acyclic_records": 266,
+      "acyclic_fraction": 0.0379,
+      "cross_shard_pilot": 80,
+      "largest_group": 282
+    }
+  },
+  "train_subsets": {
+    "train_2k": {
+      "records": 2000,
+      "groups": 1160,
+      "largest_group": 28
+    },
+    "train_10k": {
+      "records": 10000,
+      "groups": 5001,
+      "largest_group": 132
+    },
+    "train_full": {
+      "records": 56120,
+      "groups": 21290,
+      "largest_group": 5184
+    }
+  },
+  "overlaps": {
+    "train_vs_val": {
+      "graph_key_overlap": 0,
+      "scaffold_overlap": 0
+    },
+    "train_vs_test": {
+      "graph_key_overlap": 0,
+      "scaffold_overlap": 0
+    },
+    "val_vs_test": {
+      "graph_key_overlap": 0,
+      "scaffold_overlap": 0
+    }
+  }
+}

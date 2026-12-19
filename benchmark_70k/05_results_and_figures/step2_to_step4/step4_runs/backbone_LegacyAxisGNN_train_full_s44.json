@@ -1,0 +1,25 @@
+{
+  "model_name": "LegacyAxisGNN",
+  "subset": "train_full",
+  "seed": 44,
+  "params": 14796,
+  "sec_per_epoch_cpu": 17.977,
+  "best_epoch": 25,
+  "axis_rev_max_err": 0.0,
+  "checkpoint": "<REPO_ROOT>/benchmark_70k/step4_runs/checkpoints/LegacyAxisGNN_train_full_s44_best.pt",
+  "val_best": {
+    "curve_MAE": 6.1705,
+    "curve_RMSE": 9.619,
+    "low_mae_1RT": 2.6978,
+    "span_ratio_mean": 0.9305,
+    "span_ratio_median": 0.8965,
+    "curve_bias": -2.3065,
+    "achiral_MAE": 5.7082,
+    "chiral_MAE": 6.7633,
+    "cross_shard_pilot_MAE": 5.8502,
+    "n_val": 7016,
+    "n_achiral": 3942,
+    "n_chiral": 3074,
+    "n_pilot": 71
+  }
+}

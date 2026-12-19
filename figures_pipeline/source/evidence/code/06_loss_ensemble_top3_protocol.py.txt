@@ -1,0 +1,235 @@
+# === compute_composite_loss (L1 + Boltz + Span + CircDiff + AchiralGate L1) | source: benchmark_70k/02_src_models_and_training/train_backbone.py (L145-L195) ===
+ 145: def compute_composite_loss(
+ 146:     out: Dict[str, torch.Tensor],
+ 147:     batch: Dict[str, torch.Tensor],
+ 148:     tau: float,
+ 149:     achiral_gate_l1: float = 0.05,
+ 150: ) -> Tuple[torch.Tensor, Dict[str, float]]:
+ 151:     pred = align_zero_gauge(out["pred_raw"], tau=tau)
+ 152:     target = batch["targets_kj"]
+ 153: 
+ 154:     # 1. L1
+ 155:     loss_l1 = (pred - target).abs().mean()
+ 156: 
+ 157:     # 2. Boltzmann-weighted L1 (E0 = 10 kJ/mol), normalized per scan
+ 158:     w_boltz = torch.exp(-target.clamp(min=0.0) / 10.0)
+ 159:     w_boltz = w_boltz / w_boltz.sum(dim=-1, keepdim=True).clamp(min=1e-8)
+ 160:     loss_boltz = (w_boltz * (pred - target).abs()).sum(dim=-1).mean()
+ 161: 
+ 162:     # 3. SmoothL1 on span (beta = 5.0)
+ 163:     pred_span = pred.amax(dim=-1) - pred.amin(dim=-1)
+ 164:     targ_span = target.amax(dim=-1) - target.amin(dim=-1)
+ 165:     loss_span = F.smooth_l1_loss(pred_span, targ_span, beta=5.0)
+ 166: 
+ 167:     # 4. Circular finite-difference L1 along sorted measured angles
+ 168:     order = batch["angle_order"]
+ 169:     pred_ord = torch.gather(pred, 1, order)
+ 170:     targ_ord = torch.gather(target, 1, order)
+ 171:     d_pred = torch.roll(pred_ord, -1, dims=1) - pred_ord
+ 172:     d_targ = torch.roll(targ_ord, -1, dims=1) - targ_ord
+ 173:     loss_cdiff = (d_pred - d_targ).abs().mean()
+ 174: 
+ 175:     total = loss_l1 + 0.5 * loss_boltz + 0.15 * loss_span + 0.25 * loss_cdiff
+ 176: 
+ 177:     gate_val = 0.0
+ 178:     if out["gate"] is not None and achiral_gate_l1 > 0.0:
+ 179:         achiral_mask = batch["meta"][:, 1] < 0.5
+ 180:         if achiral_mask.any():
+ 181:             gate_reg = achiral_gate_l1 * out["gate"][achiral_mask].abs().mean()
+ 182:             total = total + gate_reg
+ 183:             gate_val = float(gate_reg.item())
+ 184: 
+ 185:     parts = {
+ 186:         "total": float(total.item()),
+ 187:         "l1": float(loss_l1.item()),
+ 188:         "boltz": float(loss_boltz.item()),
+ 189:         "span": float(loss_span.item()),
+ 190:         "cdiff": float(loss_cdiff.item()),
+ 191:         "gate_reg": gate_val,
+ 192:     }
+ 193:     return total, parts
+ 194: 
+ 195: 
+
+# === 3-seed ensemble mean(pred_raw) before Zero-Gauge alignment | source: benchmark_70k/03_src_benchmarks_and_eval/eval_v2_final_blind_test.py (L540-L603) ===
+ 540:         v1_low_cnt_ref = ps["low_cnt"]
+ 541:         v1_ms_list.append(ms_p)
+ 542: 
+ 543:     v1_ens_raw = torch.stack(v1_raw_list, dim=0).mean(dim=0)
+ 544:     v1_ens_core = compute_metrics_from_raw(v1_ens_raw, eval_meta, float(sum(v1_ms_list)))
+ 545:     v1_ens_th, v1_ens_ps = compute_thermo_metrics_exact(v1_ens_raw.numpy(), targ_np, angles_deg_sorted)
+ 546:     v1_ens_core.update({k: v1_ens_th[k] for k in (
+ 547:         "curve_MAE_median", "Pearson_r", "Pearson_r_median", "Pearson_r_gt_0.9_pct",
+ 548:         "barrier_MAE", "barrier_MAE_median", "minima_angle_err_deg", "minima_hit_15deg_pct",
+ 549:         "boltzmann_JSD_298K", "boltzmann_JSD_298K_median",
+ 550:     )})
+ 551: 
+ 552:     # --- V2.0 56k 3 seeds ---
+ 553:     v2_per_seed: Dict[str, Any] = {}
+ 554:     v2_raw_list: List[torch.Tensor] = []
+ 555:     v2_scan_mae_seeds: List[np.ndarray] = []
+ 556:     v2_low_err_seeds: List[np.ndarray] = []
+ 557:     v2_ms_list: List[float] = []
+ 558:     v2_axis_errs: Dict[str, float] = {}
+ 559:     v2_params = 0
+ 560: 
+ 561:     for s in V2_56K_SEEDS:
+ 562:         ckpt_path = V2_DIR / f"GrappaGPS3DLite_train_full_s{s}_best.pt"
+ 563:         assert ckpt_path.is_file(), f"Missing locked V2.0 56k checkpoint: {ckpt_path}"
+ 564:         ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=True)
+ 565:         # Strictly load train_full feat_mean & feat_std frozen inside checkpoint!
+ 566:         m = GrappaGPS3DLite(
+ 567:             radar_dim=N_FEAT_3D,
+ 568:             radar_hidden=48,
+ 569:             fourier_ch=16,
+ 570:             num_harmonics=6,
+ 571:             dropout=0.05,
+ 572:             feat_mean=ckpt["feat_mean"],
+ 573:             feat_std=ckpt["feat_std"],
+ 574:         )
+ 575:         m.load_state_dict(ckpt["model_state_dict"], strict=True)
+ 576:         v2_params = sum(p.numel() for p in m.parameters() if p.requires_grad)
+ 577: 
+ 578:         sym_rep = verify_3dlite_axis_symmetry(m, sym_batch)
+ 579:         v2_axis_errs[str(s)] = sym_rep["max_pred_err"]
+ 580: 
+ 581:         raw_p, g_p, ms_p = predict_raw_on_batches(m, eval_batches)
+ 582:         core_m = compute_metrics_from_raw(raw_p, eval_meta, ms_p, g_p)
+ 583:         th_m, ps = compute_thermo_metrics_exact(raw_p.numpy(), targ_np, angles_deg_sorted)
+ 584:         core_m.update({k: th_m[k] for k in (
+ 585:             "curve_MAE_median", "Pearson_r", "Pearson_r_median", "Pearson_r_gt_0.9_pct",
+ 586:             "barrier_MAE", "barrier_MAE_median", "minima_angle_err_deg", "minima_hit_15deg_pct",
+ 587:             "boltzmann_JSD_298K", "boltzmann_JSD_298K_median",
+ 588:         )})
+ 589:         v2_per_seed[str(s)] = core_m
+ 590:         v2_raw_list.append(raw_p)
+ 591:         v2_scan_mae_seeds.append(ps["scan_mae"])
+ 592:         v2_low_err_seeds.append(ps["low_err_sum"])
+ 593:         v2_ms_list.append(ms_p)
+ 594: 
+ 595:     v2_ens_raw = torch.stack(v2_raw_list, dim=0).mean(dim=0)
+ 596:     v2_ens_core = compute_metrics_from_raw(v2_ens_raw, eval_meta, float(sum(v2_ms_list)))
+ 597:     v2_ens_th, v2_ens_ps = compute_thermo_metrics_exact(v2_ens_raw.numpy(), targ_np, angles_deg_sorted)
+ 598:     v2_ens_core.update({k: v2_ens_th[k] for k in (
+ 599:         "curve_MAE_median", "Pearson_r", "Pearson_r_median", "Pearson_r_gt_0.9_pct",
+ 600:         "barrier_MAE", "barrier_MAE_median", "minima_angle_err_deg", "minima_hit_15deg_pct",
+ 601:         "boltzmann_JSD_298K", "boltzmann_JSD_298K_median",
+ 602:     )})
+ 603: 
+
+# === top3_prescreening_arrays (np.argsort[:3] & 1RT hit / regret) | source: benchmark_70k/03_src_benchmarks_and_eval/run_phase1_audits.py (L256-L273) ===
+ 256: def top3_prescreening_arrays(pred_kj: np.ndarray, targ_kj: np.ndarray, ok_mask: Optional[np.ndarray] = None) -> Tuple[np.ndarray, np.ndarray]:
+ 257:     """Fixed 3/24 (12.5%) DFT budget pre-screening: Top-3 <=1RT hit (0/1) & Top-3 regret (kJ/mol)."""
+ 258:     n = targ_kj.shape[0]
+ 259:     hit = np.full(n, np.nan, dtype=np.float64)
+ 260:     regret = np.full(n, np.nan, dtype=np.float64)
+ 261:     if ok_mask is None:
+ 262:         ok_mask = np.isfinite(pred_kj).all(axis=1)
+ 263:     else:
+ 264:         ok_mask = ok_mask & np.isfinite(pred_kj).all(axis=1)
+ 265: 
+ 266:     t_zg = targ_kj - targ_kj.min(axis=1, keepdims=True)
+ 267:     for i in np.nonzero(ok_mask)[0].tolist():
+ 268:         top3 = np.argsort(pred_kj[i])[:3]
+ 269:         best_true = float(t_zg[i, top3].min())
+ 270:         hit[i] = 1.0 if best_true <= RT_KJ else 0.0
+ 271:         regret[i] = best_true
+ 272:     return hit, regret
+ 273: 
+
+# === select_representative_molecules (median-MAE deterministic selector) | source: benchmark_70k/03_src_benchmarks_and_eval/run_step5_final_test.py (L669-L730) ===
+ 669: def select_representative_molecules(
+ 670:     cache: Dict[str, torch.Tensor],
+ 671:     eval_idx: np.ndarray,
+ 672:     is_acyclic_eval: np.ndarray,
+ 673:     targ_eval: np.ndarray,
+ 674:     pred_mlp: np.ndarray,
+ 675:     pred_dynamp: np.ndarray,
+ 676:     pred_qfh_glob: np.ndarray,
+ 677:     pred_z4: np.ndarray,
+ 678: ) -> List[Dict[str, Any]]:
+ 679:     """Deterministically pick 4 representative molecules (low/med/high barrier + chiral) near median error."""
+ 680:     chiral_eval = cache["meta"][eval_idx, 1].numpy() >= 0.5
+ 681:     cb = cache["torsion_bonds"][eval_idx, 1, :].float().numpy()
+ 682:     conj = cb[:, 4] >= 0.5
+ 683:     true_span = targ_eval.max(axis=1) - targ_eval.min(axis=1)
+ 684:     q25, q50, q75 = np.quantile(true_span, [0.25, 0.50, 0.75])
+ 685:     mlp_mae = np.abs(pred_mlp - targ_eval).mean(axis=1)
+ 686: 
+ 687:     specs = [
+ 688:         ("Low-Barrier Achiral (Q1)", (~chiral_eval) & (true_span < q25) & (true_span > 3.0)),
+ 689:         ("Mid-Barrier Conjugated (Q2-Q3)", (~chiral_eval) & conj & (true_span >= q25) & (true_span < q75)),
+ 690:         ("High-Barrier Steric (Q4)", (~chiral_eval) & (true_span >= q75) & (true_span < 120.0)),
+ 691:         ("Chiral Asymmetric Torsion", chiral_eval & (true_span >= q50) & (true_span < 100.0)),
+ 692:     ]
+ 693:     used = set()
+ 694:     chosen = []
+ 695:     for title, mask in specs:
+ 696:         cand = np.nonzero(mask)[0]
+ 697:         if len(cand) == 0:
+ 698:             cand = np.arange(len(eval_idx))
+ 699:         cand = np.array([i for i in cand if i not in used], dtype=np.int64)
+ 700:         med = float(np.median(mlp_mae[cand]))
+ 701:         # Pick molecule closest to median MAE (objective, non-cherry-picked)
+ 702:         pos = int(cand[np.argmin(np.abs(mlp_mae[cand] - med))])
+ 703:         used.add(pos)
+ 704: 
+ 705:         gid = int(cache["ids"][eval_idx[pos]].item())
+ 706:         ang_deg = np.rad2deg(cache["angles_rad"][eval_idx[pos]].numpy())
+ 707:         order = np.argsort(ang_deg)
+ 708:         chosen.append({
+ 709:             "panel_title": title,
+ 710:             "eval_pos": pos,
+ 711:             "record_id": gid,
+ 712:             "true_span_kj": round(float(true_span[pos]), 2),
+ 713:             "is_chiral": bool(chiral_eval[pos]),
+ 714:             "is_acyclic": bool(is_acyclic_eval[pos] == 1),
+ 715:             "is_conjugated": bool(conj[pos]),
+ 716:             "angles_deg": ang_deg[order].tolist(),
+ 717:             "dft_kj": targ_eval[pos, order].tolist(),
+ 718:             "FourierMLPHead_kj": pred_mlp[pos, order].tolist(),
+ 719:             "SymPhysQFHHeadDynAmp_kj": pred_dynamp[pos, order].tolist(),
+ 720:             "SymPhysQFHHead_kj": pred_qfh_glob[pos, order].tolist(),
+ 721:             "LatentZ4Head_kj": pred_z4[pos, order].tolist(),
+ 722:             "mae": {
+ 723:                 "FourierMLPHead": round(float(np.abs(pred_mlp[pos] - targ_eval[pos]).mean()), 2),
+ 724:                 "SymPhysQFHHeadDynAmp": round(float(np.abs(pred_dynamp[pos] - targ_eval[pos]).mean()), 2),
+ 725:                 "SymPhysQFHHead": round(float(np.abs(pred_qfh_glob[pos] - targ_eval[pos]).mean()), 2),
+ 726:                 "LatentZ4Head": round(float(np.abs(pred_z4[pos] - targ_eval[pos]).mean()), 2),
+ 727:             },
+ 728:         })
+ 729:     return chosen
+ 730: 
+
+# === Step 5 frozen head seed-averaged curve aggregation | source: benchmark_70k/03_src_benchmarks_and_eval/run_step5_final_test.py (L1376-L1405) ===
+1376:         for arm_label, (hname, seeds) in spec_dict.items():
+1377:             seed_ms, scan_maes, low_sums, preds_list, pspans = [], [], [], [], []
+1378:             params = 0
+1379:             for s in seeds:
+1380:                 pred, g_arr, ae, ao, params = infer_head_on_zm(
+1381:                     hname, head_ckpt_map[(arm_label, sk, s)],
+1382:                     zm_eval_cache[(sk, s)], chiral_eval_t, angles_eval_t, batch_size=256,
+1383:                 )
+1384:                 m_dict, p_scan = metrics_from_predictions(
+1385:                     pred, targ_eval, chiral_eval, pilot_eval, amp_even=ae, amp_odd=ao, gate=g_arr
+1386:                 )
+1387:                 seed_ms.append(m_dict)
+1388:                 scan_maes.append(p_scan["scan_mae"])
+1389:                 low_sums.append(p_scan["low_err_sum"])
+1390:                 low_cnt_ref = p_scan["low_cnt"]
+1391:                 preds_list.append(pred)
+1392:                 pspans.append(p_scan["pred_span"])
+1393: 
+1394:             agg = aggregate_seed_evals(seed_ms, params=params, seeds=seeds)
+1395:             suite_agg[arm_label] = agg
+1396:             avg_scan_mae[arm_label] = np.mean(np.stack(scan_maes, axis=0), axis=0)
+1397:             avg_low_sum[arm_label] = np.mean(np.stack(low_sums, axis=0), axis=0)
+1398:             avg_pred_curves[arm_label] = np.mean(np.stack(preds_list, axis=0), axis=0)
+1399:             seed_pred_lists[arm_label] = preds_list
+1400:             avg_pred_spans[arm_label] = np.mean(np.stack(pspans, axis=0), axis=0)
+1401:             log(f"  [HEAD {sk} {arm_label}] ({len(seeds)}s) MAE={agg['curve_MAE_mean']:.4f}±{agg['curve_MAE_std']:.4f}, 1RT={agg['low_mae_1RT_mean']:.4f}, span_med={agg['span_ratio_median_mean']:.3f}")
+1402:         return suite_agg, avg_scan_mae, avg_low_sum, low_cnt_ref, avg_pred_curves, seed_pred_lists, avg_pred_spans
+1403: 
+1404:     heads_10k_agg, scan_10k, low_10k, lcnt_ref, _, _, _ = eval_head_suite("train_10k", heads_10k_specs)
+1405:     heads_56k_agg, scan_56k, low_56k, _, preds_56k_heads, seed_preds_56k_heads, spans_56k_heads = eval_head_suite("train_full", heads_56k_specs)
+

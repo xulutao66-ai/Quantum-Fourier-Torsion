@@ -1,0 +1,47 @@
+{
+  "stage": "StageB_e2e",
+  "seed": 42,
+  "finished_at": "2026-12-13 20:04:57",
+  "elapsed_min": 56.06,
+  "epochs": 12,
+  "best_epoch": 12,
+  "batch_size": 128,
+  "trainable_params": 244452,
+  "active_params": 244452,
+  "sec_per_epoch_cpu": 277.826,
+  "preflight": {
+    "axis_rev_pred_err": 0.0,
+    "axis_rev_qfh_err": 0.0,
+    "axis_rev_3d_err": 0.0,
+    "axis_rev_z_err": 0.0,
+    "qfh_fft_max_k1_6": 0.070308,
+    "qfh_fft_max_k7_12": 2.98e-08
+  },
+  "val_best": {
+    "curve_MAE": 4.8263,
+    "curve_RMSE": 7.7383,
+    "low_mae_1RT": 1.9199,
+    "span_ratio_mean": 0.9299,
+    "span_ratio_median": 0.9124,
+    "curve_bias": -1.0886,
+    "achiral_MAE": 4.3386,
+    "chiral_MAE": 5.4517,
+    "cross_shard_pilot_MAE": 4.3607,
+    "quartiles": {
+      "Q1": 2.7094,
+      "Q2": 4.0638,
+      "Q3": 5.6654,
+      "Q4": 6.8665
+    },
+    "quartile_edges_kj": [
+      20.08,
+      30.46,
+      50.08
+    ],
+    "nn_ms_per_scan_cpu": 1.041,
+    "n_val": 7016,
+    "gate_achiral_mean": 0.06,
+    "gate_chiral_mean": 0.1196
+  },
+  "checkpoint": "<REPO_ROOT>/benchmark_70k/v2_3dlite_qfh/GrappaGPS3DLiteQFH_stageB_s42_best.pt"
+}

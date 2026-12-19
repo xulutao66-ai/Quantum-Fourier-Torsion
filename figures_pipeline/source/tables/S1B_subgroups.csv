@@ -1,0 +1,11 @@
+source,line,axis,subgroup,n,median_span,legacy,V1,FourierMLP,QFH_DynAmp,V2_ens
+tabS1_to_S4_supplementary.tex,25,chirality,Achiral,3898,29.1,5.812,4.595,4.664,4.730,4.222
+tabS1_to_S4_supplementary.tex,26,chirality,Chiral,3118,32.4,6.705,6.112,6.152,6.196,5.187
+tabS1_to_S4_supplementary.tex,27,barrier_quartile,Q1 ($<$19.9 kJ/mol),1754,14.4,3.443,2.932,2.978,3.023,2.487
+tabS1_to_S4_supplementary.tex,28,barrier_quartile,Q2 (19.9-30.5),1754,24.9,4.989,4.367,4.415,4.451,3.801
+tabS1_to_S4_supplementary.tex,29,barrier_quartile,Q3 (30.5-48.3),1754,37.1,7.223,6.169,6.234,6.301,5.277
+tabS1_to_S4_supplementary.tex,30,barrier_quartile,Q4 ($\ge$48.3 kJ/mol),1754,65.8,9.181,7.608,7.675,7.752,7.039
+tabS1_to_S4_supplementary.tex,31,ring_topology,Cyclic,6750,30.6,6.213,5.255,5.309,5.369,
+tabS1_to_S4_supplementary.tex,32,ring_topology,Acyclic,266,25.1,6.109,5.613,5.728,5.699,
+tabS1_to_S4_supplementary.tex,33,central_bond,Single / Non-conj,3690,25.3,6.268,5.674,5.718,5.754,
+tabS1_to_S4_supplementary.tex,34,central_bond,Single / Conj,3326,43.2,6.143,4.819,4.890,4.968,

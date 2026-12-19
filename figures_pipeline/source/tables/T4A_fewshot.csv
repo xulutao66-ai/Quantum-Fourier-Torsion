@@ -1,0 +1,6 @@
+source,line,n,classical,chiral_c,global_q,chiral_g,dynamic_q,chiral_d,posthoc_curve_EXCLUDE,posthoc_chiral_EXCLUDE,classical_sd,global_q_sd,dynamic_q_sd
+tab4_fewshot_and_prescreening.tex,16,50,11.39,12.12,10.97,11.51,11.24,11.92,-0.42,-0.61,0.11,0.32,0.21
+tab4_fewshot_and_prescreening.tex,17,100,11.00,11.62,10.29,10.90,11.06,11.72,-0.71,-0.72,0.15,0.19,0.37
+tab4_fewshot_and_prescreening.tex,18,250,10.42,11.01,9.94,10.49,9.99,10.43,-0.48,-0.52,0.31,0.27,0.51
+tab4_fewshot_and_prescreening.tex,19,500,9.18,9.59,9.56,10.16,8.83,8.96,-0.34,-0.63,0.23,0.25,0.11
+tab4_fewshot_and_prescreening.tex,20,1000,8.17,8.44,9.19,9.76,8.23,8.38,+0.06,-0.06,0.04,0.19,0.06

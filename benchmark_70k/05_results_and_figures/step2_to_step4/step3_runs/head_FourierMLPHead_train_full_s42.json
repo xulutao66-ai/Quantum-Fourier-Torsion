@@ -1,0 +1,25 @@
+{
+  "head_name": "FourierMLPHead",
+  "arm_label": "FourierMLPHead",
+  "subset": "train_full",
+  "seed": 42,
+  "params": 1139,
+  "best_epoch": 55,
+  "train_wall_sec": 71.53,
+  "warm_init": false,
+  "val_best": {
+    "curve_MAE": 5.2757,
+    "curve_RMSE": 8.4835,
+    "low_mae_1RT": 2.0665,
+    "span_ratio_mean": 0.938,
+    "span_ratio_median": 0.9194,
+    "curve_bias": -1.6799,
+    "achiral_MAE": 4.5683,
+    "chiral_MAE": 6.1828,
+    "cross_shard_pilot_MAE": 5.0378,
+    "gate_achiral_mean": 0.0745,
+    "gate_chiral_mean": 0.1745
+  },
+  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_FourierMLPHead_train_full_s42_val_scan_mae.npy",
+  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_FourierMLPHead_train_full_s42_best.pt"
+}

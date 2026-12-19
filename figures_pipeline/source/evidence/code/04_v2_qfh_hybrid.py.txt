@@ -1,0 +1,221 @@
+# === GrappaGPS3DLiteQFHDynAmp (Stage A/B, E_3d_corr + QFH base, axis & FFT preflight) | source: benchmark_70k/02_src_models_and_training/v2_3dlite_qfh/model_3dlite_qfh.py (L41-L259) ===
+  41: class GrappaGPS3DLiteQFHDynAmp(nn.Module):
+  42:     """V2.0 GrappaGPS-3D-Lite backbone coupled with SymPhysQFHHeadDynAmp quantum Fourier base."""
+  43: 
+  44:     def __init__(
+  45:         self,
+  46:         feat_mean: Optional[torch.Tensor] = None,
+  47:         feat_std: Optional[torch.Tensor] = None,
+  48:         dropout: float = 0.05,
+  49:     ) -> None:
+  50:         super().__init__()
+  51:         self.v2_net = GrappaGPS3DLite(
+  52:             radar_dim=38,
+  53:             radar_hidden=48,
+  54:             fourier_ch=16,
+  55:             num_harmonics=6,
+  56:             dropout=dropout,
+  57:             feat_mean=feat_mean,
+  58:             feat_std=feat_std,
+  59:         )
+  60:         # Unused classical 2D linear Fourier heads (replaced by SymPhysQFHHeadDynAmp)
+  61:         for p in self.v2_net.backbone.head_even.parameters():
+  62:             p.requires_grad = False
+  63:         for p in self.v2_net.backbone.head_odd.parameters():
+  64:             p.requires_grad = False
+  65: 
+  66:         # Exact unmodified SymPhysQFHHeadDynAmp (1,143 params, generator bound 6, reachable k_max=5)
+  67:         self.qfh_head = SymPhysQFHHeadDynAmp(latent_dim=32, bottleneck=12)
+  68:         self._backbone_frozen = False
+  69: 
+  70:     def load_v2_checkpoint(self, ckpt_path: Path) -> Dict[str, object]:
+  71:         """Strictly load frozen V2.0 56k checkpoint weights and train_full standardization buffers."""
+  72:         ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=True)
+  73:         self.v2_net.feat_mean.copy_(ckpt["feat_mean"].float())
+  74:         self.v2_net.feat_std.copy_(ckpt["feat_std"].float().clamp(min=1e-3))
+  75:         self.v2_net.load_state_dict(ckpt["model_state_dict"], strict=True)
+  76:         return ckpt
+  77: 
+  78:     def freeze_backbone_for_stage_a(self) -> int:
+  79:         """Freeze entire V2.0 backbone + 3D-Lite encoder; train ONLY SymPhysQFHHeadDynAmp (1,143 params)."""
+  80:         for p in self.v2_net.parameters():
+  81:             p.requires_grad = False
+  82:         for p in self.qfh_head.parameters():
+  83:             p.requires_grad = True
+  84:         self._backbone_frozen = True
+  85:         n_tr = self.count_trainable_params()
+  86:         assert n_tr == 1143, f"Expected 1,143 trainable params in Stage A, got {n_tr}"
+  87:         return n_tr
+  88: 
+  89:     def unfreeze_for_stage_b(self) -> int:
+  90:         """Unfreeze all active V2.0 backbone + 3D-Lite + QFH params (excluding unused classical head_even/odd)."""
+  91:         for p in self.v2_net.parameters():
+  92:             p.requires_grad = True
+  93:         for p in self.v2_net.backbone.head_even.parameters():
+  94:             p.requires_grad = False
+  95:         for p in self.v2_net.backbone.head_odd.parameters():
+  96:             p.requires_grad = False
+  97:         for p in self.qfh_head.parameters():
+  98:             p.requires_grad = True
+  99:         self._backbone_frozen = False
+ 100:         n_tr = self.count_trainable_params()
+ 101:         assert n_tr == 244452, f"Expected 244,452 active trainable params in Stage B, got {n_tr}"
+ 102:         return n_tr
+ 103: 
+ 104:     def count_trainable_params(self) -> int:
+ 105:         return sum(p.numel() for p in self.parameters() if p.requires_grad)
+ 106: 
+ 107:     def count_active_params(self) -> int:
+ 108:         unused = set(self.v2_net.backbone.head_even.parameters()) | set(self.v2_net.backbone.head_odd.parameters())
+ 109:         return sum(p.numel() for p in self.parameters() if p not in unused)
+ 110: 
+ 111:     def stage_b_param_groups(
+ 112:         self, backbone_lr: float = 3e-4, head_lr: float = 2e-3
+ 113:     ) -> list[dict]:
+ 114:         unused = set(self.v2_net.backbone.head_even.parameters()) | set(self.v2_net.backbone.head_odd.parameters())
+ 115:         bb_params = [p for p in self.v2_net.parameters() if p not in unused and p.requires_grad]
+ 116:         head_params = [p for p in self.qfh_head.parameters() if p.requires_grad]
+ 117:         return [
+ 118:             {"params": bb_params, "lr": backbone_lr},
+ 119:             {"params": head_params, "lr": head_lr},
+ 120:         ]
+ 121: 
+ 122:     def extract_3d_corr_and_latent(
+ 123:         self, batch: Dict[str, torch.Tensor]
+ 124:     ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+ 125:         """Run 2D GrappaGPS backbone + V2.0 3D-Lite steric/chiral correction pathways.
+ 126: 
+ 127:         Returns:
+ 128:           z_m      : [B, 32] strictly axis-reversal-invariant molecular latent
+ 129:           e_3d_corr: [B, 24] 3D harmonic + k=1..11 pointwise steric correction (0 when split_valid==0)
+ 130:           gate_3d  : [B, 1]  V2.0 3D-aware chiral gate
+ 131:         """
+ 132:         v2 = self.v2_net
+ 133:         bb_out = v2.backbone(batch)
+ 134:         z_m = bb_out["z_m"]                  # [B, 32]
+ 135:         angles_rad = batch["angles_rad"]     # [B, 24]
+ 136:         has_chiral = batch["meta"][:, 1:2]   # [B, 1]
+ 137: 
+ 138:         radar = batch["radar_3d"]            # [B, 24, 38]
+ 139:         split_valid = batch["split_valid"].to(radar.dtype).unsqueeze(-1)  # [B, 1]
+ 140: 
+ 141:         # Standardize & encode 3D-Lite radar (masked to 0 when split_valid == 0)
+ 142:         r_std = ((radar - v2.feat_mean.view(1, 1, -1)) / v2.feat_std.view(1, 1, -1)).clamp(-8.0, 8.0)
+ 143:         r_norm = v2.radar_in_norm(r_std) * split_valid.unsqueeze(-1)
+ 144: 
+ 145:         z_ctx = v2.z_ctx_proj(z_m).unsqueeze(1).expand(-1, radar.shape[1], -1)  # [B, 24, 32]
+ 146:         h_3d = v2.radar_enc(torch.cat([r_norm, z_ctx], dim=-1)) * split_valid.unsqueeze(-1)  # [B, 24, H]
+ 147: 
+ 148:         # Pathway (a): 3D-Lite k=1..6 harmonic correction
+ 149:         basis = fourier_basis(angles_rad, v2.num_harmonics)
+ 150:         cos_b = basis[:, : v2.num_harmonics, :]
+ 151:         sin_b = basis[:, v2.num_harmonics :, :]
+ 152: 
+ 153:         f_h = v2.harm_feat(h_3d)  # [B, 24, C]
+ 154:         proj_cos = torch.einsum("bkp,bpc->bkc", cos_b, f_h) * (2.0 / 24.0)
+ 155:         proj_sin = torch.einsum("bkp,bpc->bkc", sin_b, f_h) * (2.0 / 24.0)
+ 156: 
+ 157:         dc_even = v2.cos_proj_head(proj_cos).squeeze(-1) * split_valid
+ 158:         dc_odd = v2.sin_proj_head(proj_sin).squeeze(-1) * split_valid
+ 159: 
+ 160:         odd_strength_3d = proj_sin.abs().mean(dim=(1, 2)).unsqueeze(-1) * split_valid
+ 161:         gate_3d = torch.sigmoid(
+ 162:             v2.gate_3d_net(torch.cat([z_m, has_chiral, odd_strength_3d, split_valid], dim=-1))
+ 163:         )
+ 164: 
+ 165:         # Achiral-safe odd-harmonic 3D correction (direct bypass strictly gated by has_chiral * split_valid)
+ 166:         c_odd_3d = (gate_3d + v2.odd_3d_direct_scale * has_chiral * split_valid) * dc_odd
+ 167:         e_3d_harm = torch.einsum("bc,bcp->bp", torch.cat([dc_even, c_odd_3d], dim=-1), basis)
+ 168: 
+ 169:         # Pathway (b): High-order pointwise residual with k=1..11 even/odd symmetry split
+ 170:         h_pool = h_3d.mean(dim=1)
+ 171:         pw_gate = torch.sigmoid(v2.pointwise_gate_net(torch.cat([z_m, h_pool], dim=-1)))
+ 172:         delta_e_3d = v2.pointwise_head(h_3d).squeeze(-1)
+ 173: 
+ 174:         de_ctr = delta_e_3d - delta_e_3d.mean(dim=-1, keepdim=True)
+ 175:         basis11 = fourier_basis(angles_rad, 11)
+ 176:         cos11, sin11 = basis11[:, :11, :], basis11[:, 11:, :]
+ 177:         a_even11 = torch.einsum("bkp,bp->bk", cos11, de_ctr) * (2.0 / 24.0)
+ 178:         b_odd11 = torch.einsum("bkp,bp->bk", sin11, de_ctr) * (2.0 / 24.0)
+ 179:         delta_even = torch.einsum("bk,bkp->bp", a_even11, cos11)
+ 180:         delta_odd = torch.einsum("bk,bkp->bp", b_odd11, sin11)
+ 181:         delta_e_sym = delta_even + gate_3d * delta_odd
+ 182: 
+ 183:         e_3d_corr = e_3d_harm + (split_valid * pw_gate * v2.pointwise_scale) * delta_e_sym
+ 184:         return z_m, e_3d_corr, gate_3d
+ 185: 
+ 186:     def forward(self, batch: Dict[str, torch.Tensor]) -> Dict[str, Optional[torch.Tensor]]:
+ 187:         z_m, e_3d_corr, gate_3d = self.extract_3d_corr_and_latent(batch)
+ 188:         has_chiral = batch["meta"][:, 1:2]
+ 189:         angles_rad = batch["angles_rad"]
+ 190: 
+ 191:         qfh_out = self.qfh_head(z_m, has_chiral, angles_rad)
+ 192:         pred_qfh = qfh_out["pred_raw"]
+ 193:         gate_qfh = qfh_out["gate"]
+ 194:         amp = qfh_out["amp"]
+ 195: 
+ 196:         pred_raw = pred_qfh + e_3d_corr
+ 197:         gate_reg_target = gate_qfh if self._backbone_frozen else 0.5 * (gate_qfh + gate_3d)
+ 198:         return {
+ 199:             "pred_raw": pred_raw,
+ 200:             "pred_qfh": pred_qfh,
+ 201:             "e_3d_corr": e_3d_corr,
+ 202:             "z_m": z_m,
+ 203:             "gate": gate_reg_target,
+ 204:             "gate_qfh": gate_qfh,
+ 205:             "gate_3d": gate_3d,
+ 206:             "amp": amp,
+ 207:             "coeffs": None,
+ 208:         }
+ 209: 
+ 210: 
+ 211: @torch.no_grad()
+ 212: def verify_qfh_fft_and_axis_symmetry(
+ 213:     model: GrappaGPS3DLiteQFHDynAmp,
+ 214:     sym_batch: Dict[str, torch.Tensor],
+ 215: ) -> Dict[str, float]:
+ 216:     """Mandatory preflight guardrails:
+ 217:       1. End-to-end axis-reversal invariance (i,j,k,l) <-> (l,k,j,i) < 1e-4 kJ/mol.
+ 218:       2. Quantum Fourier head 24-pt uniform-grid FFT cutoff: k=7..12 leakage < 1e-5.
+ 219:     """
+ 220:     was_training = model.training
+ 221:     model.eval()
+ 222: 
+ 223:     # 1. End-to-end axis-reversal check
+ 224:     out_fwd = model(sym_batch)
+ 225:     out_rev = model(reverse_batch_3dlite(sym_batch))
+ 226:     err_pred = float((out_fwd["pred_raw"] - out_rev["pred_raw"]).abs().max().item())
+ 227:     err_qfh = float((out_fwd["pred_qfh"] - out_rev["pred_qfh"]).abs().max().item())
+ 228:     err_3d = float((out_fwd["e_3d_corr"] - out_rev["e_3d_corr"]).abs().max().item())
+ 229:     err_z = float((out_fwd["z_m"] - out_rev["z_m"]).abs().max().item())
+ 230:     max_axis_err = max(err_pred, err_qfh, err_3d, err_z)
+ 231:     assert max_axis_err < 1e-4, f"Axis-reversal check FAILED: max_err={max_axis_err:.2e} >= 1e-4"
+ 232: 
+ 233:     # 2. Quantum circuit 24-point uniform-grid FFT preflight (aggregate 1..6 and leakage 7..12 only)
+ 234:     z_m = out_fwd["z_m"][: min(16, out_fwd["z_m"].shape[0])]
+ 235:     uniform_angles = torch.linspace(-math.pi, math.pi, 25)[:-1].unsqueeze(0).expand(z_m.shape[0], 24)
+ 236:     raw_q_curve = model.qfh_head.eval_circuit_raw(z_m, uniform_angles)  # [B, 24]
+ 237:     fft_mag = torch.fft.rfft(raw_q_curve, dim=-1).abs() / 24.0          # k = 0..12
+ 238:     fft_k1_6 = float(fft_mag[:, 1:7].max().item())
+ 239:     fft_k7_12 = float(fft_mag[:, 7:].max().item())
+ 240:     assert fft_k1_6 > 1e-4, f"QFH k=1..6 signal unexpectedly tiny: {fft_k1_6:.2e}"
+ 241:     assert fft_k7_12 < 1e-5, f"QFH spectral leakage at k=7..12 FAILED: {fft_k7_12:.2e} >= 1e-5"
+ 242: 
+ 243:     if was_training:
+ 244:         model.train()
+ 245: 
+ 246:     rep = {
+ 247:         "axis_rev_pred_err": float(f"{err_pred:.2e}"),
+ 248:         "axis_rev_qfh_err": float(f"{err_qfh:.2e}"),
+ 249:         "axis_rev_3d_err": float(f"{err_3d:.2e}"),
+ 250:         "axis_rev_z_err": float(f"{err_z:.2e}"),
+ 251:         "qfh_fft_max_k1_6": round(fft_k1_6, 6),
+ 252:         "qfh_fft_max_k7_12": float(f"{fft_k7_12:.2e}"),
+ 253:     }
+ 254:     print(
+ 255:         f"[PREFLIGHT PASS GrappaGPS3DLiteQFHDynAmp] axis_err={err_pred:.2e} (<1e-4), "
+ 256:         f"FFT k1..6={fft_k1_6:.6f}, k7..12={fft_k7_12:.2e} (<1e-5)",
+ 257:         flush=True,
+ 258:     )
+ 259:     return rep
+

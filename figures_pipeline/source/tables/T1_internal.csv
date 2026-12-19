@@ -1,0 +1,14 @@
+source,line,model,params_k,curve_mae,rmse,low_mae,achiral,chiral,barrier_mae,r,jsd_bits,curve_mae_sd
+tab1_main_benchmark.tex,15,LegacyAxisGNN (2D baseline),14.8,6.209,10.042,2.608,5.812,6.705,8.525,0.680,0.2582,0.070
+tab1_main_benchmark.tex,16,"GrappaGPS (V1, 2D)",232.1,5.269,8.909,2.011,4.595,6.112,6.774,0.737,0.2162,0.013
+tab1_main_benchmark.tex,19,FourierMLPHead (Classical),1.14,5.325,8.978,2.017,4.664,6.152,7.050,0.736,0.2160,0.021
+tab1_main_benchmark.tex,20,OutputFastKANHead (Classical),1.13,5.339,8.982,2.050,4.690,6.150,7.175,0.736,0.2173,0.034
+tab1_main_benchmark.tex,21,ImplicitPeriodicFiLMHead (Classical),1.14,5.412,9.076,2.051,4.769,6.216,7.165,0.732,0.2182,0.066
+tab1_main_benchmark.tex,22,"LatentZ4Head (Quantum, 4q)",1.13,5.574,9.288,2.118,4.941,6.366,7.657,0.726,0.2242,0.073
+tab1_main_benchmark.tex,23,"SymPhysQFHHead (Quantum, Global, 1-seed)",1.14,6.598,10.860,2.460,6.006,7.337,13.113,0.694,0.2512,
+tab1_main_benchmark.tex,24,"SymPhysQFHHeadDynAmp (Quantum, 4q)",1.14,5.382,9.025,2.000,4.730,6.196,7.802,0.734,0.2176,0.012
+tab1_main_benchmark.tex,27,"GrappaGPS (V1, 3-seed Ensemble)",232.1,5.159,8.825,1.791,4.456,6.038,7.063,0.745,0.2069,
+tab1_main_benchmark.tex,28,"GrappaGPS-3D-Lite (V2.0, 3-seed Mean)",243.7,4.813,8.255,1.819,4.400,5.329,6.512,0.801,0.1794,0.013
+tab1_main_benchmark.tex,29,"V2.0-QFH-DynAmp (Hybrid, 3-seed Mean)",244.5,4.836,8.244,1.828,4.434,5.337,7.083,0.801,0.1803,0.009
+tab1_main_benchmark.tex,30,"GrappaGPS-3D-Lite (V2.0, 3-seed Ens.)",243.7,4.651,8.095,1.685,4.222,5.187,6.350,0.810,0.1717,
+tab1_main_benchmark.tex,31,"V2.0-QFH-DynAmp (Hybrid, 3-seed Ens.)",244.5,4.653,8.056,1.679,4.237,5.172,6.981,0.810,0.1717,

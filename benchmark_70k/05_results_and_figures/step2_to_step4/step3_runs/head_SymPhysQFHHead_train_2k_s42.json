@@ -1,0 +1,25 @@
+{
+  "head_name": "SymPhysQFHHead",
+  "arm_label": "SymPhysQFHHead",
+  "subset": "train_2k",
+  "seed": 42,
+  "params": 1139,
+  "best_epoch": 50,
+  "train_wall_sec": 81.04,
+  "warm_init": false,
+  "val_best": {
+    "curve_MAE": 9.9035,
+    "curve_RMSE": 15.5549,
+    "low_mae_1RT": 4.1696,
+    "span_ratio_mean": 0.7115,
+    "span_ratio_median": 0.5794,
+    "curve_bias": -7.0407,
+    "achiral_MAE": 9.3036,
+    "chiral_MAE": 10.6727,
+    "cross_shard_pilot_MAE": 8.9806,
+    "gate_achiral_mean": 0.8926,
+    "gate_chiral_mean": 0.9511
+  },
+  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_SymPhysQFHHead_train_2k_s42_val_scan_mae.npy",
+  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_SymPhysQFHHead_train_2k_s42_best.pt"
+}

@@ -1,0 +1,323 @@
+# === SymPhysQFHHeadSingleScalar, BoundedClassicalFourierHead, ClassicDynAmpFourierHead, GrappaGPSWithHead | source: benchmark_70k/02_src_models_and_training/rebuttal_models.py (L46-L261) ===
+  46: class SymPhysQFHHeadSingleScalar(SymPhysQFHHead):
+  47:     """Exact 1-scalar shared global scale variant of SymPhysQFHHead (1,138 params).
+  48: 
+  49:     Uses a single learnable scalar `s` for both even and odd channels so the physical
+  50:     span upper bound of <O>(phi) in [-1, 1] is strictly <= 2|s| (for pure even/odd).
+  51:     """
+  52: 
+  53:     def __init__(self, latent_dim: int = 32) -> None:
+  54:         nn.Module.__init__(self)
+  55:         self.z_norm = nn.LayerNorm(latent_dim)
+  56:         self.angle_proj = nn.Linear(latent_dim, 24)
+  57:         self.energy_scale = nn.Parameter(torch.tensor([20.0], dtype=torch.float32))
+  58:         self.gate_net = ChiralGate(latent_dim, hidden=8)
+  59: 
+  60:         z_signs, flips, cnot_inv_perm = _build_4qubit_tables()
+  61:         self.register_buffer("z_signs_t", z_signs.T.contiguous())
+  62:         self.register_buffer("flips", flips)
+  63:         self.register_buffer("cnot_inv_perm", cnot_inv_perm)
+  64:         self.register_buffer("o_diag", z_signs.mean(dim=1))
+  65:         self.register_buffer("z_sum_l1", z_signs[:, 0] + z_signs[:, 1] + z_signs[:, 2])
+  66:         self.register_buffer("z_sum_l2", z_signs[:, 1] + z_signs[:, 2] + z_signs[:, 3])
+  67: 
+  68:     def param_groups(self, circuit_lr: float = 3e-3, amp_gate_lr: float = 1e-2) -> List[dict]:
+  69:         circuit_params = list(self.z_norm.parameters()) + list(self.angle_proj.parameters())
+  70:         amp_gate_params = [self.energy_scale] + list(self.gate_net.parameters())
+  71:         assert len(circuit_params) + len(amp_gate_params) == len(list(self.parameters()))
+  72:         return [
+  73:             {"params": circuit_params, "lr": circuit_lr},
+  74:             {"params": amp_gate_params, "lr": amp_gate_lr},
+  75:         ]
+  76: 
+  77:     def forward(
+  78:         self, z_m: torch.Tensor, chiral_flag: torch.Tensor, angles_rad: torch.Tensor
+  79:     ) -> Dict[str, Optional[torch.Tensor]]:
+  80:         npts = angles_rad.shape[1]
+  81:         both_angles = torch.cat([angles_rad, -angles_rad], dim=1)
+  82:         both_exp = self.eval_circuit_raw(z_m, both_angles)
+  83:         f_pos, f_neg = both_exp[:, :npts], both_exp[:, npts:]
+  84:         s = self.energy_scale[0]
+  85:         e_even = 0.5 * (f_pos + f_neg) * s
+  86:         e_odd = 0.5 * (f_pos - f_neg) * s
+  87:         gate = self.gate_net(self.z_norm(z_m), chiral_flag)
+  88:         pred_raw = e_even + gate * e_odd
+  89:         return {"pred_raw": pred_raw, "gate": gate, "coeffs": None}
+  90: 
+  91: 
+  92: def qfh_two_scalar_param_groups(
+  93:     head: SymPhysQFHHead, circuit_lr: float = 3e-3, amp_gate_lr: float = 1e-2
+  94: ) -> List[dict]:
+  95:     """Grouped LR matching SymPhysQFHHeadDynAmp for fair 100-epoch comparison."""
+  96:     circuit_params = list(head.z_norm.parameters()) + list(head.angle_proj.parameters())
+  97:     amp_gate_params = [head.energy_scale] + list(head.gate_net.parameters())
+  98:     assert len(circuit_params) + len(amp_gate_params) == len(list(head.parameters()))
+  99:     return [
+ 100:         {"params": circuit_params, "lr": circuit_lr},
+ 101:         {"params": amp_gate_params, "lr": amp_gate_lr},
+ 102:     ]
+ 103: 
+ 104: 
+ 105: class BoundedClassicalFourierHead(nn.Module):
+ 106:     """Historical classical K6 series before tanh. The bounded signal may contain higher orders.
+ 107: 
+ 108:     Produces f(phi) = tanh(sum_{k=1..6} [a_k cos(k*phi) + b_k sin(k*phi)]) in [-1, 1],
+ 109:     then applies identical parity decomposition 0.5*(f(phi) +/- f(-phi)) and either:
+ 110:       - mode='global' (1,141 params): global learnable scalars [s_even, s_odd]
+ 111:       - mode='dynamp' (1,143 params): molecule-conditioned softplus(W z + b) + 0.5
+ 112:     """
+ 113: 
+ 114:     def __init__(self, latent_dim: int = 32, mode: str = "dynamp", num_harmonics: int = 6) -> None:
+ 115:         super().__init__()
+ 116:         assert mode in ("global", "dynamp")
+ 117:         self.mode = mode
+ 118:         self.num_harmonics = num_harmonics
+ 119:         self.z_norm = nn.LayerNorm(latent_dim)
+ 120: 
+ 121:         if mode == "global":
+ 122:             # 64 + (32*17+17 + 17 + 17*12+12) + 2 + 281 = 1,141 params
+ 123:             self.fc1 = nn.Linear(latent_dim, 17)
+ 124:             self.rms = nn.RMSNorm(17)
+ 125:             self.fc2 = nn.Linear(17, 2 * num_harmonics)
+ 126:             self.energy_scale = nn.Parameter(torch.tensor([20.0, 20.0], dtype=torch.float32))
+ 127:             self.amp_proj = None
+ 128:         else:
+ 129:             # 64 + (32*16+16 + 16*12+12) + 66 + 281 = 1,143 params (EXACT match to SymPhysQFHHeadDynAmp!)
+ 130:             self.fc1 = nn.Linear(latent_dim, 16)
+ 131:             self.rms = None
+ 132:             self.fc2 = nn.Linear(16, 2 * num_harmonics)
+ 133:             self.energy_scale = None
+ 134:             self.amp_proj = nn.Linear(latent_dim, 2)
+ 135:             nn.init.normal_(self.amp_proj.weight, mean=0.0, std=0.05)
+ 136:             nn.init.constant_(self.amp_proj.bias, 18.0)
+ 137: 
+ 138:         self.gate_net = ChiralGate(latent_dim, hidden=8)
+ 139: 
+ 140:     def param_groups(self, circuit_lr: float = 3e-3, amp_gate_lr: float = 1e-2) -> List[dict]:
+ 141:         body = list(self.z_norm.parameters()) + list(self.fc1.parameters()) + list(self.fc2.parameters())
+ 142:         if self.rms is not None:
+ 143:             body += list(self.rms.parameters())
+ 144:         scale_gate = (
+ 145:             [self.energy_scale] if self.mode == "global" else list(self.amp_proj.parameters())
+ 146:         ) + list(self.gate_net.parameters())
+ 147:         assert len(body) + len(scale_gate) == len(list(self.parameters()))
+ 148:         return [
+ 149:             {"params": body, "lr": circuit_lr},
+ 150:             {"params": scale_gate, "lr": amp_gate_lr},
+ 151:         ]
+ 152: 
+ 153:     def forward(
+ 154:         self, z_m: torch.Tensor, chiral_flag: torch.Tensor, angles_rad: torch.Tensor
+ 155:     ) -> Dict[str, Optional[torch.Tensor]]:
+ 156:         z = self.z_norm(z_m)
+ 157:         h = self.fc1(z)
+ 158:         if self.rms is not None:
+ 159:             h = self.rms(h)
+ 160:         raw_c = self.fc2(F.silu(h))  # [B, 12]
+ 161: 
+ 162:         b_pos = fourier_basis(angles_rad, self.num_harmonics)
+ 163:         b_neg = fourier_basis(-angles_rad, self.num_harmonics)
+ 164:         f_pos = torch.tanh(torch.einsum("bc,bcp->bp", raw_c, b_pos))
+ 165:         f_neg = torch.tanh(torch.einsum("bc,bcp->bp", raw_c, b_neg))
+ 166: 
+ 167:         if self.mode == "global":
+ 168:             amp_even = self.energy_scale[0]
+ 169:             amp_odd = self.energy_scale[1]
+ 170:             amp = None
+ 171:         else:
+ 172:             amp = F.softplus(self.amp_proj(z)) + 0.5
+ 173:             amp_even = amp[:, 0:1]
+ 174:             amp_odd = amp[:, 1:2]
+ 175: 
+ 176:         e_even = 0.5 * (f_pos + f_neg) * amp_even
+ 177:         e_odd = 0.5 * (f_pos - f_neg) * amp_odd
+ 178:         gate = self.gate_net(z, chiral_flag)
+ 179:         pred_raw = e_even + gate * e_odd
+ 180:         return {"pred_raw": pred_raw, "gate": gate, "coeffs": None, "amp": amp}
+ 181: 
+ 182: 
+ 183: class ClassicDynAmpFourierHead(nn.Module):
+ 184:     """Exact 1,143-param classical molecule-conditioned dynamic-amplitude Fourier head (historical classical K6).
+ 185: 
+ 186:     Separates unit-norm classical Fourier shape from molecule-conditioned positive amplitude
+ 187:     amp(z_m) = softplus(amp_proj(z_m)) + 0.5 without tanh peak clipping, serving as the strongest
+ 188:     fair classical parameter-matched control for Exp 2B (V2.0-ClassDyn-Control).
+ 189:     """
+ 190: 
+ 191:     def __init__(self, latent_dim: int = 32, num_harmonics: int = 6) -> None:
+ 192:         super().__init__()
+ 193:         self.num_harmonics = num_harmonics
+ 194:         self.z_norm = nn.LayerNorm(latent_dim)
+ 195:         # 64 + (32*16+16 + 16*12+12) + 66 + 281 = 1,143 params exact
+ 196:         self.fc1 = nn.Linear(latent_dim, 16)
+ 197:         self.fc2 = nn.Linear(16, 2 * num_harmonics)
+ 198:         self.amp_proj = nn.Linear(latent_dim, 2)
+ 199:         nn.init.normal_(self.amp_proj.weight, mean=0.0, std=0.05)
+ 200:         nn.init.constant_(self.amp_proj.bias, 18.0)
+ 201:         self.gate_net = ChiralGate(latent_dim, hidden=8)
+ 202: 
+ 203:     def param_groups(self, circuit_lr: float = 3e-3, amp_gate_lr: float = 1e-2) -> List[dict]:
+ 204:         body = list(self.z_norm.parameters()) + list(self.fc1.parameters()) + list(self.fc2.parameters())
+ 205:         amp_gate = list(self.amp_proj.parameters()) + list(self.gate_net.parameters())
+ 206:         assert len(body) + len(amp_gate) == len(list(self.parameters()))
+ 207:         return [
+ 208:             {"params": body, "lr": circuit_lr},
+ 209:             {"params": amp_gate, "lr": amp_gate_lr},
+ 210:         ]
+ 211: 
+ 212:     def forward(
+ 213:         self, z_m: torch.Tensor, chiral_flag: torch.Tensor, angles_rad: torch.Tensor
+ 214:     ) -> Dict[str, Optional[torch.Tensor]]:
+ 215:         z = self.z_norm(z_m)
+ 216:         raw_c = self.fc2(F.silu(self.fc1(z)))
+ 217:         ce_raw, co_raw = raw_c[:, : self.num_harmonics], raw_c[:, self.num_harmonics :]
+ 218:         ce_dir = ce_raw / ce_raw.norm(dim=-1, keepdim=True).clamp(min=1e-4)
+ 219:         co_dir = co_raw / co_raw.norm(dim=-1, keepdim=True).clamp(min=1e-4)
+ 220: 
+ 221:         amp = F.softplus(self.amp_proj(z)) + 0.5  # [B, 2]
+ 222:         gate = self.gate_net(z, chiral_flag)
+ 223:         coeffs = torch.cat([amp[:, 0:1] * ce_dir, gate * amp[:, 1:2] * co_dir], dim=-1)
+ 224:         basis = fourier_basis(angles_rad, self.num_harmonics)
+ 225:         pred_raw = torch.einsum("bc,bcp->bp", coeffs, basis)
+ 226:         return {"pred_raw": pred_raw, "gate": gate, "coeffs": coeffs, "amp": amp}
+ 227: 
+ 228: 
+ 229: class GrappaGPSWithHead(nn.Module):
+ 230:     """From-scratch E2E GrappaGPS + replaceable head wrapper for Phase 2 Few-Shot (N=50..1000)."""
+ 231: 
+ 232:     def __init__(self, head_name: str, dropout: float = 0.05) -> None:
+ 233:         super().__init__()
+ 234:         self.head_name = head_name
+ 235:         self.backbone = GrappaGPS(
+ 236:             node_dim=32, edge_dim=10, hidden=64, dmpnn_layers=3, gps_layers=2,
+ 237:             num_heads=4, latent_dim=32, num_harmonics=6, dropout=dropout,
+ 238:         )
+ 239:         # Freeze unused default linear head in backbone so all models have exact clean param count
+ 240:         for p in self.backbone.head_even.parameters():
+ 241:             p.requires_grad = False
+ 242:         for p in self.backbone.head_odd.parameters():
+ 243:             p.requires_grad = False
+ 244:         for p in self.backbone.gate_net.parameters():
+ 245:             p.requires_grad = False
+ 246: 
+ 247:         if head_name == "FourierMLPHead":
+ 248:             self.head = FourierMLPHead(latent_dim=32)
+ 249:         elif head_name == "SymPhysQFHHead":
+ 250:             self.head = SymPhysQFHHead(latent_dim=32)
+ 251:         elif head_name == "SymPhysQFHHeadDynAmp":
+ 252:             self.head = SymPhysQFHHeadDynAmp(latent_dim=32, bottleneck=12)
+ 253:         else:
+ 254:             raise ValueError(f"Unknown few-shot head: {head_name}")
+ 255: 
+ 256:     def forward(self, batch: Dict[str, torch.Tensor]) -> Dict[str, Optional[torch.Tensor]]:
+ 257:         z_m = self.backbone(batch)["z_m"]
+ 258:         out = self.head(z_m, batch["meta"][:, 1:2], batch["angles_rad"])
+ 259:         out["z_m"] = z_m
+ 260:         return out
+ 261: 
+
+# === GrappaGPS3DLiteClassDyn | source: benchmark_70k/02_src_models_and_training/rebuttal_models.py (L263-L365) ===
+ 263: class GrappaGPS3DLiteClassDyn(nn.Module):
+ 264:     """V2.0 GrappaGPS-3D-Lite replacing classical 2D linear base with ClassicDynAmpFourierHead (1,143 params)."""
+ 265: 
+ 266:     def __init__(
+ 267:         self,
+ 268:         feat_mean: Optional[torch.Tensor] = None,
+ 269:         feat_std: Optional[torch.Tensor] = None,
+ 270:         dropout: float = 0.05,
+ 271:     ) -> None:
+ 272:         super().__init__()
+ 273:         self.v2_net = GrappaGPS3DLite(
+ 274:             radar_dim=38, radar_hidden=48, fourier_ch=16, num_harmonics=6,
+ 275:             dropout=dropout, feat_mean=feat_mean, feat_std=feat_std,
+ 276:         )
+ 277:         for p in self.v2_net.backbone.head_even.parameters():
+ 278:             p.requires_grad = False
+ 279:         for p in self.v2_net.backbone.head_odd.parameters():
+ 280:             p.requires_grad = False
+ 281:         self.dyn_head = ClassicDynAmpFourierHead(latent_dim=32, num_harmonics=6)
+ 282:         self._backbone_frozen = False
+ 283: 
+ 284:     def load_v2_checkpoint(self, ckpt_path: Path) -> Dict[str, object]:
+ 285:         ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=True)
+ 286:         self.v2_net.feat_mean.copy_(ckpt["feat_mean"].float())
+ 287:         self.v2_net.feat_std.copy_(ckpt["feat_std"].float().clamp(min=1e-3))
+ 288:         self.v2_net.load_state_dict(ckpt["model_state_dict"], strict=True)
+ 289:         return ckpt
+ 290: 
+ 291:     def freeze_backbone_for_stage_a(self) -> int:
+ 292:         for p in self.v2_net.parameters():
+ 293:             p.requires_grad = False
+ 294:         for p in self.dyn_head.parameters():
+ 295:             p.requires_grad = True
+ 296:         self._backbone_frozen = True
+ 297:         n_tr = sum(p.numel() for p in self.parameters() if p.requires_grad)
+ 298:         assert n_tr == 1143, f"Expected 1,143 trainable params in ClassDyn Stage A, got {n_tr}"
+ 299:         return n_tr
+ 300: 
+ 301:     def unfreeze_for_stage_b(self) -> int:
+ 302:         for p in self.v2_net.parameters():
+ 303:             p.requires_grad = True
+ 304:         for p in self.v2_net.backbone.head_even.parameters():
+ 305:             p.requires_grad = False
+ 306:         for p in self.v2_net.backbone.head_odd.parameters():
+ 307:             p.requires_grad = False
+ 308:         for p in self.dyn_head.parameters():
+ 309:             p.requires_grad = True
+ 310:         self._backbone_frozen = False
+ 311:         n_tr = sum(p.numel() for p in self.parameters() if p.requires_grad)
+ 312:         assert n_tr == 244452, f"Expected 244,452 active trainable params in ClassDyn Stage B, got {n_tr}"
+ 313:         return n_tr
+ 314: 
+ 315:     def stage_b_param_groups(self, backbone_lr: float = 3e-4, head_lr: float = 2e-3) -> List[dict]:
+ 316:         unused = set(self.v2_net.backbone.head_even.parameters()) | set(self.v2_net.backbone.head_odd.parameters())
+ 317:         bb_params = [p for p in self.v2_net.parameters() if p not in unused and p.requires_grad]
+ 318:         head_params = [p for p in self.dyn_head.parameters() if p.requires_grad]
+ 319:         return [{"params": bb_params, "lr": backbone_lr}, {"params": head_params, "lr": head_lr}]
+ 320: 
+ 321:     def forward(self, batch: Dict[str, torch.Tensor]) -> Dict[str, Optional[torch.Tensor]]:
+ 322:         v2 = self.v2_net
+ 323:         z_m = v2.backbone(batch)["z_m"]
+ 324:         angles_rad = batch["angles_rad"]
+ 325:         has_chiral = batch["meta"][:, 1:2]
+ 326:         radar = batch["radar_3d"]
+ 327:         split_valid = batch["split_valid"].to(radar.dtype).unsqueeze(-1)
+ 328: 
+ 329:         r_std = ((radar - v2.feat_mean.view(1, 1, -1)) / v2.feat_std.view(1, 1, -1)).clamp(-8.0, 8.0)
+ 330:         r_norm = v2.radar_in_norm(r_std) * split_valid.unsqueeze(-1)
+ 331:         z_ctx = v2.z_ctx_proj(z_m).unsqueeze(1).expand(-1, radar.shape[1], -1)
+ 332:         h_3d = v2.radar_enc(torch.cat([r_norm, z_ctx], dim=-1)) * split_valid.unsqueeze(-1)
+ 333: 
+ 334:         basis = fourier_basis(angles_rad, v2.num_harmonics)
+ 335:         cos_b, sin_b = basis[:, : v2.num_harmonics, :], basis[:, v2.num_harmonics :, :]
+ 336:         f_h = v2.harm_feat(h_3d)
+ 337:         proj_cos = torch.einsum("bkp,bpc->bkc", cos_b, f_h) * (2.0 / 24.0)
+ 338:         proj_sin = torch.einsum("bkp,bpc->bkc", sin_b, f_h) * (2.0 / 24.0)
+ 339:         dc_even = v2.cos_proj_head(proj_cos).squeeze(-1) * split_valid
+ 340:         dc_odd = v2.sin_proj_head(proj_sin).squeeze(-1) * split_valid
+ 341: 
+ 342:         odd_strength_3d = proj_sin.abs().mean(dim=(1, 2)).unsqueeze(-1) * split_valid
+ 343:         gate_3d = torch.sigmoid(v2.gate_3d_net(torch.cat([z_m, has_chiral, odd_strength_3d, split_valid], dim=-1)))
+ 344:         c_odd_3d = (gate_3d + v2.odd_3d_direct_scale * has_chiral * split_valid) * dc_odd
+ 345:         e_3d_harm = torch.einsum("bc,bcp->bp", torch.cat([dc_even, c_odd_3d], dim=-1), basis)
+ 346: 
+ 347:         h_pool = h_3d.mean(dim=1)
+ 348:         pw_gate = torch.sigmoid(v2.pointwise_gate_net(torch.cat([z_m, h_pool], dim=-1)))
+ 349:         delta_e_3d = v2.pointwise_head(h_3d).squeeze(-1)
+ 350:         de_ctr = delta_e_3d - delta_e_3d.mean(dim=-1, keepdim=True)
+ 351:         basis11 = fourier_basis(angles_rad, 11)
+ 352:         cos11, sin11 = basis11[:, :11, :], basis11[:, 11:, :]
+ 353:         delta_even = torch.einsum("bk,bkp->bp", torch.einsum("bkp,bp->bk", cos11, de_ctr) * (2.0 / 24.0), cos11)
+ 354:         delta_odd = torch.einsum("bk,bkp->bp", torch.einsum("bkp,bp->bk", sin11, de_ctr) * (2.0 / 24.0), sin11)
+ 355:         e_3d_corr = e_3d_harm + (split_valid * pw_gate * v2.pointwise_scale) * (delta_even + gate_3d * delta_odd)
+ 356: 
+ 357:         hd_out = self.dyn_head(z_m, has_chiral, angles_rad)
+ 358:         pred_raw = hd_out["pred_raw"] + e_3d_corr
+ 359:         gate_reg = hd_out["gate"] if self._backbone_frozen else 0.5 * (hd_out["gate"] + gate_3d)
+ 360:         return {"pred_raw": pred_raw, "z_m": z_m, "gate": gate_reg, "coeffs": None}
+ 361: 
+ 362: 
+ 363: def layer_param_breakdown(module: nn.Module) -> Dict[str, int]:
+ 364:     """Return exact per-submodule trainable parameter breakdown for reviewer audit."""
+ 365:     out: Dict[str, int] = {}
+

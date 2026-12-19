@@ -1,0 +1,19 @@
+source,line,contrast,metric,delta,lo95,hi95,prob_boot,win_pct
+tabS1_to_S4_supplementary.tex,104,V2.0 Classical (Ens) - V1 (Ens),Curve MAE,-0.5081,-0.5567,-0.4616,1.000,60.2
+tabS1_to_S4_supplementary.tex,105,V2.0 Classical (Ens) - V1 (Ens),MAE_1RT,-0.1062,-0.1530,-0.0629,1.000,55.4
+tabS1_to_S4_supplementary.tex,106,V2.0 Classical (Ens) - V1 (Ens),Chiral MAE,-0.8506,-0.9335,-0.7694,1.000,63.1
+tabS1_to_S4_supplementary.tex,107,V2.0 Classical (Ens) - V1 (Ens),Chiral-Achiral DiD,-0.6165,-0.7174,-0.5192,1.000,
+tabS1_to_S4_supplementary.tex,108,V2.0-QFH (Ens) - V1 (Ens),Curve MAE,-0.5065,-0.5553,-0.4599,1.000,59.4
+tabS1_to_S4_supplementary.tex,109,V2.0-QFH (Ens) - V1 (Ens),MAE_1RT,-0.1125,-0.1607,-0.0674,1.000,57.2
+tabS1_to_S4_supplementary.tex,110,V2.0-QFH (Ens) - V1 (Ens),Chiral MAE,-0.8661,-0.9495,-0.7832,1.000,63.2
+tabS1_to_S4_supplementary.tex,111,V2.0-QFH (Ens) - V1 (Ens),Chiral-Achiral DiD,-0.6473,-0.7499,-0.5485,1.000,
+tabS1_to_S4_supplementary.tex,112,V2.0-QFH (Ens) - V2.0 Classical (Ens),Curve MAE,+0.0016,-0.0076,+0.0114,0.374,48.7
+tabS1_to_S4_supplementary.tex,113,V2.0-QFH (Ens) - V2.0 Classical (Ens),MAE_1RT,-0.0063,-0.0147,+0.0017,0.940,50.3
+tabS1_to_S4_supplementary.tex,114,V2.0-QFH (Ens) - V2.0 Classical (Ens),Chiral MAE,-0.0155,-0.0299,-0.0006,0.980,51.3
+tabS1_to_S4_supplementary.tex,115,V2.0-QFH (Ens) - V2.0 Classical (Ens),Chiral-Achiral DiD,-0.0308,-0.0501,-0.0115,0.999,
+tabS1_to_S4_supplementary.tex,116,V2.0-QFH - V2.0-Classical-Cont (Ens),Curve MAE,+0.0121,+0.0032,+0.0218,0.005,46.5
+tabS1_to_S4_supplementary.tex,117,V2.0-QFH - V2.0-Classical-Cont (Ens),MAE_1RT,-0.0103,-0.0182,-0.0023,0.994,50.2
+tabS1_to_S4_supplementary.tex,118,V2.0-QFH - V2.0-Classical-Cont (Ens),Barrier MAE,+0.6811,+0.6231,+0.7422,0.000,41.3
+tabS1_to_S4_supplementary.tex,119,V2.0-QFH - V2.0-ClassDyn-Ctrl (Ens),Curve MAE,+0.0077,-0.0026,+0.0184,0.073,48.0
+tabS1_to_S4_supplementary.tex,120,V2.0-QFH - V2.0-ClassDyn-Ctrl (Ens),MAE_1RT,-0.0203,-0.0303,-0.0106,1.000,50.9
+tabS1_to_S4_supplementary.tex,121,V2.0-QFH - V2.0-ClassDyn-Ctrl (Ens),Barrier MAE,+0.5930,+0.5398,+0.6495,0.000,42.3

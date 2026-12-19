@@ -1,0 +1,95 @@
+{
+  "cohort_sha256": "71462a7512ecf4712b5f2a2eec7405618d202f3342907b8d72ba168eb10962b9",
+  "records": 70152,
+  "distinct_graph_keys": 68770,
+  "distinct_axis_keys": 70123,
+  "shard_breakdown": {
+    "shard_0": 59669,
+    "shard_1": 9816,
+    "shard_ge_2": 667
+  },
+  "scaffolds": {
+    "distinct_non_empty": 30828,
+    "distinct_including_empty": 30829,
+    "acyclic_records_empty_scaffold": 2664,
+    "acyclic_distinct_graph_keys": 2599
+  },
+  "formal_charge_counts": {
+    "-4": 1,
+    "-3": 5,
+    "-2": 169,
+    "-1": 2305,
+    "0": 64159,
+    "1": 3025,
+    "2": 484,
+    "3": 4
+  },
+  "heavy_atom_count": {
+    "p25": 14.0,
+    "p50": 16.0,
+    "p75": 19.0,
+    "p90": 22.0,
+    "p99": 27.0,
+    "max": 44.0
+  },
+  "barrier_span_kj_mol": {
+    "p5": 8.582951036834718,
+    "p25": 19.27546402359009,
+    "p50": 29.419545042037967,
+    "p75": 46.095571739196785,
+    "p90": 67.56414156799318,
+    "p95": 76.54832328796387,
+    "p99": 93.03618988983159,
+    "max": 272.0068286743164,
+    "count_gt_100": 359,
+    "count_gt_200": 7
+  },
+  "by_has_chiral_tag": {
+    "false": {
+      "count": 41838,
+      "fraction": 0.5963906944919604,
+      "reflected_asymmetry_kj_mol": {
+        "median": 5.555688172817231,
+        "p90": 26.7277693187714,
+        "records_with_match": 41684,
+        "records_without_match": 154,
+        "matched_points": 1000416,
+        "fraction_of_points_matched": 0.9963191357139443
+      },
+      "fourier_non_dc_power": {
+        "median_sin_odd_fraction": 0.0256265740012853,
+        "median_cos_even_fraction": 0.9743734259987147,
+        "records_with_nonzero_power": 41838
+      }
+    },
+    "true": {
+      "count": 28314,
+      "fraction": 0.4036093055080397,
+      "reflected_asymmetry_kj_mol": {
+        "median": 15.730618631944061,
+        "p90": 36.45111045593023,
+        "records_with_match": 28238,
+        "records_without_match": 76,
+        "matched_points": 677712,
+        "fraction_of_points_matched": 0.9973158154976337
+      },
+      "fourier_non_dc_power": {
+        "median_sin_odd_fraction": 0.2144732136905012,
+        "median_cos_even_fraction": 0.7855267863094988,
+        "records_with_nonzero_power": 28314
+      }
+    }
+  },
+  "methods": {
+    "heavy_atoms": "Count stored source atomic numbers Z > 1.",
+    "formal_charge": "Stored chemistry.charge, checked against summed atom formal charges.",
+    "has_chiral_tag": "Any nonzero stored chemistry.chiral_tags entry.",
+    "scaffold": "RDKit canonical Bemis-Murcko SMILES from chemistry.protected_graph.",
+    "span": "Maximum minus minimum of the 24 valid stored relative energies, converted using 4.184 kJ/kcal.",
+    "reflection": "Nearest measured point by wrapped distance to -phi, with a 2 degree inclusive tolerance. Scan maximum uses matched points. Scan-level medians and p90 exclude scans with zero matches.",
+    "fourier": "Least squares on the measured signed angles with an intercept and cos/sin harmonics 1 to 6. Divide squared sine or cosine coefficients by total non-DC squared coefficient power.",
+    "percentiles": "Linear interpolation over records."
+  },
+  "rdkit_version": "2026.03.5",
+  "numpy_version": "2.5.5"
+}

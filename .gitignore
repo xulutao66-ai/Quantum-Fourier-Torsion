@@ -1,0 +1,53 @@
+# Python / virtual environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.conda_ext/
+venv/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Large data, binary caches, and checkpoints (archive checkpoints separately on Zenodo)
+THEMol_Torsion_Master/.shard/
+THEMol_Torsion_Master/.index/
+THEMol_Torsion_Master/.writer.lock
+THEMol_Torsion_Master/PROGRESS.*
+THEMol_Torsion_Master/SUMMARY.json
+A2_Stage7_Conformation_Aware_QNN/
+*.sqlite-*
+*.tmp
+*.bak
+*.zip
+.env
+.env.*
+*.pem
+.ipynb_checkpoints/
+.pytest_cache/
+figures_pipeline/QA.txt
+benchmark_70k/05_results_and_figures/step6_external_benchmarks/cache/
+*.sqlite
+*.sqlite3
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
+benchmark_70k/01_data_and_cache/cache/
+benchmark_70k/04_checkpoints/
+benchmark_70k/06_logs_and_scratch/
+*.log
+*.pid
+nohup.out
+
+# Generated figure intermediates
+figures_pipeline/svg/
+figures_pipeline/preview/
+figures_pipeline/figures/
+!benchmark_70k/05_results_and_figures/source_data/profiles.npz

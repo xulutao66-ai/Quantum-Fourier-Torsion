@@ -1,0 +1,9 @@
+method,input_geometry,coverage_pct,ms_per_scan_cpu,curve_MAE,curve_MAE_median,low_mae_1RT,Pearson_r,Pearson_r_gt_0.9_pct,barrier_MAE,minima_angle_err_deg,minima_hit_15deg_pct,boltzmann_JSD_298K,source_file
+MMFF94s (DFT-3D SP),Oracle 24-pt DFT 3D,100.0,16.496,10.7742,8.137,4.8505,0.7356,45.0,18.3831,52.87,37.0,0.2884,benchmark_70k/v2_3dlite/final_test_release/v2_final_blind_test_summary.json
+OpenFF Sage 2.3.0 (DFT-3D SP),Oracle 24-pt DFT 3D,99.5,1200.616,7.5828,6.3925,3.5891,0.7871,48.24,13.4217,53.44,33.67,0.2453,benchmark_70k/v2_3dlite/final_test_release/v2_final_blind_test_summary.json
+GFN2-xTB (DFT-3D SP),Oracle 24-pt DFT 3D,100.0,10015.894,3.719,3.3984,1.3092,0.9326,80.5,5.8327,39.07,53.0,0.0944,benchmark_70k/v2_3dlite/final_test_release/v2_final_blind_test_summary.json
+AIMNet2 wB97M-D3 (DFT-3D SP),Oracle 24-pt DFT 3D,100.0,318.417,3.1288,2.5791,1.2944,0.9375,84.0,4.5692,40.42,55.5,0.0824,benchmark_70k/v2_3dlite/final_test_release/v2_final_blind_test_summary.json
+"V1 GrappaGPS (56k, 3-seed Mean)",2D SMILES Only,100.0,1.02,5.247,4.5337,2.0351,0.7026,42.6667,6.1614,58.3467,38.5,0.2098,benchmark_70k/v2_3dlite/final_test_release/v2_final_blind_test_summary.json
+"V1 GrappaGPS (56k, 3-seed Ensemble)",2D SMILES Only,100.0,3.059,5.1484,4.3114,1.7398,0.711,43.5,6.5187,57.08,39.5,0.2,benchmark_70k/v2_3dlite/final_test_release/v2_final_blind_test_summary.json
+"V2.0 GrappaGPS-3D-Lite (56k, 3-seed Mean)",2D SMILES Only,100.0,43.07,4.6435,4.2148,1.8787,0.7953,53.5,5.6527,48.7467,47.3333,0.1684,benchmark_70k/v2_3dlite/final_test_release/v2_final_blind_test_summary.json
+"V2.0 GrappaGPS-3D-Lite (56k, 3-seed Ensemble)",2D SMILES Only,100.0,44.98,4.4772,3.8866,1.745,0.8043,56.0,5.5179,50.47,46.5,0.1609,benchmark_70k/v2_3dlite/final_test_release/v2_final_blind_test_summary.json

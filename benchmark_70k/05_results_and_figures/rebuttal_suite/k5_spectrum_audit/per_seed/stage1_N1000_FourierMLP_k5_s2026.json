@@ -1,0 +1,44 @@
+{
+  "task_id": "stage1_N1000_FourierMLP_k5_s2026",
+  "n_train": 1000,
+  "head_name": "FourierMLPHead_k5_h18",
+  "hidden": 18,
+  "num_harmonics": 5,
+  "head_params": 1147,
+  "seed": 2026,
+  "best_val_epoch": 90,
+  "best_val_MAE": 8.0079,
+  "elapsed_sec": 430.5,
+  "preflight": {
+    "axis_rev_pred_err": 0.0
+  },
+  "test_metrics": {
+    "curve_MAE": 8.0667,
+    "curve_RMSE": 12.4544,
+    "low_mae_1RT": 3.9333,
+    "span_ratio_mean": 0.9413,
+    "span_ratio_median": 0.8257,
+    "curve_bias": -3.3516,
+    "achiral_MAE": 7.8752,
+    "chiral_MAE": 8.3061,
+    "cross_shard_pilot_MAE": 6.9248,
+    "quartiles": {
+      "Q1": 4.7148,
+      "Q2": 6.1104,
+      "Q3": 9.2816,
+      "Q4": 12.1601
+    },
+    "quartile_edges_kj": [
+      19.93,
+      30.46,
+      48.31
+    ],
+    "nn_ms_per_scan_cpu": 0.772,
+    "n_val": 7016,
+    "gate_achiral_mean": 0.3355,
+    "gate_chiral_mean": 0.4681,
+    "barrier_MAE": 11.9098,
+    "boltzmann_JSD_298K": 0.3487,
+    "Pearson_r": 0.537
+  }
+}

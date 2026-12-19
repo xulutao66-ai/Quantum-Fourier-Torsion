@@ -1,0 +1,5 @@
+source,line,head,params,val_mae,curve_mae,low_mae,barrier_mae,q4_mae,median_span_ratio,bias,jsd_bits,curve_mae_sd
+tabS1_to_S4_supplementary.tex,51,BoundedClassical_Global,1141,5.2366,5.2923,1.9829,7.029,7.558,0.921,-1.929,0.2155,0.0229
+tabS1_to_S4_supplementary.tex,52,BoundedClassical_DynAmp,1143,5.2589,5.3105,1.9698,6.979,7.568,0.929,-1.940,0.2150,0.0271
+tabS1_to_S4_supplementary.tex,53,SymPhysQFH_1Scalar_100ep,1138,5.6107,5.6581,2.1743,8.279,8.240,0.880,-2.013,0.2299,0.0943
+tabS1_to_S4_supplementary.tex,54,SymPhysQFH_2Scalar_100ep,1139,5.6003,5.6566,2.2206,8.431,8.164,0.880,-2.003,0.2317,0.0800

@@ -1,0 +1,13 @@
+source,line,model,protocol,latency_ms,anomaly_pct,all_valid_mae,clean_mae,common138_mae,low_clean_mae,r_clean,jsd_clean
+tab2_external_baselines.tex,15,MMFF94s (Drive),2D → MMFF Drive,232.5,24.1,21.83,12.81,12.58,7.99,0.531,0.3884
+tab2_external_baselines.tex,16,OpenFF Sage 2.3.0 (Drive),2D → MMFF Drive,337.5,28.8,23.27,10.37,10.45,6.93,0.517,0.3708
+tab2_external_baselines.tex,17,AIMNet2 wB97M-D3 (Drive),2D → MMFF Drive,566.0,17.1,16.79,9.58,9.01,6.43,0.616,0.3077
+tab2_external_baselines.tex,18,GrappaGPS V1 (3-seed Ens.),Internal 2D Only,3.06,0.0,5.15,5.15,4.89,1.74,0.711,0.2000
+tab2_external_baselines.tex,19,GrappaGPS-3D-Lite V2.0 (Mean),Internal 2D→1-Conf,43.07,0.0,4.64,4.64,,1.88,0.795,0.1684
+tab2_external_baselines.tex,20,GrappaGPS-3D-Lite V2.0 (Ens.),Internal 2D→1-Conf,44.98,0.0,4.48,4.48,4.34,1.75,0.804,0.1609
+tab2_external_baselines.tex,21,V2.0-QFH-DynAmp (Mean),Internal 2D→1-Conf+QFH,43.16,0.0,4.69,4.69,,1.92,0.795,0.1700
+tab2_external_baselines.tex,22,V2.0-QFH-DynAmp (Ens.),Internal 2D→1-Conf+QFH,45.23,0.0,4.49,4.49,4.35,1.78,0.806,0.1618
+tab2_external_baselines.tex,25,MMFF94s (DFT-3D SP),Oracle 24-pt DFT-3D,16.5,0.0,10.77,10.77,,4.85,0.736,0.2884
+tab2_external_baselines.tex,26,OpenFF Sage 2.3.0 (DFT-3D SP),Oracle 24-pt DFT-3D,1200.6,0.0,7.58,7.58,,3.59,0.787,0.2453
+tab2_external_baselines.tex,27,GFN2-xTB (DFT-3D SP),Oracle 24-pt DFT-3D,10015.9,0.0,3.72,3.72,,1.31,0.933,0.0944
+tab2_external_baselines.tex,28,AIMNet2 wB97M-D3 (DFT-3D SP),Oracle 24-pt DFT-3D,318.4,0.0,3.13,3.13,,1.29,0.938,0.0824

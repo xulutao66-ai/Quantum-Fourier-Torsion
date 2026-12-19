@@ -1,0 +1,1800 @@
+{
+  "mode": "OVERNIGHT_FORMAL",
+  "started_at": "2026-12-10 02:21:42",
+  "finished_at": "2026-12-10 07:41:05",
+  "elapsed_hours": 5.3228,
+  "max_hours": 6.5,
+  "test_split_sealed": true,
+  "preflight": {
+    "free_disk_gb": 28.19,
+    "head_params": {
+      "FourierMLPHead": 1139,
+      "OutputFastKANHead": 1129,
+      "ImplicitPeriodicFiLMHead": 1136,
+      "SymPhysQFHHead": 1139,
+      "LatentZ4Head": 1128
+    },
+    "head_param_spread": 11,
+    "qfh_spectrum_and_grads": {
+      "qfh_fft_max_k1_6": 0.113163,
+      "qfh_fft_max_k7_12": 1.19e-07,
+      "max_param_grad": {
+        "FourierMLPHead": 0.14062,
+        "OutputFastKANHead": 0.25,
+        "ImplicitPeriodicFiLMHead": 0.25216,
+        "SymPhysQFHHead": 5.26595,
+        "LatentZ4Head": 0.20508
+      }
+    },
+    "cpu_threads": 2,
+    "torch_version": "2.14.1"
+  },
+  "stages": {
+    "Stage_A": {
+      "status": "DONE",
+      "tasks": {
+        "GrappaGPS_train_2k_s42": {
+          "model_name": "GrappaGPS",
+          "subset": "train_2k",
+          "seed": 42,
+          "params": 232086,
+          "sec_per_epoch_cpu": 10.523,
+          "best_epoch": 24,
+          "axis_rev_max_err": 0.0,
+          "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/GrappaGPS_train_2k_s42_best.pt",
+          "val_best": {
+            "curve_MAE": 7.6008,
+            "curve_RMSE": 11.509,
+            "low_mae_1RT": 3.5776,
+            "span_ratio_mean": 0.9245,
+            "span_ratio_median": 0.8442,
+            "curve_bias": -3.1264,
+            "achiral_MAE": 7.2594,
+            "chiral_MAE": 8.0385,
+            "cross_shard_pilot_MAE": 7.0372,
+            "n_val": 7016,
+            "n_achiral": 3942,
+            "n_chiral": 3074,
+            "n_pilot": 71,
+            "gate_achiral_mean": 0.2989,
+            "gate_chiral_mean": 0.3329
+          },
+          "reused_from": "step2_smoke_2k_s42.json"
+        },
+        "GrappaGPS_train_2k_s43": {
+          "model_name": "GrappaGPS",
+          "subset": "train_2k",
+          "seed": 43,
+          "params": 232086,
+          "sec_per_epoch_cpu": 11.165,
+          "best_epoch": 30,
+          "axis_rev_max_err": 0.0,
+          "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/GrappaGPS_train_2k_s43_best.pt",
+          "val_best": {
+            "curve_MAE": 7.9015,
+            "curve_RMSE": 11.8469,
+            "low_mae_1RT": 3.9825,
+            "span_ratio_mean": 0.9628,
+            "span_ratio_median": 0.8611,
+            "curve_bias": -3.0243,
+            "achiral_MAE": 7.6248,
+            "chiral_MAE": 8.2564,
+            "cross_shard_pilot_MAE": 7.2372,
+            "n_val": 7016,
+            "n_achiral": 3942,
+            "n_chiral": 3074,
+            "n_pilot": 71,
+            "gate_achiral_mean": 0.3637,
+            "gate_chiral_mean": 0.5123
+          }
+        },
+        "GrappaGPS_train_2k_s44": {
+          "model_name": "GrappaGPS",
+          "subset": "train_2k",
+          "seed": 44,
+          "params": 232086,
+          "sec_per_epoch_cpu": 9.076,
+          "best_epoch": 30,
+          "axis_rev_max_err": 0.0,
+          "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/GrappaGPS_train_2k_s44_best.pt",
+          "val_best": {
+            "curve_MAE": 7.6719,
+            "curve_RMSE": 11.5703,
+            "low_mae_1RT": 3.6717,
+            "span_ratio_mean": 0.9745,
+            "span_ratio_median": 0.8808,
+            "curve_bias": -2.8738,
+            "achiral_MAE": 7.3461,
+            "chiral_MAE": 8.0898,
+            "cross_shard_pilot_MAE": 7.09,
+            "n_val": 7016,
+            "n_achiral": 3942,
+            "n_chiral": 3074,
+            "n_pilot": 71,
+            "gate_achiral_mean": 0.2277,
+            "gate_chiral_mean": 0.3003
+          }
+        },
+        "LegacyAxisGNN_train_10k_s42": {
+          "model_name": "LegacyAxisGNN",
+          "subset": "train_10k",
+          "seed": 42,
+          "params": 14796,
+          "sec_per_epoch_cpu": 3.402,
+          "best_epoch": 35,
+          "axis_rev_max_err": 0.0,
+          "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/LegacyAxisGNN_train_10k_s42_best.pt",
+          "val_best": {
+            "curve_MAE": 6.7858,
+            "curve_RMSE": 10.4554,
+            "low_mae_1RT": 3.0938,
+            "span_ratio_mean": 0.9305,
+            "span_ratio_median": 0.8791,
+            "curve_bias": -2.6593,
+            "achiral_MAE": 6.4624,
+            "chiral_MAE": 7.2005,
+            "cross_shard_pilot_MAE": 6.256,
+            "n_val": 7016,
+            "n_achiral": 3942,
+            "n_chiral": 3074,
+            "n_pilot": 71
+          }
+        },
+        "LegacyAxisGNN_train_10k_s43": {
+          "model_name": "LegacyAxisGNN",
+          "subset": "train_10k",
+          "seed": 43,
+          "params": 14796,
+          "sec_per_epoch_cpu": 3.717,
+          "best_epoch": 35,
+          "axis_rev_max_err": 0.0,
+          "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/LegacyAxisGNN_train_10k_s43_best.pt",
+          "val_best": {
+            "curve_MAE": 6.9358,
+            "curve_RMSE": 10.6736,
+            "low_mae_1RT": 3.2224,
+            "span_ratio_mean": 0.9499,
+            "span_ratio_median": 0.8847,
+            "curve_bias": -2.7908,
+            "achiral_MAE": 6.6516,
+            "chiral_MAE": 7.3003,
+            "cross_shard_pilot_MAE": 6.4702,
+            "n_val": 7016,
+            "n_achiral": 3942,
+            "n_chiral": 3074,
+            "n_pilot": 71
+          }
+        },
+        "LegacyAxisGNN_train_10k_s44": {
+          "model_name": "LegacyAxisGNN",
+          "subset": "train_10k",
+          "seed": 44,
+          "params": 14796,
+          "sec_per_epoch_cpu": 3.321,
+          "best_epoch": 35,
+          "axis_rev_max_err": 0.0,
+          "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/LegacyAxisGNN_train_10k_s44_best.pt",
+          "val_best": {
+            "curve_MAE": 6.8156,
+            "curve_RMSE": 10.5021,
+            "low_mae_1RT": 3.2276,
+            "span_ratio_mean": 0.9447,
+            "span_ratio_median": 0.8868,
+            "curve_bias": -2.6421,
+            "achiral_MAE": 6.5275,
+            "chiral_MAE": 7.1852,
+            "cross_shard_pilot_MAE": 6.1808,
+            "n_val": 7016,
+            "n_achiral": 3942,
+            "n_chiral": 3074,
+            "n_pilot": 71
+          }
+        }
+      }
+    },
+    "Stage_B": {
+      "status": "DONE",
+      "tasks": {
+        "GrappaGPS_train_10k_s42": {
+          "model_name": "GrappaGPS",
+          "subset": "train_10k",
+          "seed": 42,
+          "params": 232086,
+          "sec_per_epoch_cpu": 43.614,
+          "best_epoch": 35,
+          "axis_rev_max_err": 0.0,
+          "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/GrappaGPS_train_10k_s42_best.pt",
+          "val_best": {
+            "curve_MAE": 6.2148,
+            "curve_RMSE": 9.6028,
+            "low_mae_1RT": 2.8073,
+            "span_ratio_mean": 0.9566,
+            "span_ratio_median": 0.9093,
+            "curve_bias": -1.9228,
+            "achiral_MAE": 5.7888,
+            "chiral_MAE": 6.7612,
+            "cross_shard_pilot_MAE": 5.5201,
+            "n_val": 7016,
+            "n_achiral": 3942,
+            "n_chiral": 3074,
+            "n_pilot": 71,
+            "gate_achiral_mean": 0.106,
+            "gate_chiral_mean": 0.1849
+          }
+        },
+        "GrappaGPS_train_10k_s43": {
+          "model_name": "GrappaGPS",
+          "subset": "train_10k",
+          "seed": 43,
+          "params": 232086,
+          "sec_per_epoch_cpu": 43.478,
+          "best_epoch": 35,
+          "axis_rev_max_err": 0.0,
+          "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/GrappaGPS_train_10k_s43_best.pt",
+          "val_best": {
+            "curve_MAE": 6.3602,
+            "curve_RMSE": 9.7792,
+            "low_mae_1RT": 2.8679,
+            "span_ratio_mean": 0.9518,
+            "span_ratio_median": 0.8997,
+            "curve_bias": -2.0489,
+            "achiral_MAE": 5.9468,
+            "chiral_MAE": 6.8902,
+            "cross_shard_pilot_MAE": 5.9231,
+            "n_val": 7016,
+            "n_achiral": 3942,
+            "n_chiral": 3074,
+            "n_pilot": 71,
+            "gate_achiral_mean": 0.1189,
+            "gate_chiral_mean": 0.231
+          }
+        },
+        "GrappaGPS_train_10k_s44": {
+          "model_name": "GrappaGPS",
+          "subset": "train_10k",
+          "seed": 44,
+          "params": 232086,
+          "sec_per_epoch_cpu": 42.827,
+          "best_epoch": 30,
+          "axis_rev_max_err": 0.0,
+          "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/GrappaGPS_train_10k_s44_best.pt",
+          "val_best": {
+            "curve_MAE": 6.0879,
+            "curve_RMSE": 9.4597,
+            "low_mae_1RT": 2.6358,
+            "span_ratio_mean": 0.9534,
+            "span_ratio_median": 0.9096,
+            "curve_bias": -1.9599,
+            "achiral_MAE": 5.6199,
+            "chiral_MAE": 6.688,
+            "cross_shard_pilot_MAE": 5.6107,
+            "n_val": 7016,
+            "n_achiral": 3942,
+            "n_chiral": 3074,
+            "n_pilot": 71,
+            "gate_achiral_mean": 0.0766,
+            "gate_chiral_mean": 0.1602
+          }
+        }
+      }
+    },
+    "Stage_C": {
+      "status": "DONE",
+      "scales": {
+        "train_2k": {
+          "arms": {
+            "FourierMLPHead": {
+              "params": 1139,
+              "n_seeds": 3,
+              "curve_MAE_mean": 7.8755,
+              "curve_MAE_std": 0.1255,
+              "curve_RMSE_mean": 11.9038,
+              "low_mae_1RT_mean": 3.7252,
+              "span_ratio_median_mean": 0.8495,
+              "curve_bias_mean": -3.2464,
+              "achiral_MAE_mean": 7.599,
+              "chiral_MAE_mean": 8.2301,
+              "cross_shard_pilot_MAE_mean": 7.2095,
+              "wall_sec_mean": 5.03,
+              "per_seed": [
+                {
+                  "head_name": "FourierMLPHead",
+                  "arm_label": "FourierMLPHead",
+                  "subset": "train_2k",
+                  "seed": 42,
+                  "params": 1139,
+                  "best_epoch": 55,
+                  "train_wall_sec": 4.99,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 7.8377,
+                    "curve_RMSE": 11.9308,
+                    "low_mae_1RT": 3.5744,
+                    "span_ratio_mean": 0.9297,
+                    "span_ratio_median": 0.844,
+                    "curve_bias": -3.4563,
+                    "achiral_MAE": 7.5596,
+                    "chiral_MAE": 8.1943,
+                    "cross_shard_pilot_MAE": 7.2077,
+                    "gate_achiral_mean": 0.0602,
+                    "gate_chiral_mean": 0.0965
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_FourierMLPHead_train_2k_s42_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_FourierMLPHead_train_2k_s42_best.pt"
+                },
+                {
+                  "head_name": "FourierMLPHead",
+                  "arm_label": "FourierMLPHead",
+                  "subset": "train_2k",
+                  "seed": 43,
+                  "params": 1139,
+                  "best_epoch": 55,
+                  "train_wall_sec": 5.11,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 8.0446,
+                    "curve_RMSE": 12.1237,
+                    "low_mae_1RT": 3.9583,
+                    "span_ratio_mean": 0.9425,
+                    "span_ratio_median": 0.845,
+                    "curve_bias": -3.2955,
+                    "achiral_MAE": 7.8179,
+                    "chiral_MAE": 8.3353,
+                    "cross_shard_pilot_MAE": 7.3386,
+                    "gate_achiral_mean": 0.075,
+                    "gate_chiral_mean": 0.095
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_FourierMLPHead_train_2k_s43_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_FourierMLPHead_train_2k_s43_best.pt"
+                },
+                {
+                  "head_name": "FourierMLPHead",
+                  "arm_label": "FourierMLPHead",
+                  "subset": "train_2k",
+                  "seed": 44,
+                  "params": 1139,
+                  "best_epoch": 60,
+                  "train_wall_sec": 4.99,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 7.7442,
+                    "curve_RMSE": 11.657,
+                    "low_mae_1RT": 3.643,
+                    "span_ratio_mean": 0.9592,
+                    "span_ratio_median": 0.8594,
+                    "curve_bias": -2.9873,
+                    "achiral_MAE": 7.4194,
+                    "chiral_MAE": 8.1608,
+                    "cross_shard_pilot_MAE": 7.0822,
+                    "gate_achiral_mean": 0.1174,
+                    "gate_chiral_mean": 0.2132
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_FourierMLPHead_train_2k_s44_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_FourierMLPHead_train_2k_s44_best.pt"
+                }
+              ]
+            },
+            "OutputFastKANHead": {
+              "params": 1129,
+              "n_seeds": 3,
+              "curve_MAE_mean": 7.8589,
+              "curve_MAE_std": 0.1375,
+              "curve_RMSE_mean": 11.7868,
+              "low_mae_1RT_mean": 3.8527,
+              "span_ratio_median_mean": 0.8413,
+              "curve_bias_mean": -3.1337,
+              "achiral_MAE_mean": 7.5504,
+              "chiral_MAE_mean": 8.2545,
+              "cross_shard_pilot_MAE_mean": 7.2225,
+              "wall_sec_mean": 5.74,
+              "per_seed": [
+                {
+                  "head_name": "OutputFastKANHead",
+                  "arm_label": "OutputFastKANHead",
+                  "subset": "train_2k",
+                  "seed": 42,
+                  "params": 1129,
+                  "best_epoch": 60,
+                  "train_wall_sec": 5.67,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 7.7429,
+                    "curve_RMSE": 11.6461,
+                    "low_mae_1RT": 3.802,
+                    "span_ratio_mean": 0.9232,
+                    "span_ratio_median": 0.8331,
+                    "curve_bias": -3.0811,
+                    "achiral_MAE": 7.4152,
+                    "chiral_MAE": 8.1631,
+                    "cross_shard_pilot_MAE": 7.2324,
+                    "gate_achiral_mean": 0.2023,
+                    "gate_chiral_mean": 0.346
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_OutputFastKANHead_train_2k_s42_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_OutputFastKANHead_train_2k_s42_best.pt"
+                },
+                {
+                  "head_name": "OutputFastKANHead",
+                  "arm_label": "OutputFastKANHead",
+                  "subset": "train_2k",
+                  "seed": 43,
+                  "params": 1129,
+                  "best_epoch": 60,
+                  "train_wall_sec": 5.81,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 8.052,
+                    "curve_RMSE": 12.0462,
+                    "low_mae_1RT": 4.0117,
+                    "span_ratio_mean": 0.9647,
+                    "span_ratio_median": 0.8473,
+                    "curve_bias": -3.2911,
+                    "achiral_MAE": 7.7718,
+                    "chiral_MAE": 8.4113,
+                    "cross_shard_pilot_MAE": 7.2622,
+                    "gate_achiral_mean": 0.2782,
+                    "gate_chiral_mean": 0.4499
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_OutputFastKANHead_train_2k_s43_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_OutputFastKANHead_train_2k_s43_best.pt"
+                },
+                {
+                  "head_name": "OutputFastKANHead",
+                  "arm_label": "OutputFastKANHead",
+                  "subset": "train_2k",
+                  "seed": 44,
+                  "params": 1129,
+                  "best_epoch": 60,
+                  "train_wall_sec": 5.73,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 7.7818,
+                    "curve_RMSE": 11.6682,
+                    "low_mae_1RT": 3.7443,
+                    "span_ratio_mean": 0.9454,
+                    "span_ratio_median": 0.8435,
+                    "curve_bias": -3.0288,
+                    "achiral_MAE": 7.4642,
+                    "chiral_MAE": 8.189,
+                    "cross_shard_pilot_MAE": 7.173,
+                    "gate_achiral_mean": 0.1078,
+                    "gate_chiral_mean": 0.1919
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_OutputFastKANHead_train_2k_s44_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_OutputFastKANHead_train_2k_s44_best.pt"
+                }
+              ]
+            },
+            "ImplicitPeriodicFiLMHead": {
+              "params": 1136,
+              "n_seeds": 3,
+              "curve_MAE_mean": 7.8696,
+              "curve_MAE_std": 0.1667,
+              "curve_RMSE_mean": 11.8243,
+              "low_mae_1RT_mean": 3.8025,
+              "span_ratio_median_mean": 0.876,
+              "curve_bias_mean": -3.0582,
+              "achiral_MAE_mean": 7.57,
+              "chiral_MAE_mean": 8.2539,
+              "cross_shard_pilot_MAE_mean": 7.2612,
+              "wall_sec_mean": 8.57,
+              "per_seed": [
+                {
+                  "head_name": "ImplicitPeriodicFiLMHead",
+                  "arm_label": "ImplicitPeriodicFiLMHead",
+                  "subset": "train_2k",
+                  "seed": 42,
+                  "params": 1136,
+                  "best_epoch": 60,
+                  "train_wall_sec": 8.45,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 7.7055,
+                    "curve_RMSE": 11.6134,
+                    "low_mae_1RT": 3.681,
+                    "span_ratio_mean": 0.9655,
+                    "span_ratio_median": 0.8751,
+                    "curve_bias": -3.0953,
+                    "achiral_MAE": 7.3753,
+                    "chiral_MAE": 8.1291,
+                    "cross_shard_pilot_MAE": 7.1003,
+                    "gate_achiral_mean": 0.2021,
+                    "gate_chiral_mean": 0.2896
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_ImplicitPeriodicFiLMHead_train_2k_s42_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_ImplicitPeriodicFiLMHead_train_2k_s42_best.pt"
+                },
+                {
+                  "head_name": "ImplicitPeriodicFiLMHead",
+                  "arm_label": "ImplicitPeriodicFiLMHead",
+                  "subset": "train_2k",
+                  "seed": 43,
+                  "params": 1136,
+                  "best_epoch": 60,
+                  "train_wall_sec": 8.66,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 8.0982,
+                    "curve_RMSE": 12.1069,
+                    "low_mae_1RT": 4.0409,
+                    "span_ratio_mean": 0.9999,
+                    "span_ratio_median": 0.8604,
+                    "curve_bias": -3.1621,
+                    "achiral_MAE": 7.8426,
+                    "chiral_MAE": 8.4261,
+                    "cross_shard_pilot_MAE": 7.4257,
+                    "gate_achiral_mean": 0.0842,
+                    "gate_chiral_mean": 0.1943
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_ImplicitPeriodicFiLMHead_train_2k_s43_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_ImplicitPeriodicFiLMHead_train_2k_s43_best.pt"
+                },
+                {
+                  "head_name": "ImplicitPeriodicFiLMHead",
+                  "arm_label": "ImplicitPeriodicFiLMHead",
+                  "subset": "train_2k",
+                  "seed": 44,
+                  "params": 1136,
+                  "best_epoch": 60,
+                  "train_wall_sec": 8.6,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 7.805,
+                    "curve_RMSE": 11.7525,
+                    "low_mae_1RT": 3.6856,
+                    "span_ratio_mean": 1.0119,
+                    "span_ratio_median": 0.8924,
+                    "curve_bias": -2.9172,
+                    "achiral_MAE": 7.492,
+                    "chiral_MAE": 8.2065,
+                    "cross_shard_pilot_MAE": 7.2576,
+                    "gate_achiral_mean": 0.0532,
+                    "gate_chiral_mean": 0.078
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_ImplicitPeriodicFiLMHead_train_2k_s44_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_ImplicitPeriodicFiLMHead_train_2k_s44_best.pt"
+                }
+              ]
+            },
+            "SymPhysQFHHead": {
+              "params": 1139,
+              "n_seeds": 3,
+              "curve_MAE_mean": 9.2806,
+              "curve_MAE_std": 0.4463,
+              "curve_RMSE_mean": 14.3401,
+              "low_mae_1RT_mean": 3.9403,
+              "span_ratio_median_mean": 0.5621,
+              "curve_bias_mean": -6.3033,
+              "achiral_MAE_mean": 8.677,
+              "chiral_MAE_mean": 10.0547,
+              "cross_shard_pilot_MAE_mean": 8.5025,
+              "wall_sec_mean": 81.1,
+              "per_seed": [
+                {
+                  "head_name": "SymPhysQFHHead",
+                  "arm_label": "SymPhysQFHHead",
+                  "subset": "train_2k",
+                  "seed": 42,
+                  "params": 1139,
+                  "best_epoch": 50,
+                  "train_wall_sec": 81.04,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 9.9035,
+                    "curve_RMSE": 15.5549,
+                    "low_mae_1RT": 4.1696,
+                    "span_ratio_mean": 0.7115,
+                    "span_ratio_median": 0.5794,
+                    "curve_bias": -7.0407,
+                    "achiral_MAE": 9.3036,
+                    "chiral_MAE": 10.6727,
+                    "cross_shard_pilot_MAE": 8.9806,
+                    "gate_achiral_mean": 0.8926,
+                    "gate_chiral_mean": 0.9511
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_SymPhysQFHHead_train_2k_s42_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_SymPhysQFHHead_train_2k_s42_best.pt"
+                },
+                {
+                  "head_name": "SymPhysQFHHead",
+                  "arm_label": "SymPhysQFHHead",
+                  "subset": "train_2k",
+                  "seed": 43,
+                  "params": 1139,
+                  "best_epoch": 55,
+                  "train_wall_sec": 80.99,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 9.057,
+                    "curve_RMSE": 13.7457,
+                    "low_mae_1RT": 4.1635,
+                    "span_ratio_mean": 0.6921,
+                    "span_ratio_median": 0.5521,
+                    "curve_bias": -5.8842,
+                    "achiral_MAE": 8.467,
+                    "chiral_MAE": 9.8136,
+                    "cross_shard_pilot_MAE": 8.2958,
+                    "gate_achiral_mean": 0.7206,
+                    "gate_chiral_mean": 0.9532
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_SymPhysQFHHead_train_2k_s43_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_SymPhysQFHHead_train_2k_s43_best.pt"
+                },
+                {
+                  "head_name": "SymPhysQFHHead",
+                  "arm_label": "SymPhysQFHHead",
+                  "subset": "train_2k",
+                  "seed": 44,
+                  "params": 1139,
+                  "best_epoch": 55,
+                  "train_wall_sec": 81.26,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 8.8813,
+                    "curve_RMSE": 13.7197,
+                    "low_mae_1RT": 3.4879,
+                    "span_ratio_mean": 0.6858,
+                    "span_ratio_median": 0.5549,
+                    "curve_bias": -5.985,
+                    "achiral_MAE": 8.2603,
+                    "chiral_MAE": 9.6777,
+                    "cross_shard_pilot_MAE": 8.231,
+                    "gate_achiral_mean": 0.4897,
+                    "gate_chiral_mean": 0.6609
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_SymPhysQFHHead_train_2k_s44_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_SymPhysQFHHead_train_2k_s44_best.pt"
+                }
+              ]
+            },
+            "LatentZ4Head": {
+              "params": 1128,
+              "n_seeds": 3,
+              "curve_MAE_mean": 10.2907,
+              "curve_MAE_std": 0.1865,
+              "curve_RMSE_mean": 15.3179,
+              "low_mae_1RT_mean": 6.4902,
+              "span_ratio_median_mean": 0.5599,
+              "curve_bias_mean": -5.6401,
+              "achiral_MAE_mean": 9.7229,
+              "chiral_MAE_mean": 11.0188,
+              "cross_shard_pilot_MAE_mean": 9.3069,
+              "wall_sec_mean": 15.95,
+              "per_seed": [
+                {
+                  "head_name": "LatentZ4Head",
+                  "arm_label": "LatentZ4Head",
+                  "subset": "train_2k",
+                  "seed": 42,
+                  "params": 1128,
+                  "best_epoch": 60,
+                  "train_wall_sec": 16.02,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 10.1124,
+                    "curve_RMSE": 14.8773,
+                    "low_mae_1RT": 6.9143,
+                    "span_ratio_mean": 0.683,
+                    "span_ratio_median": 0.563,
+                    "curve_bias": -5.3226,
+                    "achiral_MAE": 9.5619,
+                    "chiral_MAE": 10.8182,
+                    "cross_shard_pilot_MAE": 9.0907,
+                    "gate_achiral_mean": 0.9898,
+                    "gate_chiral_mean": 0.9971
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_LatentZ4Head_train_2k_s42_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_LatentZ4Head_train_2k_s42_best.pt"
+                },
+                {
+                  "head_name": "LatentZ4Head",
+                  "arm_label": "LatentZ4Head",
+                  "subset": "train_2k",
+                  "seed": 43,
+                  "params": 1128,
+                  "best_epoch": 60,
+                  "train_wall_sec": 16.06,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 10.2116,
+                    "curve_RMSE": 15.1463,
+                    "low_mae_1RT": 6.362,
+                    "span_ratio_mean": 0.6847,
+                    "span_ratio_median": 0.5697,
+                    "curve_bias": -5.6477,
+                    "achiral_MAE": 9.6182,
+                    "chiral_MAE": 10.9726,
+                    "cross_shard_pilot_MAE": 9.2743,
+                    "gate_achiral_mean": 0.7001,
+                    "gate_chiral_mean": 0.8991
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_LatentZ4Head_train_2k_s43_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_LatentZ4Head_train_2k_s43_best.pt"
+                },
+                {
+                  "head_name": "LatentZ4Head",
+                  "arm_label": "LatentZ4Head",
+                  "subset": "train_2k",
+                  "seed": 44,
+                  "params": 1128,
+                  "best_epoch": 60,
+                  "train_wall_sec": 15.77,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 10.5482,
+                    "curve_RMSE": 15.93,
+                    "low_mae_1RT": 6.1942,
+                    "span_ratio_mean": 0.6662,
+                    "span_ratio_median": 0.5471,
+                    "curve_bias": -5.9499,
+                    "achiral_MAE": 9.9887,
+                    "chiral_MAE": 11.2655,
+                    "cross_shard_pilot_MAE": 9.5556,
+                    "gate_achiral_mean": 0.8602,
+                    "gate_chiral_mean": 0.8153
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_LatentZ4Head_train_2k_s44_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_LatentZ4Head_train_2k_s44_best.pt"
+                }
+              ]
+            }
+          },
+          "paired_bootstrap": {
+            "OutputFastKANHead_minus_FourierMLPHead": {
+              "diff_mean": -0.0166,
+              "ci95_low": -0.0302,
+              "ci95_high": -0.0026,
+              "prob_a_better": 0.9916,
+              "n_groups": 6147,
+              "n_boot": 5000
+            },
+            "ImplicitPeriodicFiLMHead_minus_FourierMLPHead": {
+              "diff_mean": -0.0059,
+              "ci95_low": -0.0258,
+              "ci95_high": 0.0143,
+              "prob_a_better": 0.7244,
+              "n_groups": 6147,
+              "n_boot": 5000
+            },
+            "SymPhysQFHHead_minus_FourierMLPHead": {
+              "diff_mean": 1.4051,
+              "ci95_low": 1.3301,
+              "ci95_high": 1.4793,
+              "prob_a_better": 0.0,
+              "n_groups": 6147,
+              "n_boot": 5000
+            },
+            "LatentZ4Head_minus_FourierMLPHead": {
+              "diff_mean": 2.4152,
+              "ci95_low": 2.3191,
+              "ci95_high": 2.5115,
+              "prob_a_better": 0.0,
+              "n_groups": 6147,
+              "n_boot": 5000
+            },
+            "SymPhysQFHHead_minus_ImplicitPeriodicFiLMHead": {
+              "diff_mean": 1.411,
+              "ci95_low": 1.332,
+              "ci95_high": 1.4881,
+              "prob_a_better": 0.0,
+              "n_groups": 6147,
+              "n_boot": 5000
+            },
+            "SymPhysQFHHead_minus_OutputFastKANHead": {
+              "diff_mean": 1.4217,
+              "ci95_low": 1.3475,
+              "ci95_high": 1.4927,
+              "prob_a_better": 0.0,
+              "n_groups": 6147,
+              "n_boot": 5000
+            },
+            "SymPhysQFHHead_minus_LatentZ4Head": {
+              "diff_mean": -1.0101,
+              "ci95_low": -1.0507,
+              "ci95_high": -0.9687,
+              "prob_a_better": 1.0,
+              "n_groups": 6147,
+              "n_boot": 5000
+            }
+          }
+        },
+        "train_10k": {
+          "arms": {
+            "FourierMLPHead": {
+              "params": 1139,
+              "n_seeds": 3,
+              "curve_MAE_mean": 6.2794,
+              "curve_MAE_std": 0.0847,
+              "curve_RMSE_mean": 9.6973,
+              "low_mae_1RT_mean": 2.8187,
+              "span_ratio_median_mean": 0.8973,
+              "curve_bias_mean": -1.9828,
+              "achiral_MAE_mean": 5.8524,
+              "chiral_MAE_mean": 6.827,
+              "cross_shard_pilot_MAE_mean": 5.6976,
+              "wall_sec_mean": 23.5,
+              "per_seed": [
+                {
+                  "head_name": "FourierMLPHead",
+                  "arm_label": "FourierMLPHead",
+                  "subset": "train_10k",
+                  "seed": 42,
+                  "params": 1139,
+                  "best_epoch": 55,
+                  "train_wall_sec": 23.38,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 6.2722,
+                    "curve_RMSE": 9.6982,
+                    "low_mae_1RT": 2.8164,
+                    "span_ratio_mean": 0.9552,
+                    "span_ratio_median": 0.9,
+                    "curve_bias": -1.9923,
+                    "achiral_MAE": 5.8398,
+                    "chiral_MAE": 6.8268,
+                    "cross_shard_pilot_MAE": 5.5565,
+                    "gate_achiral_mean": 0.1159,
+                    "gate_chiral_mean": 0.2379
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_FourierMLPHead_train_10k_s42_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_FourierMLPHead_train_10k_s42_best.pt"
+                },
+                {
+                  "head_name": "FourierMLPHead",
+                  "arm_label": "FourierMLPHead",
+                  "subset": "train_10k",
+                  "seed": 43,
+                  "params": 1139,
+                  "best_epoch": 25,
+                  "train_wall_sec": 23.23,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 6.3866,
+                    "curve_RMSE": 9.8054,
+                    "low_mae_1RT": 2.9852,
+                    "span_ratio_mean": 0.9482,
+                    "span_ratio_median": 0.8892,
+                    "curve_bias": -2.0073,
+                    "achiral_MAE": 5.9939,
+                    "chiral_MAE": 6.8902,
+                    "cross_shard_pilot_MAE": 5.9173,
+                    "gate_achiral_mean": 0.1136,
+                    "gate_chiral_mean": 0.1987
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_FourierMLPHead_train_10k_s43_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_FourierMLPHead_train_10k_s43_best.pt"
+                },
+                {
+                  "head_name": "FourierMLPHead",
+                  "arm_label": "FourierMLPHead",
+                  "subset": "train_10k",
+                  "seed": 44,
+                  "params": 1139,
+                  "best_epoch": 60,
+                  "train_wall_sec": 23.88,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 6.1794,
+                    "curve_RMSE": 9.5882,
+                    "low_mae_1RT": 2.6546,
+                    "span_ratio_mean": 0.9493,
+                    "span_ratio_median": 0.9028,
+                    "curve_bias": -1.9488,
+                    "achiral_MAE": 5.7236,
+                    "chiral_MAE": 6.7639,
+                    "cross_shard_pilot_MAE": 5.6191,
+                    "gate_achiral_mean": 0.0992,
+                    "gate_chiral_mean": 0.1982
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_FourierMLPHead_train_10k_s44_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_FourierMLPHead_train_10k_s44_best.pt"
+                }
+              ]
+            },
+            "OutputFastKANHead": {
+              "params": 1129,
+              "n_seeds": 3,
+              "curve_MAE_mean": 6.294,
+              "curve_MAE_std": 0.0919,
+              "curve_RMSE_mean": 9.7196,
+              "low_mae_1RT_mean": 2.8079,
+              "span_ratio_median_mean": 0.8946,
+              "curve_bias_mean": -2.0147,
+              "achiral_MAE_mean": 5.8652,
+              "chiral_MAE_mean": 6.8437,
+              "cross_shard_pilot_MAE_mean": 5.7909,
+              "wall_sec_mean": 26.89,
+              "per_seed": [
+                {
+                  "head_name": "OutputFastKANHead",
+                  "arm_label": "OutputFastKANHead",
+                  "subset": "train_10k",
+                  "seed": 42,
+                  "params": 1129,
+                  "best_epoch": 55,
+                  "train_wall_sec": 26.7,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 6.2818,
+                    "curve_RMSE": 9.7174,
+                    "low_mae_1RT": 2.8834,
+                    "span_ratio_mean": 0.9602,
+                    "span_ratio_median": 0.8977,
+                    "curve_bias": -1.9399,
+                    "achiral_MAE": 5.854,
+                    "chiral_MAE": 6.8303,
+                    "cross_shard_pilot_MAE": 5.6062,
+                    "gate_achiral_mean": 0.1072,
+                    "gate_chiral_mean": 0.2073
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_OutputFastKANHead_train_10k_s42_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_OutputFastKANHead_train_10k_s42_best.pt"
+                },
+                {
+                  "head_name": "OutputFastKANHead",
+                  "arm_label": "OutputFastKANHead",
+                  "subset": "train_10k",
+                  "seed": 43,
+                  "params": 1129,
+                  "best_epoch": 55,
+                  "train_wall_sec": 27.03,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 6.4121,
+                    "curve_RMSE": 9.8545,
+                    "low_mae_1RT": 2.8802,
+                    "span_ratio_mean": 0.9461,
+                    "span_ratio_median": 0.8882,
+                    "curve_bias": -2.1483,
+                    "achiral_MAE": 6.0092,
+                    "chiral_MAE": 6.9288,
+                    "cross_shard_pilot_MAE": 6.0408,
+                    "gate_achiral_mean": 0.0667,
+                    "gate_chiral_mean": 0.1387
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_OutputFastKANHead_train_10k_s43_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_OutputFastKANHead_train_10k_s43_best.pt"
+                },
+                {
+                  "head_name": "OutputFastKANHead",
+                  "arm_label": "OutputFastKANHead",
+                  "subset": "train_10k",
+                  "seed": 44,
+                  "params": 1129,
+                  "best_epoch": 60,
+                  "train_wall_sec": 26.94,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 6.188,
+                    "curve_RMSE": 9.5868,
+                    "low_mae_1RT": 2.6601,
+                    "span_ratio_mean": 0.948,
+                    "span_ratio_median": 0.8979,
+                    "curve_bias": -1.9558,
+                    "achiral_MAE": 5.7325,
+                    "chiral_MAE": 6.7721,
+                    "cross_shard_pilot_MAE": 5.7257,
+                    "gate_achiral_mean": 0.0897,
+                    "gate_chiral_mean": 0.1851
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_OutputFastKANHead_train_10k_s44_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_OutputFastKANHead_train_10k_s44_best.pt"
+                }
+              ]
+            },
+            "ImplicitPeriodicFiLMHead": {
+              "params": 1136,
+              "n_seeds": 3,
+              "curve_MAE_mean": 6.3503,
+              "curve_MAE_std": 0.0857,
+              "curve_RMSE_mean": 9.787,
+              "low_mae_1RT_mean": 2.8343,
+              "span_ratio_median_mean": 0.9026,
+              "curve_bias_mean": -2.0654,
+              "achiral_MAE_mean": 5.9271,
+              "chiral_MAE_mean": 6.8929,
+              "cross_shard_pilot_MAE_mean": 5.8795,
+              "wall_sec_mean": 38.74,
+              "per_seed": [
+                {
+                  "head_name": "ImplicitPeriodicFiLMHead",
+                  "arm_label": "ImplicitPeriodicFiLMHead",
+                  "subset": "train_10k",
+                  "seed": 42,
+                  "params": 1136,
+                  "best_epoch": 55,
+                  "train_wall_sec": 38.68,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 6.3351,
+                    "curve_RMSE": 9.788,
+                    "low_mae_1RT": 2.8669,
+                    "span_ratio_mean": 0.9682,
+                    "span_ratio_median": 0.9087,
+                    "curve_bias": -1.9785,
+                    "achiral_MAE": 5.9252,
+                    "chiral_MAE": 6.8606,
+                    "cross_shard_pilot_MAE": 5.7154,
+                    "gate_achiral_mean": 0.0794,
+                    "gate_chiral_mean": 0.1389
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_ImplicitPeriodicFiLMHead_train_10k_s42_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_ImplicitPeriodicFiLMHead_train_10k_s42_best.pt"
+                },
+                {
+                  "head_name": "ImplicitPeriodicFiLMHead",
+                  "arm_label": "ImplicitPeriodicFiLMHead",
+                  "subset": "train_10k",
+                  "seed": 43,
+                  "params": 1136,
+                  "best_epoch": 40,
+                  "train_wall_sec": 39.04,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 6.462,
+                    "curve_RMSE": 9.9206,
+                    "low_mae_1RT": 2.9108,
+                    "span_ratio_mean": 0.9578,
+                    "span_ratio_median": 0.894,
+                    "curve_bias": -2.2425,
+                    "achiral_MAE": 6.0599,
+                    "chiral_MAE": 6.9776,
+                    "cross_shard_pilot_MAE": 6.0933,
+                    "gate_achiral_mean": 0.0306,
+                    "gate_chiral_mean": 0.0836
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_ImplicitPeriodicFiLMHead_train_10k_s43_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_ImplicitPeriodicFiLMHead_train_10k_s43_best.pt"
+                },
+                {
+                  "head_name": "ImplicitPeriodicFiLMHead",
+                  "arm_label": "ImplicitPeriodicFiLMHead",
+                  "subset": "train_10k",
+                  "seed": 44,
+                  "params": 1136,
+                  "best_epoch": 50,
+                  "train_wall_sec": 38.5,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 6.2537,
+                    "curve_RMSE": 9.6523,
+                    "low_mae_1RT": 2.7253,
+                    "span_ratio_mean": 0.9558,
+                    "span_ratio_median": 0.905,
+                    "curve_bias": -1.9753,
+                    "achiral_MAE": 5.7962,
+                    "chiral_MAE": 6.8405,
+                    "cross_shard_pilot_MAE": 5.8298,
+                    "gate_achiral_mean": 0.028,
+                    "gate_chiral_mean": 0.0758
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_ImplicitPeriodicFiLMHead_train_10k_s44_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_ImplicitPeriodicFiLMHead_train_10k_s44_best.pt"
+                }
+              ]
+            },
+            "SymPhysQFHHead": {
+              "params": 1139,
+              "n_seeds": 3,
+              "curve_MAE_mean": 7.7442,
+              "curve_MAE_std": 0.1878,
+              "curve_RMSE_mean": 12.1042,
+              "low_mae_1RT_mean": 3.1118,
+              "span_ratio_median_mean": 0.6512,
+              "curve_bias_mean": -4.7029,
+              "achiral_MAE_mean": 7.123,
+              "chiral_MAE_mean": 8.5407,
+              "cross_shard_pilot_MAE_mean": 6.998,
+              "wall_sec_mean": 357.03,
+              "per_seed": [
+                {
+                  "head_name": "SymPhysQFHHead",
+                  "arm_label": "SymPhysQFHHead",
+                  "subset": "train_10k",
+                  "seed": 42,
+                  "params": 1139,
+                  "best_epoch": 55,
+                  "train_wall_sec": 355.69,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 8.0057,
+                    "curve_RMSE": 12.4862,
+                    "low_mae_1RT": 3.3542,
+                    "span_ratio_mean": 0.7232,
+                    "span_ratio_median": 0.6367,
+                    "curve_bias": -4.9067,
+                    "achiral_MAE": 7.4219,
+                    "chiral_MAE": 8.7544,
+                    "cross_shard_pilot_MAE": 7.0915,
+                    "gate_achiral_mean": 0.5217,
+                    "gate_chiral_mean": 0.702
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_SymPhysQFHHead_train_10k_s42_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_SymPhysQFHHead_train_10k_s42_best.pt"
+                },
+                {
+                  "head_name": "SymPhysQFHHead",
+                  "arm_label": "SymPhysQFHHead",
+                  "subset": "train_10k",
+                  "seed": 43,
+                  "params": 1139,
+                  "best_epoch": 60,
+                  "train_wall_sec": 358.27,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 7.5732,
+                    "curve_RMSE": 11.805,
+                    "low_mae_1RT": 3.1684,
+                    "span_ratio_mean": 0.7377,
+                    "span_ratio_median": 0.6524,
+                    "curve_bias": -4.4166,
+                    "achiral_MAE": 6.9386,
+                    "chiral_MAE": 8.3869,
+                    "cross_shard_pilot_MAE": 7.042,
+                    "gate_achiral_mean": 0.262,
+                    "gate_chiral_mean": 0.4274
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_SymPhysQFHHead_train_10k_s43_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_SymPhysQFHHead_train_10k_s43_best.pt"
+                },
+                {
+                  "head_name": "SymPhysQFHHead",
+                  "arm_label": "SymPhysQFHHead",
+                  "subset": "train_10k",
+                  "seed": 44,
+                  "params": 1139,
+                  "best_epoch": 60,
+                  "train_wall_sec": 357.13,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 7.6536,
+                    "curve_RMSE": 12.0215,
+                    "low_mae_1RT": 2.8127,
+                    "span_ratio_mean": 0.7364,
+                    "span_ratio_median": 0.6645,
+                    "curve_bias": -4.7855,
+                    "achiral_MAE": 7.0086,
+                    "chiral_MAE": 8.4807,
+                    "cross_shard_pilot_MAE": 6.8606,
+                    "gate_achiral_mean": 0.2833,
+                    "gate_chiral_mean": 0.5659
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_SymPhysQFHHead_train_10k_s44_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_SymPhysQFHHead_train_10k_s44_best.pt"
+                }
+              ]
+            },
+            "LatentZ4Head": {
+              "params": 1128,
+              "n_seeds": 3,
+              "curve_MAE_mean": 7.2265,
+              "curve_MAE_std": 0.0657,
+              "curve_RMSE_mean": 11.0072,
+              "low_mae_1RT_mean": 3.3131,
+              "span_ratio_median_mean": 0.8293,
+              "curve_bias_mean": -3.2194,
+              "achiral_MAE_mean": 6.7257,
+              "chiral_MAE_mean": 7.8686,
+              "cross_shard_pilot_MAE_mean": 6.5931,
+              "wall_sec_mean": 73.53,
+              "per_seed": [
+                {
+                  "head_name": "LatentZ4Head",
+                  "arm_label": "LatentZ4Head",
+                  "subset": "train_10k",
+                  "seed": 42,
+                  "params": 1128,
+                  "best_epoch": 60,
+                  "train_wall_sec": 73.67,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 7.2843,
+                    "curve_RMSE": 10.9781,
+                    "low_mae_1RT": 3.3926,
+                    "span_ratio_mean": 0.9132,
+                    "span_ratio_median": 0.8371,
+                    "curve_bias": -3.161,
+                    "achiral_MAE": 6.779,
+                    "chiral_MAE": 7.9323,
+                    "cross_shard_pilot_MAE": 6.5522,
+                    "gate_achiral_mean": 0.2934,
+                    "gate_chiral_mean": 0.4473
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_LatentZ4Head_train_10k_s42_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_LatentZ4Head_train_10k_s42_best.pt"
+                },
+                {
+                  "head_name": "LatentZ4Head",
+                  "arm_label": "LatentZ4Head",
+                  "subset": "train_10k",
+                  "seed": 43,
+                  "params": 1128,
+                  "best_epoch": 60,
+                  "train_wall_sec": 73.28,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 7.2605,
+                    "curve_RMSE": 11.0806,
+                    "low_mae_1RT": 3.2993,
+                    "span_ratio_mean": 0.8935,
+                    "span_ratio_median": 0.8146,
+                    "curve_bias": -3.2474,
+                    "achiral_MAE": 6.7659,
+                    "chiral_MAE": 7.8947,
+                    "cross_shard_pilot_MAE": 6.741,
+                    "gate_achiral_mean": 0.1544,
+                    "gate_chiral_mean": 0.2986
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_LatentZ4Head_train_10k_s43_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_LatentZ4Head_train_10k_s43_best.pt"
+                },
+                {
+                  "head_name": "LatentZ4Head",
+                  "arm_label": "LatentZ4Head",
+                  "subset": "train_10k",
+                  "seed": 44,
+                  "params": 1128,
+                  "best_epoch": 60,
+                  "train_wall_sec": 73.64,
+                  "warm_init": false,
+                  "val_best": {
+                    "curve_MAE": 7.1346,
+                    "curve_RMSE": 10.9629,
+                    "low_mae_1RT": 3.2474,
+                    "span_ratio_mean": 0.8993,
+                    "span_ratio_median": 0.8363,
+                    "curve_bias": -3.2497,
+                    "achiral_MAE": 6.6322,
+                    "chiral_MAE": 7.7788,
+                    "cross_shard_pilot_MAE": 6.4861,
+                    "gate_achiral_mean": 0.2981,
+                    "gate_chiral_mean": 0.4679
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_LatentZ4Head_train_10k_s44_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_LatentZ4Head_train_10k_s44_best.pt"
+                }
+              ]
+            },
+            "SymPhysQFHHead_warm_train_2k": {
+              "params": 1139,
+              "n_seeds": 3,
+              "curve_MAE_mean": 7.5114,
+              "curve_MAE_std": 0.1269,
+              "curve_RMSE_mean": 11.6992,
+              "low_mae_1RT_mean": 3.0729,
+              "span_ratio_median_mean": 0.6668,
+              "curve_bias_mean": -4.4698,
+              "achiral_MAE_mean": 6.8837,
+              "chiral_MAE_mean": 8.3162,
+              "cross_shard_pilot_MAE_mean": 6.8734,
+              "wall_sec_mean": 356.75,
+              "per_seed": [
+                {
+                  "head_name": "SymPhysQFHHead",
+                  "arm_label": "SymPhysQFHHead_warm_train_2k",
+                  "subset": "train_10k",
+                  "seed": 42,
+                  "params": 1139,
+                  "best_epoch": 60,
+                  "train_wall_sec": 357.44,
+                  "warm_init": true,
+                  "val_best": {
+                    "curve_MAE": 7.6905,
+                    "curve_RMSE": 11.9674,
+                    "low_mae_1RT": 3.1204,
+                    "span_ratio_mean": 0.7253,
+                    "span_ratio_median": 0.6289,
+                    "curve_bias": -4.8419,
+                    "achiral_MAE": 7.0677,
+                    "chiral_MAE": 8.4891,
+                    "cross_shard_pilot_MAE": 6.9081,
+                    "gate_achiral_mean": 0.5419,
+                    "gate_chiral_mean": 0.8004
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_SymPhysQFHHead_warm_train_2k_train_10k_s42_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_SymPhysQFHHead_warm_train_2k_train_10k_s42_best.pt"
+                },
+                {
+                  "head_name": "SymPhysQFHHead",
+                  "arm_label": "SymPhysQFHHead_warm_train_2k",
+                  "subset": "train_10k",
+                  "seed": 43,
+                  "params": 1139,
+                  "best_epoch": 60,
+                  "train_wall_sec": 356.45,
+                  "warm_init": true,
+                  "val_best": {
+                    "curve_MAE": 7.4319,
+                    "curve_RMSE": 11.5256,
+                    "low_mae_1RT": 3.141,
+                    "span_ratio_mean": 0.7855,
+                    "span_ratio_median": 0.7008,
+                    "curve_bias": -4.1788,
+                    "achiral_MAE": 6.8322,
+                    "chiral_MAE": 8.201,
+                    "cross_shard_pilot_MAE": 6.9748,
+                    "gate_achiral_mean": 0.2421,
+                    "gate_chiral_mean": 0.3634
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_SymPhysQFHHead_warm_train_2k_train_10k_s43_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_SymPhysQFHHead_warm_train_2k_train_10k_s43_best.pt"
+                },
+                {
+                  "head_name": "SymPhysQFHHead",
+                  "arm_label": "SymPhysQFHHead_warm_train_2k",
+                  "subset": "train_10k",
+                  "seed": 44,
+                  "params": 1139,
+                  "best_epoch": 60,
+                  "train_wall_sec": 356.37,
+                  "warm_init": true,
+                  "val_best": {
+                    "curve_MAE": 7.4117,
+                    "curve_RMSE": 11.6047,
+                    "low_mae_1RT": 2.9574,
+                    "span_ratio_mean": 0.7472,
+                    "span_ratio_median": 0.6706,
+                    "curve_bias": -4.3888,
+                    "achiral_MAE": 6.7512,
+                    "chiral_MAE": 8.2586,
+                    "cross_shard_pilot_MAE": 6.7374,
+                    "gate_achiral_mean": 0.2239,
+                    "gate_chiral_mean": 0.4648
+                  },
+                  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_SymPhysQFHHead_warm_train_2k_train_10k_s44_val_scan_mae.npy",
+                  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_SymPhysQFHHead_warm_train_2k_train_10k_s44_best.pt"
+                }
+              ]
+            }
+          },
+          "paired_bootstrap": {
+            "OutputFastKANHead_minus_FourierMLPHead": {
+              "diff_mean": 0.0146,
+              "ci95_low": 0.0041,
+              "ci95_high": 0.0248,
+              "prob_a_better": 0.0018,
+              "n_groups": 6147,
+              "n_boot": 5000
+            },
+            "ImplicitPeriodicFiLMHead_minus_FourierMLPHead": {
+              "diff_mean": 0.0708,
+              "ci95_low": 0.0575,
+              "ci95_high": 0.0842,
+              "prob_a_better": 0.0,
+              "n_groups": 6147,
+              "n_boot": 5000
+            },
+            "SymPhysQFHHead_minus_FourierMLPHead": {
+              "diff_mean": 1.4648,
+              "ci95_low": 1.3911,
+              "ci95_high": 1.5378,
+              "prob_a_better": 0.0,
+              "n_groups": 6147,
+              "n_boot": 5000
+            },
+            "LatentZ4Head_minus_FourierMLPHead": {
+              "diff_mean": 0.947,
+              "ci95_low": 0.8985,
+              "ci95_high": 0.996,
+              "prob_a_better": 0.0,
+              "n_groups": 6147,
+              "n_boot": 5000
+            },
+            "SymPhysQFHHead_minus_ImplicitPeriodicFiLMHead": {
+              "diff_mean": 1.3939,
+              "ci95_low": 1.3207,
+              "ci95_high": 1.4657,
+              "prob_a_better": 0.0,
+              "n_groups": 6147,
+              "n_boot": 5000
+            },
+            "SymPhysQFHHead_minus_OutputFastKANHead": {
+              "diff_mean": 1.4502,
+              "ci95_low": 1.3774,
+              "ci95_high": 1.5229,
+              "prob_a_better": 0.0,
+              "n_groups": 6147,
+              "n_boot": 5000
+            },
+            "SymPhysQFHHead_minus_LatentZ4Head": {
+              "diff_mean": 0.5177,
+              "ci95_low": 0.4756,
+              "ci95_high": 0.5597,
+              "prob_a_better": 0.0,
+              "n_groups": 6147,
+              "n_boot": 5000
+            },
+            "SymPhysQFHHead_warm_train_2k_minus_SymPhysQFHHead": {
+              "diff_mean": -0.2328,
+              "ci95_low": -0.2542,
+              "ci95_high": -0.2109,
+              "prob_a_better": 1.0,
+              "n_groups": 6147,
+              "n_boot": 5000
+            },
+            "SymPhysQFHHead_warm_train_2k_minus_FourierMLPHead": {
+              "diff_mean": 1.232,
+              "ci95_low": 1.1674,
+              "ci95_high": 1.2964,
+              "prob_a_better": 0.0,
+              "n_groups": 6147,
+              "n_boot": 5000
+            },
+            "SymPhysQFHHead_warm_train_2k_minus_ImplicitPeriodicFiLMHead": {
+              "diff_mean": 1.1611,
+              "ci95_low": 1.0983,
+              "ci95_high": 1.2235,
+              "prob_a_better": 0.0,
+              "n_groups": 6147,
+              "n_boot": 5000
+            }
+          }
+        }
+      }
+    },
+    "Stage_D": {
+      "status": "DONE",
+      "backbone": {
+        "model_name": "GrappaGPS",
+        "subset": "train_full",
+        "seed": 42,
+        "params": 232086,
+        "sec_per_epoch_cpu": 235.272,
+        "best_epoch": 25,
+        "axis_rev_max_err": 0.0,
+        "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/GrappaGPS_train_full_s42_best.pt",
+        "val_best": {
+          "curve_MAE": 5.2298,
+          "curve_RMSE": 8.4218,
+          "low_mae_1RT": 2.0749,
+          "span_ratio_mean": 0.942,
+          "span_ratio_median": 0.9277,
+          "curve_bias": -1.6216,
+          "achiral_MAE": 4.5223,
+          "chiral_MAE": 6.1372,
+          "cross_shard_pilot_MAE": 4.9767,
+          "n_val": 7016,
+          "n_achiral": 3942,
+          "n_chiral": 3074,
+          "n_pilot": 71,
+          "gate_achiral_mean": 0.0667,
+          "gate_chiral_mean": 0.1301
+        }
+      },
+      "heads": {
+        "arms": {
+          "FourierMLPHead": {
+            "params": 1139,
+            "n_seeds": 1,
+            "curve_MAE_mean": 5.2757,
+            "curve_MAE_std": 0.0,
+            "curve_RMSE_mean": 8.4835,
+            "low_mae_1RT_mean": 2.0665,
+            "span_ratio_median_mean": 0.9194,
+            "curve_bias_mean": -1.6799,
+            "achiral_MAE_mean": 4.5683,
+            "chiral_MAE_mean": 6.1828,
+            "cross_shard_pilot_MAE_mean": 5.0378,
+            "wall_sec_mean": 71.53,
+            "per_seed": [
+              {
+                "head_name": "FourierMLPHead",
+                "arm_label": "FourierMLPHead",
+                "subset": "train_full",
+                "seed": 42,
+                "params": 1139,
+                "best_epoch": 55,
+                "train_wall_sec": 71.53,
+                "warm_init": false,
+                "val_best": {
+                  "curve_MAE": 5.2757,
+                  "curve_RMSE": 8.4835,
+                  "low_mae_1RT": 2.0665,
+                  "span_ratio_mean": 0.938,
+                  "span_ratio_median": 0.9194,
+                  "curve_bias": -1.6799,
+                  "achiral_MAE": 4.5683,
+                  "chiral_MAE": 6.1828,
+                  "cross_shard_pilot_MAE": 5.0378,
+                  "gate_achiral_mean": 0.0745,
+                  "gate_chiral_mean": 0.1745
+                },
+                "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_FourierMLPHead_train_full_s42_val_scan_mae.npy",
+                "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_FourierMLPHead_train_full_s42_best.pt"
+              }
+            ]
+          },
+          "OutputFastKANHead": {
+            "params": 1129,
+            "n_seeds": 1,
+            "curve_MAE_mean": 5.2765,
+            "curve_MAE_std": 0.0,
+            "curve_RMSE_mean": 8.4622,
+            "low_mae_1RT_mean": 2.1567,
+            "span_ratio_median_mean": 0.9095,
+            "curve_bias_mean": -1.6274,
+            "achiral_MAE_mean": 4.583,
+            "chiral_MAE_mean": 6.166,
+            "cross_shard_pilot_MAE_mean": 5.0271,
+            "wall_sec_mean": 81.6,
+            "per_seed": [
+              {
+                "head_name": "OutputFastKANHead",
+                "arm_label": "OutputFastKANHead",
+                "subset": "train_full",
+                "seed": 42,
+                "params": 1129,
+                "best_epoch": 30,
+                "train_wall_sec": 81.6,
+                "warm_init": false,
+                "val_best": {
+                  "curve_MAE": 5.2765,
+                  "curve_RMSE": 8.4622,
+                  "low_mae_1RT": 2.1567,
+                  "span_ratio_mean": 0.9365,
+                  "span_ratio_median": 0.9095,
+                  "curve_bias": -1.6274,
+                  "achiral_MAE": 4.583,
+                  "chiral_MAE": 6.166,
+                  "cross_shard_pilot_MAE": 5.0271,
+                  "gate_achiral_mean": 0.0673,
+                  "gate_chiral_mean": 0.1605
+                },
+                "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_OutputFastKANHead_train_full_s42_val_scan_mae.npy",
+                "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_OutputFastKANHead_train_full_s42_best.pt"
+              }
+            ]
+          },
+          "ImplicitPeriodicFiLMHead": {
+            "params": 1136,
+            "n_seeds": 1,
+            "curve_MAE_mean": 5.3016,
+            "curve_MAE_std": 0.0,
+            "curve_RMSE_mean": 8.5099,
+            "low_mae_1RT_mean": 2.1253,
+            "span_ratio_median_mean": 0.9312,
+            "curve_bias_mean": -1.704,
+            "achiral_MAE_mean": 4.6092,
+            "chiral_MAE_mean": 6.1895,
+            "cross_shard_pilot_MAE_mean": 5.0477,
+            "wall_sec_mean": 136.8,
+            "per_seed": [
+              {
+                "head_name": "ImplicitPeriodicFiLMHead",
+                "arm_label": "ImplicitPeriodicFiLMHead",
+                "subset": "train_full",
+                "seed": 42,
+                "params": 1136,
+                "best_epoch": 55,
+                "train_wall_sec": 136.8,
+                "warm_init": false,
+                "val_best": {
+                  "curve_MAE": 5.3016,
+                  "curve_RMSE": 8.5099,
+                  "low_mae_1RT": 2.1253,
+                  "span_ratio_mean": 0.9522,
+                  "span_ratio_median": 0.9312,
+                  "curve_bias": -1.704,
+                  "achiral_MAE": 4.6092,
+                  "chiral_MAE": 6.1895,
+                  "cross_shard_pilot_MAE": 5.0477,
+                  "gate_achiral_mean": 0.0563,
+                  "gate_chiral_mean": 0.1524
+                },
+                "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_ImplicitPeriodicFiLMHead_train_full_s42_val_scan_mae.npy",
+                "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_ImplicitPeriodicFiLMHead_train_full_s42_best.pt"
+              }
+            ]
+          },
+          "SymPhysQFHHead": {
+            "params": 1139,
+            "n_seeds": 1,
+            "curve_MAE_mean": 6.5376,
+            "curve_MAE_std": 0.0,
+            "curve_RMSE_mean": 10.3828,
+            "low_mae_1RT_mean": 2.5417,
+            "span_ratio_median_mean": 0.7299,
+            "curve_bias_mean": -3.4035,
+            "achiral_MAE_mean": 5.86,
+            "chiral_MAE_mean": 7.4065,
+            "cross_shard_pilot_MAE_mean": 6.2196,
+            "wall_sec_mean": 1916.69,
+            "per_seed": [
+              {
+                "head_name": "SymPhysQFHHead",
+                "arm_label": "SymPhysQFHHead",
+                "subset": "train_full",
+                "seed": 42,
+                "params": 1139,
+                "best_epoch": 60,
+                "train_wall_sec": 1916.69,
+                "warm_init": false,
+                "val_best": {
+                  "curve_MAE": 6.5376,
+                  "curve_RMSE": 10.3828,
+                  "low_mae_1RT": 2.5417,
+                  "span_ratio_mean": 0.7823,
+                  "span_ratio_median": 0.7299,
+                  "curve_bias": -3.4035,
+                  "achiral_MAE": 5.86,
+                  "chiral_MAE": 7.4065,
+                  "cross_shard_pilot_MAE": 6.2196,
+                  "gate_achiral_mean": 0.292,
+                  "gate_chiral_mean": 0.5226
+                },
+                "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_SymPhysQFHHead_train_full_s42_val_scan_mae.npy",
+                "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_SymPhysQFHHead_train_full_s42_best.pt"
+              }
+            ]
+          },
+          "LatentZ4Head": {
+            "params": 1128,
+            "n_seeds": 1,
+            "curve_MAE_mean": 5.4977,
+            "curve_MAE_std": 0.0,
+            "curve_RMSE_mean": 8.7206,
+            "low_mae_1RT_mean": 2.1582,
+            "span_ratio_median_mean": 0.9048,
+            "curve_bias_mean": -1.9659,
+            "achiral_MAE_mean": 4.8133,
+            "chiral_MAE_mean": 6.3755,
+            "cross_shard_pilot_MAE_mean": 5.3532,
+            "wall_sec_mean": 224.01,
+            "per_seed": [
+              {
+                "head_name": "LatentZ4Head",
+                "arm_label": "LatentZ4Head",
+                "subset": "train_full",
+                "seed": 42,
+                "params": 1128,
+                "best_epoch": 60,
+                "train_wall_sec": 224.01,
+                "warm_init": false,
+                "val_best": {
+                  "curve_MAE": 5.4977,
+                  "curve_RMSE": 8.7206,
+                  "low_mae_1RT": 2.1582,
+                  "span_ratio_mean": 0.9288,
+                  "span_ratio_median": 0.9048,
+                  "curve_bias": -1.9659,
+                  "achiral_MAE": 4.8133,
+                  "chiral_MAE": 6.3755,
+                  "cross_shard_pilot_MAE": 5.3532,
+                  "gate_achiral_mean": 0.142,
+                  "gate_chiral_mean": 0.3172
+                },
+                "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_LatentZ4Head_train_full_s42_val_scan_mae.npy",
+                "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_LatentZ4Head_train_full_s42_best.pt"
+              }
+            ]
+          },
+          "SymPhysQFHHead_warm_train_10k": {
+            "params": 1139,
+            "n_seeds": 1,
+            "curve_MAE_mean": 6.2223,
+            "curve_MAE_std": 0.0,
+            "curve_RMSE_mean": 9.8564,
+            "low_mae_1RT_mean": 2.4011,
+            "span_ratio_median_mean": 0.7911,
+            "curve_bias_mean": -2.9606,
+            "achiral_MAE_mean": 5.4789,
+            "chiral_MAE_mean": 7.1756,
+            "cross_shard_pilot_MAE_mean": 5.933,
+            "wall_sec_mean": 1908.86,
+            "per_seed": [
+              {
+                "head_name": "SymPhysQFHHead",
+                "arm_label": "SymPhysQFHHead_warm_train_10k",
+                "subset": "train_full",
+                "seed": 42,
+                "params": 1139,
+                "best_epoch": 60,
+                "train_wall_sec": 1908.86,
+                "warm_init": true,
+                "val_best": {
+                  "curve_MAE": 6.2223,
+                  "curve_RMSE": 9.8564,
+                  "low_mae_1RT": 2.4011,
+                  "span_ratio_mean": 0.8326,
+                  "span_ratio_median": 0.7911,
+                  "curve_bias": -2.9606,
+                  "achiral_MAE": 5.4789,
+                  "chiral_MAE": 7.1756,
+                  "cross_shard_pilot_MAE": 5.933,
+                  "gate_achiral_mean": 0.2613,
+                  "gate_chiral_mean": 0.4605
+                },
+                "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_SymPhysQFHHead_warm_train_10k_train_full_s42_val_scan_mae.npy",
+                "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_SymPhysQFHHead_warm_train_10k_train_full_s42_best.pt"
+              }
+            ]
+          }
+        },
+        "paired_bootstrap": {
+          "OutputFastKANHead_minus_FourierMLPHead": {
+            "diff_mean": 0.0008,
+            "ci95_low": -0.0094,
+            "ci95_high": 0.0112,
+            "prob_a_better": 0.4344,
+            "n_groups": 6147,
+            "n_boot": 5000
+          },
+          "ImplicitPeriodicFiLMHead_minus_FourierMLPHead": {
+            "diff_mean": 0.0259,
+            "ci95_low": 0.0097,
+            "ci95_high": 0.042,
+            "prob_a_better": 0.0006,
+            "n_groups": 6147,
+            "n_boot": 5000
+          },
+          "SymPhysQFHHead_minus_FourierMLPHead": {
+            "diff_mean": 1.2619,
+            "ci95_low": 1.1974,
+            "ci95_high": 1.3281,
+            "prob_a_better": 0.0,
+            "n_groups": 6147,
+            "n_boot": 5000
+          },
+          "LatentZ4Head_minus_FourierMLPHead": {
+            "diff_mean": 0.222,
+            "ci95_low": 0.1971,
+            "ci95_high": 0.2471,
+            "prob_a_better": 0.0,
+            "n_groups": 6147,
+            "n_boot": 5000
+          },
+          "SymPhysQFHHead_minus_ImplicitPeriodicFiLMHead": {
+            "diff_mean": 1.236,
+            "ci95_low": 1.1733,
+            "ci95_high": 1.2997,
+            "prob_a_better": 0.0,
+            "n_groups": 6147,
+            "n_boot": 5000
+          },
+          "SymPhysQFHHead_minus_OutputFastKANHead": {
+            "diff_mean": 1.261,
+            "ci95_low": 1.1966,
+            "ci95_high": 1.3272,
+            "prob_a_better": 0.0,
+            "n_groups": 6147,
+            "n_boot": 5000
+          },
+          "SymPhysQFHHead_minus_LatentZ4Head": {
+            "diff_mean": 1.0398,
+            "ci95_low": 0.9834,
+            "ci95_high": 1.095,
+            "prob_a_better": 0.0,
+            "n_groups": 6147,
+            "n_boot": 5000
+          },
+          "SymPhysQFHHead_warm_train_10k_minus_SymPhysQFHHead": {
+            "diff_mean": -0.3153,
+            "ci95_low": -0.3548,
+            "ci95_high": -0.2752,
+            "prob_a_better": 1.0,
+            "n_groups": 6147,
+            "n_boot": 5000
+          },
+          "SymPhysQFHHead_warm_train_10k_minus_FourierMLPHead": {
+            "diff_mean": 0.9466,
+            "ci95_low": 0.8943,
+            "ci95_high": 0.9995,
+            "prob_a_better": 0.0,
+            "n_groups": 6147,
+            "n_boot": 5000
+          },
+          "SymPhysQFHHead_warm_train_10k_minus_ImplicitPeriodicFiLMHead": {
+            "diff_mean": 0.9206,
+            "ci95_low": 0.8696,
+            "ci95_high": 0.9713,
+            "prob_a_better": 0.0,
+            "n_groups": 6147,
+            "n_boot": 5000
+          }
+        }
+      }
+    }
+  },
+  "breaker_tripped": null,
+  "errors": []
+}

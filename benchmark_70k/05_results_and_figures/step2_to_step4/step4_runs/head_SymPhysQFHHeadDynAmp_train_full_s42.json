@@ -1,0 +1,27 @@
+{
+  "head_name": "SymPhysQFHHeadDynAmp",
+  "subset": "train_full",
+  "seed": 42,
+  "params": 1143,
+  "epochs": 100,
+  "best_epoch": 45,
+  "train_wall_sec": 2537.14,
+  "val_best": {
+    "curve_MAE": 5.308,
+    "curve_RMSE": 8.5146,
+    "low_mae_1RT": 2.1482,
+    "span_ratio_mean": 0.9084,
+    "span_ratio_median": 0.8757,
+    "curve_bias": -1.831,
+    "achiral_MAE": 4.6196,
+    "chiral_MAE": 6.1909,
+    "cross_shard_pilot_MAE": 5.0234,
+    "gate_achiral_mean": 0.0614,
+    "gate_chiral_mean": 0.1654,
+    "amp_even_mean": 204.265,
+    "amp_even_p95": 253.83,
+    "amp_odd_mean": 130.741
+  },
+  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/step4_runs/runs/head_SymPhysQFHHeadDynAmp_train_full_s42_val_scan_mae.npy",
+  "checkpoint": "<REPO_ROOT>/benchmark_70k/step4_runs/checkpoints/head_SymPhysQFHHeadDynAmp_train_full_s42_best.pt"
+}

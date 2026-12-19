@@ -1,0 +1,24 @@
+{
+  "head_name": "LatentZ4Head",
+  "subset": "train_full",
+  "seed": 44,
+  "params": 1128,
+  "epochs": 60,
+  "best_epoch": 60,
+  "train_wall_sec": 238.37,
+  "val_best": {
+    "curve_MAE": 5.6213,
+    "curve_RMSE": 8.939,
+    "low_mae_1RT": 2.219,
+    "span_ratio_mean": 0.9306,
+    "span_ratio_median": 0.9032,
+    "curve_bias": -1.998,
+    "achiral_MAE": 4.9349,
+    "chiral_MAE": 6.5015,
+    "cross_shard_pilot_MAE": 5.2957,
+    "gate_achiral_mean": 0.1121,
+    "gate_chiral_mean": 0.2328
+  },
+  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/step4_runs/runs/head_LatentZ4Head_train_full_s44_val_scan_mae.npy",
+  "checkpoint": "<REPO_ROOT>/benchmark_70k/step4_runs/checkpoints/head_LatentZ4Head_train_full_s44_best.pt"
+}

@@ -1,0 +1,11 @@
+source,line,cohort,metric,V1,V2,QFH,MMFF94s,OpenFF,AIMNet2,gain_as_printed
+tab4_fewshot_and_prescreening.tex,26,"Full Blind Test (7,016 / 5,990)",≤1RT Hit (\%),83.24,86.92,86.53,,,,
+tab4_fewshot_and_prescreening.tex,27,"Full Blind Test (7,016 / 5,990)",Top-3 Regret (kJ/mol),1.69,1.30,1.32,,,,
+tab4_fewshot_and_prescreening.tex,28,Polyether Electrolyte (32 / 28),≤1RT Hit (\%),87.50,87.50,87.50,,,,
+tab4_fewshot_and_prescreening.tex,29,Polyether Electrolyte (32 / 28),Top-3 Regret (kJ/mol),1.01,0.81,0.81,,,,
+tab4_fewshot_and_prescreening.tex,30,Conjugated OSC Linkers (691 / 625),≤1RT Hit (\%),97.11,97.54,96.82,,,,
+tab4_fewshot_and_prescreening.tex,31,Conjugated OSC Linkers (691 / 625),Top-3 Regret (kJ/mol),0.33,0.28,0.29,,,,
+tab4_fewshot_and_prescreening.tex,32,Step 6 Stratified Cohort (200 / 188),≤1RT Hit (\%),83.50,88.00,88.00,65.83,67.68,74.87,+13.1 pp
+tab4_fewshot_and_prescreening.tex,33,Step 6 Stratified Cohort (200 / 188),Top-3 Regret (kJ/mol),1.38,1.00,0.99,3.61,3.16,2.39,-1.40
+tab4_fewshot_and_prescreening.tex,34,Step 6 Conjugated OSC (19 / 19),≤1RT Hit (\%),89.47,100.00,100.00,63.16,78.95,89.47,+10.5 pp
+tab4_fewshot_and_prescreening.tex,35,Step 6 Conjugated OSC (19 / 19),Top-3 Regret (kJ/mol),0.96,0.23,0.12,3.17,2.30,1.22,-1.10

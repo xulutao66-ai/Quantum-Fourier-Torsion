@@ -1,0 +1,10 @@
+source,line,model,params_k,Mflops,pure_p50_ms,e2e_p50_ms,e2e_p95_ms,fail_pct,effective_mean_ms,peak_rss_mb,throughput_per_s,energy_est_mJ,grid_ratio
+tab3_compute_resources.tex,14,LegacyAxisGNN (2D),14.8,0.63,0.94,4.14,9.00,0.0,4.76,255.2,11697.5,23.0,1.01
+tab3_compute_resources.tex,15,"GrappaGPS (V1, 2D)",232.1,10.69,5.23,9.43,14.68,0.0,9.96,257.1,855.6,64.1,0.72
+tab3_compute_resources.tex,16,V1 + QFH-DynAmp (2D),232.3,10.78,8.48,12.92,20.32,0.0,13.63,257.8,720.4,92.4,1.00
+tab3_compute_resources.tex,17,GrappaGPS-3D-Lite (V2.0),243.7,11.08,7.05,49.19,114.91,0.0,113.37,263.8,785.9,389.2,1.02
+tab3_compute_resources.tex,18,V2.0-QFH-DynAmp,244.5,11.17,10.20,49.24,113.06,0.0,112.94,264.1,692.5,382.0,1.13
+tab3_compute_resources.tex,19,MMFF94s,,,16.79,239.03,728.42,24.5,479.35,58.8,4.18,1695.8,1.46
+tab3_compute_resources.tex,20,OpenFF Sage 2.3.0,,,1212.49,332.71,853.99,29.5,647.02,530.3,3.01,2249.8,1.03
+tab3_compute_resources.tex,21,AIMNet2 (wB97M-D3),,,376.24,531.57,1132.20,17.5,811.91,327.4,1.88,6697.8,3.12
+tab3_compute_resources.tex,22,GFN2-xTB,,,9735.11,9953.14,11853.35,13.3,11882.63,64.7,0.10,83322.7,

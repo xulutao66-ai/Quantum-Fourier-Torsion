@@ -1,0 +1,264 @@
+# === ChiralGate (281 params) & FourierMLPHead | source: benchmark_70k/02_src_models_and_training/heads.py (L37-L81) ===
+  37: class ChiralGate(nn.Module):
+  38:     """Shared soft chiral gate: (z_m [B, 32], chiral_flag [B, 1]) -> [B, 1] in (0, 1)."""
+  39: 
+  40:     def __init__(self, latent_dim: int = 32, hidden: int = 8) -> None:
+  41:         super().__init__()
+  42:         self.net = nn.Sequential(
+  43:             nn.Linear(latent_dim + 1, hidden),
+  44:             nn.SiLU(),
+  45:             nn.Linear(hidden, 1),
+  46:         )
+  47: 
+  48:     def forward(self, z_m: torch.Tensor, chiral_flag: torch.Tensor) -> torch.Tensor:
+  49:         if chiral_flag.dim() == 1:
+  50:             chiral_flag = chiral_flag.unsqueeze(-1)
+  51:         return torch.sigmoid(self.net(torch.cat([z_m, chiral_flag], dim=-1)))
+  52: 
+  53: 
+  54: class FourierMLPHead(nn.Module):
+  55:     """1. Classic MLP outputting 6 even + gated 6 odd Fourier coefficients."""
+  56: 
+  57:     def __init__(self, latent_dim: int = 32, num_harmonics: int = 6) -> None:
+  58:         super().__init__()
+  59:         self.num_harmonics = num_harmonics
+  60:         self.z_norm = nn.LayerNorm(latent_dim)
+  61:         self.fc1 = nn.Linear(latent_dim, 17)
+  62:         self.rms = nn.RMSNorm(17)
+  63:         self.fc2 = nn.Linear(17, 2 * num_harmonics)
+  64:         self.gate_net = ChiralGate(latent_dim, hidden=8)
+  65: 
+  66:     def forward(
+  67:         self,
+  68:         z_m: torch.Tensor,
+  69:         chiral_flag: torch.Tensor,
+  70:         angles_rad: torch.Tensor,
+  71:     ) -> Dict[str, Optional[torch.Tensor]]:
+  72:         z = self.z_norm(z_m)
+  73:         h = F.silu(self.rms(self.fc1(z)))
+  74:         raw_c = self.fc2(h)
+  75:         c_even, c_odd = raw_c[:, : self.num_harmonics], raw_c[:, self.num_harmonics :]
+  76:         gate = self.gate_net(z, chiral_flag)
+  77:         coeffs = torch.cat([c_even, gate * c_odd], dim=-1)
+  78:         basis = fourier_basis(angles_rad, self.num_harmonics)
+  79:         pred_raw = torch.einsum("bc,bcp->bp", coeffs, basis)
+  80:         return {"pred_raw": pred_raw, "gate": gate, "coeffs": coeffs}
+  81: 
+
+# === _build_4qubit_tables, SymPhysQFHHead (1,139 params), SymPhysQFHHeadDynAmp (1,143 params) | source: benchmark_70k/02_src_models_and_training/heads.py (L171-L385) ===
+ 171: def _build_4qubit_tables():
+ 172:     """Precompute bit-flip, Pauli-Z sign, and ring-CNOT permutation tables for 4 qubits."""
+ 173:     bits = torch.arange(16, dtype=torch.long)[:, None]
+ 174:     masks = torch.tensor([8, 4, 2, 1], dtype=torch.long)
+ 175:     z_signs = (1 - 2 * ((bits & masks) > 0).long()).to(torch.float32)  # [16, 4]
+ 176:     flips = (bits ^ masks).T.contiguous()  # [4, 16]
+ 177: 
+ 178:     perm = torch.arange(16, dtype=torch.long)
+ 179:     for q in range(4):
+ 180:         ctrl = masks[q]
+ 181:         tgt = masks[(q + 1) % 4]
+ 182:         perm = perm ^ torch.where((perm & ctrl) > 0, tgt, 0)
+ 183:     cnot_inv_perm = torch.argsort(perm)
+ 184:     return z_signs, flips, cnot_inv_perm
+ 185: 
+ 186: 
+ 187: class SymPhysQFHHead(nn.Module):
+ 188:     """4. 4-qubit, 2-layer (six encodings, reachable k_max=5) data-reuploading Quantum Fourier Head.
+ 189: 
+ 190:     Circuit structure (vectorized over [B, 2*P, 16] complex64 statevector):
+ 191:       - Block 0: RY + RZ on all 4 qubits + ring CNOT
+ 192:       - Data Layer 1: RZ(phi) on {q0, q1, q2}
+ 193:       - Block 1: RY + RZ on all 4 qubits + ring CNOT
+ 194:       - Data Layer 2: RZ(phi) on {q1, q2, q3}
+ 195:       - Ring CNOT + Block 2: RZ + RY on all 4 qubits
+ 196:       - Observable: O = mean_q(Z_q)
+ 197:     Soft chiral symmetrization:
+ 198:       E_raw(phi) = scale_even * 0.5*(f(phi)+f(-phi)) + gate * scale_odd * 0.5*(f(phi)-f(-phi))
+ 199:     """
+ 200: 
+ 201:     def __init__(self, latent_dim: int = 32) -> None:
+ 202:         super().__init__()
+ 203:         self.z_norm = nn.LayerNorm(latent_dim)
+ 204:         self.angle_proj = nn.Linear(latent_dim, 24)  # 3 blocks * 4 qubits * 2 (RY, RZ)
+ 205:         self.energy_scale = nn.Parameter(torch.tensor([20.0, 20.0], dtype=torch.float32))
+ 206:         self.gate_net = ChiralGate(latent_dim, hidden=8)
+ 207: 
+ 208:         z_signs, flips, cnot_inv_perm = _build_4qubit_tables()
+ 209:         self.register_buffer("z_signs_t", z_signs.T.contiguous())  # [4, 16]
+ 210:         self.register_buffer("flips", flips)  # [4, 16]
+ 211:         self.register_buffer("cnot_inv_perm", cnot_inv_perm)  # [16]
+ 212:         self.register_buffer("o_diag", z_signs.mean(dim=1))  # [16], mean(Z_q)
+ 213:         self.register_buffer("z_sum_l1", z_signs[:, 0] + z_signs[:, 1] + z_signs[:, 2])  # [16]
+ 214:         self.register_buffer("z_sum_l2", z_signs[:, 1] + z_signs[:, 2] + z_signs[:, 3])  # [16]
+ 215: 
+ 216:     def _apply_ry(self, state: torch.Tensor, theta: torch.Tensor, q: int) -> torch.Tensor:
+ 217:         # state: [B, P, 16] complex64, theta: [B, 1, 1] float32
+ 218:         c = torch.cos(theta * 0.5)
+ 219:         s = torch.sin(theta * 0.5)
+ 220:         sign = self.z_signs_t[q].view(1, 1, 16)
+ 221:         partner = state[..., self.flips[q]]
+ 222:         return c * state - (sign * s) * partner
+ 223: 
+ 224:     def _apply_rz(self, state: torch.Tensor, omega: torch.Tensor, q: int) -> torch.Tensor:
+ 225:         sign = self.z_signs_t[q].view(1, 1, 16)
+ 226:         phase = torch.complex(torch.cos(omega * 0.5), -sign * torch.sin(omega * 0.5))
+ 227:         return state * phase
+ 228: 
+ 229:     def _apply_rz_data(self, state: torch.Tensor, phi: torch.Tensor, z_sum: torch.Tensor) -> torch.Tensor:
+ 230:         # phi: [B, P] -> arg: [B, P, 16]
+ 231:         arg = 0.5 * phi.unsqueeze(-1) * z_sum.view(1, 1, 16)
+ 232:         phase = torch.complex(torch.cos(arg), -torch.sin(arg))
+ 233:         return state * phase
+ 234: 
+ 235:     def eval_circuit_raw(self, z_m: torch.Tensor, angles_rad: torch.Tensor) -> torch.Tensor:
+ 236:         """Evaluate raw expectation <O>(phi) in [-1, 1] for arbitrary angles [B, P]."""
+ 237:         z = self.z_norm(z_m)
+ 238:         rot = self.angle_proj(z).view(z.shape[0], 3, 4, 2)  # [B, block, qubit, (ry, rz)]
+ 239:         bsz, npts = angles_rad.shape
+ 240: 
+ 241:         # Initial |0000> state [B, 1, 16]: Block 0 is phi-independent (48x faster, exact)
+ 242:         state = torch.zeros((bsz, 1, 16), dtype=torch.complex64, device=z.device)
+ 243:         state[..., 0] = 1.0
+ 244: 
+ 245:         # Block 0: RY then RZ on each qubit, then ring CNOT
+ 246:         for q in range(4):
+ 247:             state = self._apply_ry(state, rot[:, 0, q, 0].view(bsz, 1, 1), q)
+ 248:             state = self._apply_rz(state, rot[:, 0, q, 1].view(bsz, 1, 1), q)
+ 249:         state = state[..., self.cnot_inv_perm]
+ 250: 
+ 251:         # Data reuploading Layer 1: RZ(phi) on {q0, q1, q2} broadcasts [B, 1, 16] -> [B, P, 16]
+ 252:         state = self._apply_rz_data(state, angles_rad, self.z_sum_l1)
+ 253: 
+ 254:         # Block 1: RY then RZ on each qubit, then ring CNOT
+ 255:         for q in range(4):
+ 256:             state = self._apply_ry(state, rot[:, 1, q, 0].view(bsz, 1, 1), q)
+ 257:             state = self._apply_rz(state, rot[:, 1, q, 1].view(bsz, 1, 1), q)
+ 258:         state = state[..., self.cnot_inv_perm]
+ 259: 
+ 260:         # Data reuploading Layer 2: RZ(phi) on {q1, q2, q3}
+ 261:         state = self._apply_rz_data(state, angles_rad, self.z_sum_l2)
+ 262: 
+ 263:         # Ring CNOT then Block 2: RZ then RY (both active before Z measurement)
+ 264:         state = state[..., self.cnot_inv_perm]
+ 265:         for q in range(4):
+ 266:             state = self._apply_rz(state, rot[:, 2, q, 1].view(bsz, 1, 1), q)
+ 267:             state = self._apply_ry(state, rot[:, 2, q, 0].view(bsz, 1, 1), q)
+ 268: 
+ 269:         probs = state.real.square() + state.imag.square()
+ 270:         return (probs * self.o_diag.view(1, 1, 16)).sum(dim=-1)
+ 271: 
+ 272:     def forward(
+ 273:         self,
+ 274:         z_m: torch.Tensor,
+ 275:         chiral_flag: torch.Tensor,
+ 276:         angles_rad: torch.Tensor,
+ 277:     ) -> Dict[str, Optional[torch.Tensor]]:
+ 278:         npts = angles_rad.shape[1]
+ 279:         # Vectorized joint evaluation of f(phi) and f(-phi) in a single pass
+ 280:         both_angles = torch.cat([angles_rad, -angles_rad], dim=1)
+ 281:         both_exp = self.eval_circuit_raw(z_m, both_angles)
+ 282:         f_pos, f_neg = both_exp[:, :npts], both_exp[:, npts:]
+ 283: 
+ 284:         e_even = 0.5 * (f_pos + f_neg) * self.energy_scale[0]
+ 285:         e_odd = 0.5 * (f_pos - f_neg) * self.energy_scale[1]
+ 286:         gate = self.gate_net(self.z_norm(z_m), chiral_flag)
+ 287:         pred_raw = e_even + gate * e_odd
+ 288:         return {"pred_raw": pred_raw, "gate": gate, "coeffs": None}
+ 289: 
+ 290: 
+ 291: class SymPhysQFHHeadDynAmp(SymPhysQFHHead):
+ 292:     """4b. Diagnostic ablation of SymPhysQFHHead with molecule-specific dynamic amplitude.
+ 293: 
+ 294:     Replaces the global scalar energy_scale with a positive per-molecule amplitude:
+ 295:         amp(z_m) = F.softplus(amp_proj(z_m)) + 0.5
+ 296:     Uses a bottleneck angle projection (32 -> 12 -> 24 with LayerNorm+SiLU) to keep
+ 297:     total trainable parameters strictly aligned to FourierMLPHead (1143 vs 1139, diff +4).
+ 298:     """
+ 299: 
+ 300:     def __init__(self, latent_dim: int = 32, bottleneck: int = 12) -> None:
+ 301:         nn.Module.__init__(self)
+ 302:         self.z_norm = nn.LayerNorm(latent_dim)
+ 303:         self.angle_net = nn.Sequential(
+ 304:             nn.Linear(latent_dim, bottleneck),
+ 305:             nn.LayerNorm(bottleneck),
+ 306:             nn.SiLU(),
+ 307:             nn.Linear(bottleneck, 24),
+ 308:         )
+ 309:         self.amp_proj = nn.Linear(latent_dim, 2)
+ 310:         nn.init.normal_(self.amp_proj.weight, mean=0.0, std=0.05)
+ 311:         nn.init.constant_(self.amp_proj.bias, 18.0)  # softplus(18)+0.5 ~ 18.5 kJ/mol initial scale
+ 312:         self.gate_net = ChiralGate(latent_dim, hidden=8)
+ 313: 
+ 314:         z_signs, flips, cnot_inv_perm = _build_4qubit_tables()
+ 315:         self.register_buffer("z_signs_t", z_signs.T.contiguous())
+ 316:         self.register_buffer("flips", flips)
+ 317:         self.register_buffer("cnot_inv_perm", cnot_inv_perm)
+ 318:         self.register_buffer("o_diag", z_signs.mean(dim=1))
+ 319:         self.register_buffer("z_sum_l1", z_signs[:, 0] + z_signs[:, 1] + z_signs[:, 2])
+ 320:         self.register_buffer("z_sum_l2", z_signs[:, 1] + z_signs[:, 2] + z_signs[:, 3])
+ 321: 
+ 322:     def eval_circuit_raw(self, z_m: torch.Tensor, angles_rad: torch.Tensor) -> torch.Tensor:
+ 323:         z = self.z_norm(z_m)
+ 324:         rot = self.angle_net(z).view(z.shape[0], 3, 4, 2)
+ 325:         bsz, npts = angles_rad.shape
+ 326: 
+ 327:         # Block 0 is phi-independent -> compute on [B, 1, 16] before broadcasting to [B, P, 16]
+ 328:         state = torch.zeros((bsz, 1, 16), dtype=torch.complex64, device=z.device)
+ 329:         state[..., 0] = 1.0
+ 330: 
+ 331:         for q in range(4):
+ 332:             state = self._apply_ry(state, rot[:, 0, q, 0].view(bsz, 1, 1), q)
+ 333:             state = self._apply_rz(state, rot[:, 0, q, 1].view(bsz, 1, 1), q)
+ 334:         state = state[..., self.cnot_inv_perm]
+ 335: 
+ 336:         state = self._apply_rz_data(state, angles_rad, self.z_sum_l1)
+ 337: 
+ 338:         for q in range(4):
+ 339:             state = self._apply_ry(state, rot[:, 1, q, 0].view(bsz, 1, 1), q)
+ 340:             state = self._apply_rz(state, rot[:, 1, q, 1].view(bsz, 1, 1), q)
+ 341:         state = state[..., self.cnot_inv_perm]
+ 342: 
+ 343:         state = self._apply_rz_data(state, angles_rad, self.z_sum_l2)
+ 344: 
+ 345:         state = state[..., self.cnot_inv_perm]
+ 346:         for q in range(4):
+ 347:             state = self._apply_rz(state, rot[:, 2, q, 1].view(bsz, 1, 1), q)
+ 348:             state = self._apply_ry(state, rot[:, 2, q, 0].view(bsz, 1, 1), q)
+ 349: 
+ 350:         probs = state.real.square() + state.imag.square()
+ 351:         return (probs * self.o_diag.view(1, 1, 16)).sum(dim=-1)
+ 352: 
+ 353:     def param_groups(
+ 354:         self, circuit_lr: float = 3e-3, amp_gate_lr: float = 1e-2
+ 355:     ) -> list[dict]:
+ 356:         circuit_params = list(self.z_norm.parameters()) + list(self.angle_net.parameters())
+ 357:         amp_gate_params = list(self.amp_proj.parameters()) + list(self.gate_net.parameters())
+ 358:         assert len(circuit_params) + len(amp_gate_params) == len(list(self.parameters()))
+ 359:         return [
+ 360:             {"params": circuit_params, "lr": circuit_lr},
+ 361:             {"params": amp_gate_params, "lr": amp_gate_lr},
+ 362:         ]
+ 363: 
+ 364:     def forward(
+ 365:         self,
+ 366:         z_m: torch.Tensor,
+ 367:         chiral_flag: torch.Tensor,
+ 368:         angles_rad: torch.Tensor,
+ 369:     ) -> Dict[str, Optional[torch.Tensor]]:
+ 370:         z = self.z_norm(z_m)
+ 371:         npts = angles_rad.shape[1]
+ 372:         both_angles = torch.cat([angles_rad, -angles_rad], dim=1)
+ 373:         both_exp = self.eval_circuit_raw(z_m, both_angles)
+ 374:         f_pos, f_neg = both_exp[:, :npts], both_exp[:, npts:]
+ 375: 
+ 376:         amp = F.softplus(self.amp_proj(z)) + 0.5  # [B, 2] positive per-molecule scale
+ 377:         amp_even = amp[:, 0:1]
+ 378:         amp_odd = amp[:, 1:2]
+ 379: 
+ 380:         e_even = 0.5 * (f_pos + f_neg) * amp_even
+ 381:         e_odd = 0.5 * (f_pos - f_neg) * amp_odd
+ 382:         gate = self.gate_net(z, chiral_flag)
+ 383:         pred_raw = e_even + gate * e_odd
+ 384:         return {"pred_raw": pred_raw, "gate": gate, "coeffs": None, "amp": amp}
+ 385: 
+

@@ -1,0 +1,11 @@
+model,n_seeds,curve_MAE,curve_MAE_median,low_mae_1RT,Pearson_r,Pearson_r_gt_0.9_pct,barrier_MAE,barrier_MAE_median,minima_angle_err_deg,minima_hit_15deg_pct,boltzmann_JSD_298K,boltzmann_JSD_298K_median,ms_per_scan_cpu,source_file
+LegacyAxisGNN (56k),3,6.2087,5.1031,2.6082,0.6797,34.1333,8.5246,5.4683,71.4733,32.3667,0.2582,0.1985,0.317,benchmark_70k/external_benchmarks/external_benchmark_summary.json
+GrappaGPS (56k),3,5.2689,4.3065,2.0115,0.7365,43.16,6.7743,4.2126,65.7867,36.3267,0.2162,0.1468,1.166,benchmark_70k/external_benchmarks/external_benchmark_summary.json
+FourierMLP (56k),3,5.3254,4.3657,2.0167,0.736,43.0667,7.0495,4.4328,65.2067,36.41,0.216,0.1483,1.172,benchmark_70k/external_benchmarks/external_benchmark_summary.json
+OutputFastKAN (56k),3,5.3386,4.3572,2.0501,0.7364,43.0267,7.1752,4.5485,66.1467,36.2167,0.2173,0.1488,1.171,benchmark_70k/external_benchmarks/external_benchmark_summary.json
+ImplicitFiLM (56k),3,5.4122,4.4089,2.0514,0.7316,42.1433,7.1654,4.5638,65.4233,36.55,0.2182,0.1509,1.181,benchmark_70k/external_benchmarks/external_benchmark_summary.json
+LatentZ4 (Q) (56k),3,5.5743,4.6135,2.1175,0.7256,39.9533,7.6574,4.7544,66.57,35.1333,0.2242,0.1578,1.183,benchmark_70k/external_benchmarks/external_benchmark_summary.json
+SymPhysQFH (Global) (56k),1,6.5979,5.4475,2.4604,0.6942,30.29,13.1133,7.6823,68.01,33.41,0.2512,0.1828,1.513,benchmark_70k/external_benchmarks/external_benchmark_summary.json
+SymPhysQFH-DynAmp (Q) (56k),3,5.3818,4.4205,2.0,0.7343,42.6,7.8021,4.8754,66.4233,35.0633,0.2176,0.1506,1.286,benchmark_70k/external_benchmarks/external_benchmark_summary.json
+"V2.0 GrappaGPS-3D-Lite (56k, 3-seed Mean)",3,4.8127,3.9072,1.819,0.8014,51.5967,6.5119,,57.99,41.9233,0.1794,,43.07,benchmark_70k/v2_3dlite/final_test_release/v2_final_blind_test_summary.json
+"V2.0 GrappaGPS-3D-Lite (56k, 3-seed Ensemble)",3,4.6511,3.7262,1.6851,0.8099,53.21,6.3504,3.8999,57.06,43.03,0.1717,0.092,44.98,benchmark_70k/v2_3dlite/final_test_release/v2_final_blind_test_summary.json

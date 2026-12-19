@@ -1,0 +1,8 @@
+model,params,curve_MAE,curve_RMSE,low_mae_1RT,achiral_MAE,chiral_MAE,Q1,Q2,Q3,Q4,span_ratio_median,curve_bias,e2e_median_ms_per_scan,e2e_mean_ms_per_scan,source_file
+V1 GrappaGPS (10k s42),232086,6.2148,9.6028,2.8073,5.7888,6.7612,3.6517,5.2392,7.5517,8.4168,0.9093,-1.9228,0.87,0.87,benchmark_70k/v2_3dlite/v21_10k_pilot_summary.json
+V2.0 GrappaGPS-3D-Lite 1-conf (10k s42),243705,5.7784,8.8967,2.4998,5.5093,6.1235,3.3972,4.798,6.9102,8.008,0.9016,-1.5336,35.67,72.72,benchmark_70k/v2_3dlite/v21_10k_pilot_summary.json
+V2.1 GrappaGPS-3D-Lite 3-conf+chiral (10k s42),246045,5.8697,9.0304,2.4328,5.6322,6.1742,3.4776,4.874,7.0542,8.073,0.8825,-1.6159,87.58,129.78,benchmark_70k/v2_3dlite/v21_10k_pilot_summary.json
+V1 GrappaGPS (56k 3-seed Mean),232086,5.2254,8.424,2.0621,4.5154,6.1359,2.9192,4.3995,6.3085,7.2744,0.9274,-1.6263,0.85,0.85,benchmark_70k/v2_3dlite/v2_56k_3seed_val_summary.json
+V1 GrappaGPS (56k 3-seed Ensemble),232086,5.1114,8.3251,1.834,4.3659,6.0674,2.8014,4.325,6.2092,7.11,0.9035,-1.8869,2.54,2.54,benchmark_70k/v2_3dlite/v2_56k_3seed_val_summary.json
+V2.0 GrappaGPS-3D-Lite (56k 3-seed Mean),243705,4.7828,7.6989,1.9046,4.2975,5.405,2.6709,4.0198,5.6343,6.806,0.9301,-1.1296,33.19,67.28,benchmark_70k/v2_3dlite/v2_56k_3seed_val_summary.json
+V2.0 GrappaGPS-3D-Lite (56k 3-seed Ensemble),243705,4.6187,7.5289,1.7641,4.1175,5.2614,2.5122,3.8646,5.4259,6.6722,0.925,-1.2671,35.0,69.09,benchmark_70k/v2_3dlite/v2_56k_3seed_val_summary.json

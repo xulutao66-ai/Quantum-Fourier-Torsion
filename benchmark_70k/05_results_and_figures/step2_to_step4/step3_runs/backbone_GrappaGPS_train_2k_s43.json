@@ -1,0 +1,27 @@
+{
+  "model_name": "GrappaGPS",
+  "subset": "train_2k",
+  "seed": 43,
+  "params": 232086,
+  "sec_per_epoch_cpu": 11.165,
+  "best_epoch": 30,
+  "axis_rev_max_err": 0.0,
+  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/GrappaGPS_train_2k_s43_best.pt",
+  "val_best": {
+    "curve_MAE": 7.9015,
+    "curve_RMSE": 11.8469,
+    "low_mae_1RT": 3.9825,
+    "span_ratio_mean": 0.9628,
+    "span_ratio_median": 0.8611,
+    "curve_bias": -3.0243,
+    "achiral_MAE": 7.6248,
+    "chiral_MAE": 8.2564,
+    "cross_shard_pilot_MAE": 7.2372,
+    "n_val": 7016,
+    "n_achiral": 3942,
+    "n_chiral": 3074,
+    "n_pilot": 71,
+    "gate_achiral_mean": 0.3637,
+    "gate_chiral_mean": 0.5123
+  }
+}

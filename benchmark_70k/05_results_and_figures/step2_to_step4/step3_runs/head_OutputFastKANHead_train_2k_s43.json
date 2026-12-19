@@ -1,0 +1,25 @@
+{
+  "head_name": "OutputFastKANHead",
+  "arm_label": "OutputFastKANHead",
+  "subset": "train_2k",
+  "seed": 43,
+  "params": 1129,
+  "best_epoch": 60,
+  "train_wall_sec": 5.81,
+  "warm_init": false,
+  "val_best": {
+    "curve_MAE": 8.052,
+    "curve_RMSE": 12.0462,
+    "low_mae_1RT": 4.0117,
+    "span_ratio_mean": 0.9647,
+    "span_ratio_median": 0.8473,
+    "curve_bias": -3.2911,
+    "achiral_MAE": 7.7718,
+    "chiral_MAE": 8.4113,
+    "cross_shard_pilot_MAE": 7.2622,
+    "gate_achiral_mean": 0.2782,
+    "gate_chiral_mean": 0.4499
+  },
+  "scan_mae_npy": "<REPO_ROOT>/benchmark_70k/overnight_runs/runs/head_OutputFastKANHead_train_2k_s43_val_scan_mae.npy",
+  "checkpoint": "<REPO_ROOT>/benchmark_70k/checkpoints/head_OutputFastKANHead_train_2k_s43_best.pt"
+}

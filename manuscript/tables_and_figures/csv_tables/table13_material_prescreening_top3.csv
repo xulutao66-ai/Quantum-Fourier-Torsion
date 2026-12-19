@@ -1,0 +1,28 @@
+subset,n_scans,n_groups,method,top3_hit_1RT_pct,top3_regret_mean_kj,top3_regret_median_kj,source
+Full_Test_7016,7016,5990,V1_GrappaGPS_Ens,83.24,1.6935,0.0,v2_test_per_mol_predictions.pt + v2_qfh_test_per_mol_predictions.pt
+Full_Test_7016,7016,5990,V2_Classical_Ens,86.92,1.2964,0.0,v2_test_per_mol_predictions.pt + v2_qfh_test_per_mol_predictions.pt
+Full_Test_7016,7016,5990,V2_QFH_DynAmp_Ens,86.53,1.3211,0.0,v2_test_per_mol_predictions.pt + v2_qfh_test_per_mol_predictions.pt
+Polyether_Electrolyte,32,28,V1_GrappaGPS_Ens,87.5,1.0068,0.0,v2_test_per_mol_predictions.pt + v2_qfh_test_per_mol_predictions.pt
+Polyether_Electrolyte,32,28,V2_Classical_Ens,87.5,0.8057,0.0,v2_test_per_mol_predictions.pt + v2_qfh_test_per_mol_predictions.pt
+Polyether_Electrolyte,32,28,V2_QFH_DynAmp_Ens,87.5,0.8076,0.0,v2_test_per_mol_predictions.pt + v2_qfh_test_per_mol_predictions.pt
+Conjugated_OSC_Linkers,691,625,V1_GrappaGPS_Ens,97.11,0.3293,0.0,v2_test_per_mol_predictions.pt + v2_qfh_test_per_mol_predictions.pt
+Conjugated_OSC_Linkers,691,625,V2_Classical_Ens,97.54,0.2829,0.0,v2_test_per_mol_predictions.pt + v2_qfh_test_per_mol_predictions.pt
+Conjugated_OSC_Linkers,691,625,V2_QFH_DynAmp_Ens,96.82,0.2908,0.0,v2_test_per_mol_predictions.pt + v2_qfh_test_per_mol_predictions.pt
+Step6_n200_All,200,188,V1_GrappaGPS_Ens,83.5,1.3815,0.0,Step6_n200_alignment
+Step6_n200_All,200,188,V2_Classical_Ens,88.0,0.9978,0.0,Step6_n200_alignment
+Step6_n200_All,200,188,V2_QFH_DynAmp_Ens,88.0,0.9913,0.0,Step6_n200_alignment
+Step6_n200_All,200,188,MMFF94s_Drive,65.83,3.6129,0.2882,Step6_n200_external_cache
+Step6_n200_All,200,188,OpenFF_Sage_2.3.0_Drive,67.68,3.1555,0.6269,Step6_n200_external_cache
+Step6_n200_All,200,188,AIMNet2_Drive,74.87,2.3863,0.008,Step6_n200_external_cache
+Step6_n200_Polyether,1,1,V1_GrappaGPS_Ens,100.0,0.0,0.0,Step6_n200_alignment
+Step6_n200_Polyether,1,1,V2_Classical_Ens,100.0,0.0,0.0,Step6_n200_alignment
+Step6_n200_Polyether,1,1,V2_QFH_DynAmp_Ens,100.0,0.0,0.0,Step6_n200_alignment
+Step6_n200_Polyether,1,1,MMFF94s_Drive,100.0,0.0,0.0,Step6_n200_external_cache
+Step6_n200_Polyether,1,1,OpenFF_Sage_2.3.0_Drive,100.0,0.0,0.0,Step6_n200_external_cache
+Step6_n200_Polyether,1,1,AIMNet2_Drive,100.0,0.0,0.0,Step6_n200_external_cache
+Step6_n200_Conjugated_OSC,19,19,V1_GrappaGPS_Ens,89.47,0.9612,0.0,Step6_n200_alignment
+Step6_n200_Conjugated_OSC,19,19,V2_Classical_Ens,100.0,0.2317,0.0,Step6_n200_alignment
+Step6_n200_Conjugated_OSC,19,19,V2_QFH_DynAmp_Ens,100.0,0.124,0.0,Step6_n200_alignment
+Step6_n200_Conjugated_OSC,19,19,MMFF94s_Drive,63.16,3.1749,0.2651,Step6_n200_external_cache
+Step6_n200_Conjugated_OSC,19,19,OpenFF_Sage_2.3.0_Drive,78.95,2.2977,0.0647,Step6_n200_external_cache
+Step6_n200_Conjugated_OSC,19,19,AIMNet2_Drive,89.47,1.2233,0.0,Step6_n200_external_cache

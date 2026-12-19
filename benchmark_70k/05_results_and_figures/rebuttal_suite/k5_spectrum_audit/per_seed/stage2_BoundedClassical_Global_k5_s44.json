@@ -1,0 +1,63 @@
+{
+  "task_id": "stage2_BoundedClassical_Global_k5_s44",
+  "arm": "BoundedClassical_Global_k5",
+  "seed": 44,
+  "params": 1149,
+  "epochs": 100,
+  "lr_mode": "grouped_3e-3_1e-2",
+  "best_epoch": 90,
+  "elapsed_sec": 121.3,
+  "val_best": {
+    "n_valid": 7016,
+    "n_total": 7016,
+    "coverage_pct": 100.0,
+    "curve_MAE": 5.2497,
+    "curve_MAE_median": 4.3097,
+    "curve_RMSE": 8.4891,
+    "low_mae_1RT": 2.0139,
+    "Pearson_r": 0.7453,
+    "Pearson_r_median": 0.8601,
+    "Pearson_r_gt_0.9_pct": 43.44,
+    "barrier_MAE": 7.2683,
+    "barrier_MAE_median": 4.6109,
+    "minima_angle_err_deg": 64.05,
+    "minima_hit_15deg_pct": 36.84,
+    "boltzmann_JSD_298K": 0.21,
+    "boltzmann_JSD_298K_median": 0.1454,
+    "span_ratio_mean": 0.9422,
+    "span_ratio_median": 0.9154,
+    "curve_bias": -1.8367
+  },
+  "test_metrics": {
+    "n_valid": 7016,
+    "n_total": 7016,
+    "coverage_pct": 100.0,
+    "curve_MAE": 5.3212,
+    "curve_MAE_median": 4.3148,
+    "curve_RMSE": 9.0251,
+    "low_mae_1RT": 1.9672,
+    "Pearson_r": 0.7377,
+    "Pearson_r_median": 0.8578,
+    "Pearson_r_gt_0.9_pct": 43.26,
+    "barrier_MAE": 7.2303,
+    "barrier_MAE_median": 4.5497,
+    "minima_angle_err_deg": 63.44,
+    "minima_hit_15deg_pct": 37.04,
+    "boltzmann_JSD_298K": 0.2131,
+    "boltzmann_JSD_298K_median": 0.1475,
+    "span_ratio_mean": 0.9395,
+    "span_ratio_median": 0.9171,
+    "curve_bias": -1.9521,
+    "chiral_MAE": 6.118,
+    "achiral_MAE": 4.6838,
+    "Q4_curve_MAE": 7.6566
+  },
+  "scale_audit": {
+    "learned_scales": [
+      50.5656,
+      20.118
+    ],
+    "physical_upper_bound_2s_kj": 101.131,
+    "pct_test_exceeding_2s_all": 0.51
+  }
+}

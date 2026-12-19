@@ -1,0 +1,11 @@
+axis,subgroup,n,true_span_median_kj,LegacyAxisGNN,GrappaGPS,FourierMLPHead,OutputFastKANHead,ImplicitPeriodicFiLMHead,LatentZ4Head,SymPhysQFHHead,SymPhysQFHHeadDynAmp,V2_GrappaGPS3DLite_Ensemble,source_file
+chirality,Achiral,3898,29.09,5.8122,4.595,4.6642,4.6899,4.7688,4.941,6.0065,4.7303,4.2222,benchmark_70k/final_release/final_test_summary.json + v2_final_blind_test_summary.json
+chirality,Chiral,3118,32.41,6.7046,6.1115,6.1519,6.1496,6.2164,6.366,7.3372,6.1962,5.1873,benchmark_70k/final_release/final_test_summary.json + v2_final_blind_test_summary.json
+barrier_quartile,Q1 (<19.9 kJ/mol),1754,14.39,3.4426,2.9318,2.9781,2.9884,3.071,3.0523,3.1933,3.0231,2.4871,benchmark_70k/final_release/final_test_summary.json + v2_final_blind_test_summary.json
+barrier_quartile,Q2 (19.9-30.5),1754,24.93,4.9886,4.3668,4.4146,4.4277,4.493,4.4911,4.7366,4.4507,3.8015,benchmark_70k/final_release/final_test_summary.json + v2_final_blind_test_summary.json
+barrier_quartile,Q3 (30.5-48.3),1754,37.14,7.2235,6.1693,6.2342,6.2635,6.3109,6.3568,7.0814,6.3014,5.2766,benchmark_70k/final_release/final_test_summary.json + v2_final_blind_test_summary.json
+barrier_quartile,Q4 (>=48.3 kJ/mol),1754,65.78,9.1805,7.6079,7.6746,7.6749,7.7737,8.397,11.3802,7.7519,7.0394,benchmark_70k/final_release/final_test_summary.json + v2_final_blind_test_summary.json
+ring_topology,Cyclic,6750,30.64,6.2127,5.2554,5.3095,5.3238,5.3977,5.5642,6.6024,5.3693,,benchmark_70k/final_release/final_test_summary.json + v2_final_blind_test_summary.json
+ring_topology,Acyclic,266,25.12,6.1091,5.6126,5.7284,5.7147,5.7783,5.8309,6.4827,5.6989,,benchmark_70k/final_release/final_test_summary.json + v2_final_blind_test_summary.json
+central_bond,Single / Non-conj,3690,25.28,6.2683,5.674,5.7176,5.7172,5.7857,5.8018,6.1113,5.7544,,benchmark_70k/final_release/final_test_summary.json + v2_final_blind_test_summary.json
+central_bond,Single / Conj,3326,43.17,6.1428,4.8195,4.8902,4.9186,4.9976,5.3219,7.1377,4.9683,,benchmark_70k/final_release/final_test_summary.json + v2_final_blind_test_summary.json
